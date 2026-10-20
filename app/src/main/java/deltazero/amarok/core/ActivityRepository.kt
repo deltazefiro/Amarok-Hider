@@ -27,7 +27,7 @@ private val Context.activityDataStore: DataStore<Preferences> by preferencesData
  * from [HiderStateRepository] (what is hidden right now) since this is historical/analytics data.
  *
  * Reveal days are pruned to a rolling [RETENTION_DAYS] window, enough to cover the dashboard's
- * "this month" calendar and the trailing-30-day frequency stat.
+ * reveal heatmap at its widest (53 weeks) and the trailing-30-day count.
  */
 @Singleton
 class ActivityRepository @Inject constructor(@ApplicationContext context: Context) {
@@ -80,6 +80,6 @@ class ActivityRepository @Inject constructor(@ApplicationContext context: Contex
   }
 
   private companion object {
-    const val RETENTION_DAYS = 92L
+    const val RETENTION_DAYS = 371L
   }
 }

@@ -20,10 +20,9 @@ import deltazero.amarok.filehider.FileHiderMode
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
-import java.util.Locale
 import javax.inject.Inject
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -145,23 +144,21 @@ constructor(
       if (core.state == Hider.State.HIDDEN) activity.lastHiddenAt else activity.lastRevealedAt
     val lastActionLabel = actionTs?.let(::relativeTime).orEmpty()
 
-    val lastRevealedDate = activity.lastRevealedAt?.let(::toLocalDate)
-    val daysSinceReveal = lastRevealedDate?.let { ChronoUnit.DAYS.between(it, today).toInt() }
-    val lastRevealedLabel =
-      lastRevealedDate?.format(dateFormatter) ?: context.getString(R.string.dashboard_never)
-
-    val revealDaysThisMonth =
-      activity.revealDays
-        .filterTo(mutableSetOf()) { it.year == today.year && it.month == today.month }
-        .map { it.dayOfMonth }
-        .toSet()
+    val daysSinceReveal =
+      activity.lastRevealedAt?.let { ChronoUnit.DAYS.between(toLocalDate(it), today).toInt() }
+    val revealHeadline =
+      when (daysSinceReveal) {
+        null -> context.getString(R.string.dashboard_never_revealed)
+        0 -> context.getString(R.string.dashboard_revealed_today)
+        else ->
+          context.resources.getQuantityString(
+            R.plurals.dashboard_last_revealed_days_ago,
+            daysSinceReveal,
+            daysSinceReveal,
+          )
+      }
 
     val revealsLast30 = activity.revealDays.count { it.isAfter(today.minusDays(30)) }
-    val frequencyLabel =
-      context.getString(
-        R.string.dashboard_frequency_value,
-        String.format(Locale.getDefault(), "%.1f", revealsLast30 / 4.0),
-      )
 
     return DashboardUiState(
       state = core.state,
@@ -178,12 +175,10 @@ constructor(
       appPreviews = previews.first,
       folderPreviews = previews.second,
       lastActionLabel = lastActionLabel,
-      daysSinceReveal = daysSinceReveal,
-      lastRevealedLabel = lastRevealedLabel,
-      frequencyLabel = frequencyLabel,
-      revealDaysThisMonth = revealDaysThisMonth,
-      today = today.dayOfMonth,
-      daysInMonth = today.lengthOfMonth(),
+      revealHeadline = revealHeadline,
+      revealRateLabel = revealRateLabel(revealsLast30),
+      revealDays = activity.revealDays,
+      today = today,
     )
   }
 
@@ -219,12 +214,21 @@ constructor(
       )
       .toString()
 
+  private fun revealRateLabel(revealsLast30: Int): String {
+    val perWeek = revealsLast30 * 7 / 30.0
+    val rounded = (perWeek * 10).roundToInt() / 10.0
+    val text = if (rounded % 1.0 == 0.0) rounded.toInt().toString() else rounded.toString()
+    return context.resources.getQuantityString(
+      R.plurals.dashboard_reveals_per_week,
+      rounded.roundToInt(),
+      text,
+    )
+  }
+
   private fun toLocalDate(timestamp: Long): LocalDate =
     Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()).toLocalDate()
 
   private companion object {
     const val MAX_PREVIEWS = 3
-    val dateFormatter: DateTimeFormatter =
-      DateTimeFormatter.ofPattern("EEE, MMM d", Locale.getDefault())
   }
 }
