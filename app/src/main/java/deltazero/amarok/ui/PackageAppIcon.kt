@@ -36,10 +36,11 @@ fun PackageAppIcon(
 ) {
   val context = LocalContext.current
   val configuration = LocalConfiguration.current
-  key(packageName, refreshKey, configuration) {
+  key(packageName, configuration) {
     var icon by remember { mutableStateOf<Drawable?>(null) }
 
-    LaunchedEffect(context) {
+    // The previous icon stays visible while a refresh reloads it.
+    LaunchedEffect(context, refreshKey) {
       icon =
         withContext(Dispatchers.IO) {
           try {
