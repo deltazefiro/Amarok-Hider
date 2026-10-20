@@ -5,11 +5,14 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
@@ -17,6 +20,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -63,9 +67,15 @@ class MainActivity : AmarokActivity() {
           NavHost(
             navController = navController,
             startDestination = AmarokRoute.DASHBOARD.route,
-            modifier = Modifier.padding(padding),
-            enterTransition = { fadeIn(tween(500)) },
-            exitTransition = { fadeOut(tween(500)) },
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+            enterTransition = {
+              tabSlideDirection()?.let { slideIntoContainer(it, tween(300)) }
+                ?: fadeIn(tween(durationMillis = 210, delayMillis = 90))
+            },
+            exitTransition = {
+              tabSlideDirection()?.let { slideOutOfContainer(it, tween(300)) }
+                ?: fadeOut(tween(durationMillis = 90))
+            },
           ) {
             composable(AmarokRoute.DASHBOARD.route) {
               DashboardScreen(onChangeStatus = { changeStatus() })
@@ -210,4 +220,12 @@ class MainActivity : AmarokActivity() {
       .setNegativeButton(getString(R.string.ok), null)
       .show()
   }
+}
+
+// Tabs slide in bottom-bar order; anything else (e.g. the app picker) returns null and fades.
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.tabSlideDirection(): SlideDirection? {
+  val from = AmarokRoute.entries.indexOfFirst { it.route == initialState.destination.route }
+  val to = AmarokRoute.entries.indexOfFirst { it.route == targetState.destination.route }
+  if (from < 0 || to < 0) return null
+  return if (to > from) SlideDirection.Left else SlideDirection.Right
 }
