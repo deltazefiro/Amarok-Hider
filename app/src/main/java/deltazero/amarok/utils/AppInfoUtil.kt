@@ -5,14 +5,15 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager.GET_META_DATA
 import android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS
 import android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES
-import android.graphics.drawable.Drawable
 import deltazero.amarok.R
 import deltazero.amarok.core.HiderStateRepository
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicLong
 
 class AppInfoUtil(context: Context, private val hiderStateRepo: HiderStateRepository) {
   private val pkgMgr = context.packageManager
   @Volatile private var appInfoList: List<AppInfo> = listOf()
+  private val refreshSequence = AtomicLong()
   private val predefinedRootApps =
     HashSet(context.resources.getStringArray(R.array.root_app_packages).asList())
 
@@ -34,6 +35,7 @@ class AppInfoUtil(context: Context, private val hiderStateRepo: HiderStateReposi
         GET_META_DATA or MATCH_DISABLED_COMPONENTS or MATCH_UNINSTALLED_PACKAGES
       )
 
+    val iconRefreshKey = refreshSequence.incrementAndGet()
     val newList = ArrayList<AppInfo>()
     for (applicationInfo in installedApplications) {
       // Filter out Amarok itself
@@ -45,7 +47,7 @@ class AppInfoUtil(context: Context, private val hiderStateRepo: HiderStateReposi
           pkgMgr.getApplicationLabel(applicationInfo).toString(),
           isSystemApp(applicationInfo),
           isRootApp(applicationInfo),
-          pkgMgr.getApplicationIcon(applicationInfo),
+          iconRefreshKey,
         )
 
       newList.add(appInfo)
@@ -93,13 +95,11 @@ class AppInfoUtil(context: Context, private val hiderStateRepo: HiderStateReposi
     private val label: String,
     val isSystemApp: Boolean,
     val isRootApp: Boolean,
-    private val icon: Drawable?,
+    val iconRefreshKey: Long = 0,
   ) {
     fun packageName(): String = packageName
 
     fun label(): String = label
-
-    fun icon(): Drawable? = icon
 
     override fun equals(other: Any?): Boolean {
       if (this === other) return true
@@ -109,7 +109,7 @@ class AppInfoUtil(context: Context, private val hiderStateRepo: HiderStateReposi
         label == other.label &&
         isSystemApp == other.isSystemApp &&
         isRootApp == other.isRootApp &&
-        icon == other.icon
+        iconRefreshKey == other.iconRefreshKey
     }
 
     override fun hashCode(): Int {
@@ -117,12 +117,12 @@ class AppInfoUtil(context: Context, private val hiderStateRepo: HiderStateReposi
       result = 31 * result + label.hashCode()
       result = 31 * result + isSystemApp.hashCode()
       result = 31 * result + isRootApp.hashCode()
-      result = 31 * result + (icon?.hashCode() ?: 0)
+      result = 31 * result + iconRefreshKey.hashCode()
       return result
     }
 
     override fun toString(): String {
-      return "AppInfo[packageName=$packageName, label=$label, isSystemApp=$isSystemApp, isRootApp=$isRootApp, icon=$icon]"
+      return "AppInfo[packageName=$packageName, label=$label, isSystemApp=$isSystemApp, isRootApp=$isRootApp, iconRefreshKey=$iconRefreshKey]"
     }
   }
 

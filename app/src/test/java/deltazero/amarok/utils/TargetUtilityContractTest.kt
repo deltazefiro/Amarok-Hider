@@ -53,9 +53,9 @@ class TargetUtilityContractTest {
 
   @Test
   fun appInfoRecordStoresConstructorValuesAndUsesRecordEquality() {
-    val first = AppInfoUtil.AppInfo("pkg.name", "Label", true, false, null)
-    val same = AppInfoUtil.AppInfo("pkg.name", "Label", true, false, null)
-    val different = AppInfoUtil.AppInfo("pkg.other", "Label", true, false, null)
+    val first = AppInfoUtil.AppInfo("pkg.name", "Label", true, false)
+    val same = AppInfoUtil.AppInfo("pkg.name", "Label", true, false)
+    val different = AppInfoUtil.AppInfo("pkg.other", "Label", true, false)
 
     assertEquals("pkg.name", first.packageName())
     assertEquals("Label", first.label())

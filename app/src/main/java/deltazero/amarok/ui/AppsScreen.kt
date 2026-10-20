@@ -1,7 +1,6 @@
 package deltazero.amarok.ui
 
 import android.content.res.Configuration
-import android.widget.ImageView
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
@@ -28,7 +27,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -152,9 +150,9 @@ private fun AppGridItem(
       Modifier.combinedClickable(onClick = onClick, onLongClick = onLongClick).padding(4.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
   ) {
-    AndroidView(
-      factory = { ctx -> ImageView(ctx) },
-      update = { iv -> iv.setImageDrawable(app.icon()) },
+    PackageAppIcon(
+      packageName = app.packageName(),
+      refreshKey = app.iconRefreshKey,
       modifier = Modifier.size(48.dp).alpha(if (isHidden) 0.4f else 1f),
     )
     Spacer(Modifier.height(4.dp))

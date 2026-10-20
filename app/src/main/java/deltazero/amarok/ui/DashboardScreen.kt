@@ -1,8 +1,6 @@
 package deltazero.amarok.ui
 
 import android.content.res.Configuration
-import android.graphics.drawable.Drawable
-import android.widget.ImageView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -65,7 +63,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
 import deltazero.amarok.core.Hider
@@ -75,8 +72,7 @@ import deltazero.amarok.ui.theme.AmarokYellow
 
 /** A single item shown in a stat card's preview row. */
 sealed interface PreviewItem {
-  /** A hidden app: its launcher [icon] (null if it couldn't be resolved) and [label]. */
-  data class App(val icon: Drawable?, val label: String) : PreviewItem
+  data class App(val packageName: String, val label: String) : PreviewItem
 
   /** A hidden folder, shown by its [name] (basename). */
   data class Folder(val name: String) : PreviewItem
@@ -449,14 +445,7 @@ private val avatarColors = listOf(AmarokYellow, Color(0xFF89C4F4), AmarokPurpleL
 @Composable
 private fun AvatarChip(app: PreviewItem.App, index: Int) {
   val shape = RoundedCornerShape(8.dp)
-  if (app.icon != null) {
-    AndroidView(
-      factory = { ctx -> ImageView(ctx) },
-      update = { it.setImageDrawable(app.icon) },
-      modifier = Modifier.size(28.dp).clip(shape),
-    )
-  } else {
-    // Fallback when the launcher icon can't be resolved: a colored tile with the first letter.
+  PackageAppIcon(app.packageName, modifier = Modifier.size(28.dp).clip(shape)) {
     Surface(
       shape = shape,
       color = avatarColors[index % avatarColors.size].copy(alpha = 0.7f),
@@ -726,9 +715,9 @@ private fun sampleUiState(state: Hider.State) =
     fileHiderName = "Obfuscate",
     appPreviews =
       listOf(
-        PreviewItem.App(icon = null, label = "Yelp"),
-        PreviewItem.App(icon = null, label = "Wire"),
-        PreviewItem.App(icon = null, label = "Telegram"),
+        PreviewItem.App(packageName = "com.yelp.android", label = "Yelp"),
+        PreviewItem.App(packageName = "com.wire", label = "Wire"),
+        PreviewItem.App(packageName = "org.telegram.messenger", label = "Telegram"),
       ),
     folderPreviews = listOf(PreviewItem.Folder("abc")),
     lastActionLabel = "3 min ago",
