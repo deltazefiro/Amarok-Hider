@@ -23,6 +23,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,10 +37,16 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import dagger.hilt.android.AndroidEntryPoint
 import deltazero.amarok.R
+import deltazero.amarok.core.SettingsRepository
 import deltazero.amarok.ui.theme.AmarokTheme
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class SetPasswordFragment : BottomSheetDialogFragment() {
+  @Inject lateinit var settingsRepo: SettingsRepository
+
   fun interface OnSetPasswordCallback {
     fun onSetPassword(password: String?)
   }
@@ -54,7 +61,8 @@ class SetPasswordFragment : BottomSheetDialogFragment() {
     ComposeView(requireContext()).apply {
       setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
       setContent {
-        AmarokTheme {
+        val settings by settingsRepo.settings.collectAsState()
+        AmarokTheme(dynamicColor = settings.dynamicColor) {
           SetPasswordSheet(
             onConfirm = { password ->
               callback?.onSetPassword(password)

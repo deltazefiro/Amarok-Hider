@@ -83,6 +83,7 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 
 - Settings persistence is handled by `SettingsRepository.kt` using Preferences DataStore. It exposes a typed `SettingsSnapshot` flow and setter methods.
 - Hide-model persistence is handled by `HiderStateRepository.kt` using Preferences DataStore. It exposes managed/hidden app and folder flows plus managed-item mutation helpers.
+- Compose hosts (`MainActivity`, `SetPasswordFragment`, and `PasswordAuthFragment`) observe settings and pass `dynamicColor` to `AmarokTheme`. Changes update Compose immediately: enabled uses wallpaper colours on Android 12+, while disabled or unsupported uses Amarok's palette. View-based activity colours are applied at startup and still require a restart.
 - UI is implemented under `app/src/main/java/deltazero/amarok/ui/settings/`.
 - `SettingsRoute.kt` wires the screen to `SettingsViewModel`, platform callbacks, and update checks.
 - `SettingsScreen.kt` owns the scaffold and section ordering.
