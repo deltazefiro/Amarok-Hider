@@ -1,5 +1,7 @@
 # Amarok Project Overview
 
+Current limitations: [Development notices](dev-notice.md).
+
 ## Hiding Management
 
 **Files:** `app/src/main/java/deltazero/amarok/core/Hider.kt`, `HiderController.kt`, `HiderStateRepository.kt`, `SettingsRepository.kt`, `ActivityRepository.kt`
