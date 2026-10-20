@@ -16,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
@@ -43,9 +44,9 @@ class ActivityRepository @Inject constructor(@ApplicationContext context: Contex
 
   val revealDays: StateFlow<Set<LocalDate>> =
     dataStore.data
-      .map { prefs ->
-        (prefs[Keys.REVEAL_DAYS] ?: emptySet()).mapNotNullTo(mutableSetOf(), ::parseDate)
-      }
+      .map { it[Keys.REVEAL_DAYS] ?: emptySet() }
+      .distinctUntilChanged()
+      .map { days -> days.mapNotNullTo(mutableSetOf(), ::parseDate) }
       .stateIn(scope, SharingStarted.Eagerly, emptySet())
 
   suspend fun recordHide(at: Long = System.currentTimeMillis()) =

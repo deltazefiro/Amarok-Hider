@@ -8,7 +8,7 @@ The DataStore-backed repositories own persisted facts. `HiderController` (`@Sing
 
 - **Persisted configuration:** `SettingsRepository.settings: StateFlow<SettingsSnapshot>` owns settings such as hider modes, XHide flags, quick-hide settings, security settings, appearance, and updates.
 - **Persisted hide model:** `HiderStateRepository` owns `managedApps`, `managedFolders`, `hiddenApps`, and `hiddenFolders`. Managed items are user configuration; hidden sets are the persisted result of successful `Hider` operations.
-- **Persisted activity (dashboard):** `ActivityRepository` (DataStore `activity`) owns `lastHiddenAt`, `lastRevealedAt`, and `revealDays` (set of `LocalDate`s on which an unhide occurred, pruned to a 92-day window). `HiderController` stamps these via `recordActivity()` after a successful `processAll/processApps/processFolders` (only when something was actually processed). Consumed by `MainViewModel` to derive the dashboard's "X min ago", days-since-reveal, last-revealed date, frequency, and reveal calendar.
+- **Persisted activity (dashboard):** `ActivityRepository` (DataStore `activity`) owns `lastHiddenAt`, `lastRevealedAt`, and `revealDays` (set of `LocalDate`s on which an unhide occurred, pruned to a 371-day window). `HiderController` stamps these via `recordActivity()` after a successful `processAll/processApps/processFolders` (only when something was actually processed). Consumed by `MainViewModel` for the dashboard's relative action time, reveal headline, weekly rate, and reveal heatmap. The rate counts distinct reveal days in the last 30 days × 7/30, not individual actions; it uses locale-aware numbers with at most one decimal. Timestamp-only writes do not reparse reveal history.
 - **State:** `Hider.state: StateFlow<State>` — derived from repository-backed app/folder state plus transient per-item processing sets. Aggregate state stays `PROCESSING` while any app or folder entry is processing, so dashboard/quick-hide observers do not see a settled state until all active targets finish.
 - **Unified process:** `Hider.processAll(context, Hider.Action)` computes all managed app/folder targets, marks them processing up front, then runs app and folder hider work concurrently; blocking I/O runs on `Dispatchers.IO`.
 - **Targeted operations:** `Hider.processApps()` and `Hider.processFolders()` handle explicit app/folder sets. They ignore keys already processing, but no longer block different keys.
@@ -62,18 +62,20 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 | Files | `FilesScreen` | `FilesScreen.kt` |
 | Settings | `SettingsScreen` | `settings/SettingsScreen.kt` |
 
-**Navigation setup:** `AmarokNavigation.kt` defines the `NavHost`, routes, and bottom nav bar.
+**Navigation setup:** `AmarokNavigation.kt` defines routes and the bottom nav bar; `MainActivity.kt` hosts the `NavHost`. Tab transitions follow bottom-bar order using layout-relative start/end slides, including RTL layouts. Non-tab routes use fade-through transitions. The host consumes its scaffold padding's window insets so tab scaffolds do not add system-bar spacing twice.
 
 **ViewModels:**
-- `MainViewModel.kt` — hider state, managed counts, hider mode names (used by `DashboardScreen`)
+- `MainViewModel.kt` — hider state, managed counts, hider mode names, and activity labels for `DashboardScreen`.
 - `AppsViewModel.kt` — managed apps list, per-app hidden/processing state, hide/unhide actions
 - `FilesViewModel.kt` — managed folders list, per-folder hidden/processing state, add/remove/hide/unhide actions
 - `settings/SettingsViewModel.kt` — settings state and action methods
 - `AppPickerViewModel.kt` — app picker for selecting which apps to hide (used by `AppPickerScreen`)
 
+**Dashboard:** `DashboardScreen.kt` reserves reveal-header space for the weekly rate and ellipsizes long headlines. The heatmap caches locale-aligned calendar dates and keeps each month label in its week column.
+
 **App picker:** `AppPickerScreen.kt` — navigated to from `AppsScreen`'s edit button via NavHost route `app_picker`.
 
-**App icons:** `AppInfoUtil` publishes metadata without decoding icons. `PackageAppIcon.kt` loads icons on IO for composed picker rows, app-grid cells, and dashboard previews, with fixed-size fallbacks while loading or unavailable. Requests reset when the package name or resource configuration changes; picker and grid icons also reload after a successful metadata refresh. Dashboard requests use package identity and configuration only. Drawables stay local to each composed item, without a shared cache. Metadata enumeration and label loading remain eager.
+**App icons:** `AppInfoUtil` publishes metadata without decoding icons. `PackageAppIcon.kt` loads icons on IO for composed picker rows, app-grid cells, and dashboard previews, with fixed-size fallbacks on initial/reset loads or when unavailable. Requests reset when the package name or resource configuration changes; picker and grid icons also reload after a successful metadata refresh, keeping the existing drawable visible during that reload. Dashboard requests use package identity and configuration only. Drawables stay local to each composed item, without a shared cache. Metadata enumeration and label loading remain eager.
 
 ## Settings and Persistence
 

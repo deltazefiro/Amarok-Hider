@@ -17,6 +17,7 @@ import deltazero.amarok.core.HiderStateRepository
 import deltazero.amarok.core.SettingsRepository
 import deltazero.amarok.filehider.FileHider
 import deltazero.amarok.filehider.FileHiderMode
+import java.text.NumberFormat
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -150,6 +151,7 @@ constructor(
       when (daysSinceReveal) {
         null -> context.getString(R.string.dashboard_never_revealed)
         0 -> context.getString(R.string.dashboard_revealed_today)
+        1 -> context.getString(R.string.dashboard_revealed_yesterday)
         else ->
           context.resources.getQuantityString(
             R.plurals.dashboard_last_revealed_days_ago,
@@ -217,10 +219,13 @@ constructor(
   private fun revealRateLabel(revealsLast30: Int): String {
     val perWeek = revealsLast30 * 7 / 30.0
     val rounded = (perWeek * 10).roundToInt() / 10.0
-    val text = if (rounded % 1.0 == 0.0) rounded.toInt().toString() else rounded.toString()
+    val text =
+      NumberFormat.getNumberInstance(context.resources.configuration.locales[0])
+        .apply { maximumFractionDigits = 1 }
+        .format(rounded)
     return context.resources.getQuantityString(
       R.plurals.dashboard_reveals_per_week,
-      rounded.roundToInt(),
+      if (rounded == 1.0) 1 else 2,
       text,
     )
   }
