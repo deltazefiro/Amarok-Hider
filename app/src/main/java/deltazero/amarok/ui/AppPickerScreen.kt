@@ -1,6 +1,5 @@
 package deltazero.amarok.ui
 
-import android.widget.ImageView
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -28,7 +27,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
 import deltazero.amarok.ui.theme.AmarokTheme
@@ -164,9 +162,9 @@ fun AppPickerScreen(
             label = app.label(),
             packageName = app.packageName(),
             icon = {
-              AndroidView(
-                factory = { ctx -> ImageView(ctx) },
-                update = { iv -> iv.setImageDrawable(app.icon()) },
+              PackageAppIcon(
+                packageName = app.packageName(),
+                refreshKey = app.iconRefreshKey,
                 modifier = Modifier.size(40.dp),
               )
             },

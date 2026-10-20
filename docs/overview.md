@@ -73,6 +73,8 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 
 **App picker:** `AppPickerScreen.kt` — navigated to from `AppsScreen`'s edit button via NavHost route `app_picker`.
 
+**App icons:** `AppInfoUtil` publishes metadata without decoding icons. `PackageAppIcon.kt` loads icons on IO for composed picker rows, app-grid cells, and dashboard previews, with fixed-size fallbacks while loading or unavailable. Requests reset when the package name or resource configuration changes; picker and grid icons also reload after a successful metadata refresh. Dashboard requests use package identity and configuration only. Drawables stay local to each composed item, without a shared cache. Metadata enumeration and label loading remain eager.
+
 ## Settings and Persistence
 
 - Settings persistence is handled by `SettingsRepository.kt` using Preferences DataStore. It exposes a typed `SettingsSnapshot` flow and setter methods.

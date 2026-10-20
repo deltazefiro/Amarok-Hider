@@ -1,6 +1,8 @@
 package deltazero.amarok.ui
 
 import android.content.Context
+import android.content.pm.PackageManager
+import android.content.res.Resources
 import android.text.format.DateUtils
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -185,17 +187,26 @@ constructor(
     )
   }
 
-  private fun loadAppPreview(pkgName: String): PreviewItem.App =
-    try {
-      val pm = context.packageManager
-      val info = pm.getApplicationInfo(pkgName, 0)
-      PreviewItem.App(
-        icon = pm.getApplicationIcon(info),
-        label = pm.getApplicationLabel(info).toString(),
-      )
-    } catch (e: Exception) {
-      PreviewItem.App(icon = null, label = pkgName.substringAfterLast('.'))
-    }
+  private fun loadAppPreview(pkgName: String): PreviewItem.App {
+    val fallbackLabel = pkgName.substringAfterLast('.')
+    val label =
+      try {
+        val pm = context.packageManager
+        val info =
+          pm.getApplicationInfo(
+            pkgName,
+            PackageManager.MATCH_DISABLED_COMPONENTS or PackageManager.MATCH_UNINSTALLED_PACKAGES,
+          )
+        pm.getApplicationLabel(info).toString()
+      } catch (_: PackageManager.NameNotFoundException) {
+        fallbackLabel
+      } catch (_: Resources.NotFoundException) {
+        fallbackLabel
+      } catch (_: SecurityException) {
+        fallbackLabel
+      }
+    return PreviewItem.App(packageName = pkgName, label = label)
+  }
 
   private fun folderName(path: String): String =
     path.trimEnd('/').substringAfterLast('/').ifEmpty { path }
