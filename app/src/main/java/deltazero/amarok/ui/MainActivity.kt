@@ -227,5 +227,5 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.tabSlideDirection(
   val from = AmarokRoute.entries.indexOfFirst { it.route == initialState.destination.route }
   val to = AmarokRoute.entries.indexOfFirst { it.route == targetState.destination.route }
   if (from < 0 || to < 0) return null
-  return if (to > from) SlideDirection.Left else SlideDirection.Right
+  return if (to > from) SlideDirection.Start else SlideDirection.End
 }

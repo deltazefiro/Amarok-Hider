@@ -43,6 +43,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -545,12 +546,24 @@ private fun RevealActivityCard(data: DashboardUiState, modifier: Modifier = Modi
     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
   ) {
     Column(modifier = Modifier.padding(16.dp)) {
-      CardHeader(icon = Icons.Default.History, title = data.revealHeadline) {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        Icon(Icons.Default.History, contentDescription = null, modifier = Modifier.size(20.dp))
+        Text(
+          text = data.revealHeadline,
+          style = MaterialTheme.typography.titleSmall,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.weight(1f),
+        )
         Text(
           text = data.revealRateLabel,
           style = MaterialTheme.typography.bodySmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
           maxLines = 1,
+          softWrap = false,
         )
       }
       Spacer(Modifier.height(12.dp))
@@ -594,16 +607,19 @@ private fun RevealHeatmap(revealDays: Set<LocalDate>, today: LocalDate) {
       ((maxWidth + heatmapGap) / (heatmapCellSize + heatmapGap))
         .toInt()
         .coerceIn(1, heatmapMaxWeeks)
-    val firstWeekStart =
-      today.with(TemporalAdjusters.previousOrSame(firstDayOfWeek)).minusWeeks(weekCount - 1L)
     val weeks =
-      List(weekCount) { w ->
-        List(7) { d -> firstWeekStart.plusWeeks(w.toLong()).plusDays(d.toLong()) }
+      remember(today, firstDayOfWeek, weekCount) {
+        val firstWeekStart =
+          today.with(TemporalAdjusters.previousOrSame(firstDayOfWeek)).minusWeeks(weekCount - 1L)
+        List(weekCount) { w ->
+          val weekStart = firstWeekStart.plusWeeks(w.toLong())
+          List(7) { d -> weekStart.plusDays(d.toLong()) }
+        }
       }
 
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        weeks.forEach { week ->
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+      weeks.forEach { week ->
+        Column(Modifier.width(heatmapCellSize)) {
           Column(verticalArrangement = Arrangement.spacedBy(heatmapGap)) {
             week.forEach { date ->
               val color =
@@ -617,21 +633,16 @@ private fun RevealHeatmap(revealDays: Set<LocalDate>, today: LocalDate) {
               )
             }
           }
-        }
-      }
-      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        weeks.forEach { week ->
+          Spacer(Modifier.height(4.dp))
           val monthStart = week.firstOrNull { it.dayOfMonth == 1 }
-          Box(Modifier.width(heatmapCellSize)) {
-            if (monthStart != null) {
-              Text(
-                text = monthStart.month.getDisplayName(TextStyle.SHORT, locale),
-                style = MaterialTheme.typography.labelSmall,
-                color = scheme.onSurfaceVariant,
-                softWrap = false,
-                modifier = Modifier.wrapContentWidth(Alignment.Start, unbounded = true),
-              )
-            }
+          if (monthStart != null) {
+            Text(
+              text = monthStart.month.getDisplayName(TextStyle.SHORT, locale),
+              style = MaterialTheme.typography.labelSmall,
+              color = scheme.onSurfaceVariant,
+              softWrap = false,
+              modifier = Modifier.wrapContentWidth(Alignment.Start, unbounded = true),
+            )
           }
         }
       }

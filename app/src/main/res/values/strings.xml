@@ -19,9 +19,10 @@
     <string name="dashboard_apps_unit">apps</string>
     <string name="dashboard_folders">folders</string>
     <string name="dashboard_revealed_today">Revealed today</string>
+    <string name="dashboard_revealed_yesterday">Last revealed yesterday</string>
     <string name="dashboard_never_revealed">Never revealed</string>
     <plurals name="dashboard_last_revealed_days_ago">
-        <item quantity="one">Last revealed yesterday</item>
+        <item quantity="one">Last revealed %d day ago</item>
         <item quantity="other">Last revealed %d days ago</item>
     </plurals>
     <plurals name="dashboard_reveals_per_week">
