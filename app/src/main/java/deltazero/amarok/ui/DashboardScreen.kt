@@ -2,14 +2,13 @@ package deltazero.amarok.ui
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,28 +16,30 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumTopAppBar
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -52,23 +53,28 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
 import deltazero.amarok.core.Hider
 import deltazero.amarok.ui.theme.AmarokPurpleLight
 import deltazero.amarok.ui.theme.AmarokTheme
 import deltazero.amarok.ui.theme.AmarokYellow
+import java.time.LocalDate
+import java.time.format.TextStyle
+import java.time.temporal.TemporalAdjusters
+import java.time.temporal.WeekFields
 
 /** A single item shown in a stat card's preview row. */
 sealed interface PreviewItem {
@@ -94,12 +100,10 @@ data class DashboardUiState(
   val appPreviews: List<PreviewItem> = emptyList(),
   val folderPreviews: List<PreviewItem> = emptyList(),
   val lastActionLabel: String = "",
-  val daysSinceReveal: Int? = null,
-  val lastRevealedLabel: String = "",
-  val frequencyLabel: String = "",
-  val revealDaysThisMonth: Set<Int> = emptySet(),
-  val today: Int = 1,
-  val daysInMonth: Int = 30,
+  val revealHeadline: String = "",
+  val revealRateLabel: String = "",
+  val revealDays: Set<LocalDate> = emptySet(),
+  val today: LocalDate = LocalDate.now(),
 )
 
 internal enum class DashboardStatus {
@@ -127,6 +131,7 @@ fun DashboardScreen(onChangeStatus: () -> Unit, viewModel: MainViewModel = hiltV
   DashboardScreen(uiState = uiState, onChangeStatus = onChangeStatus)
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(uiState: DashboardUiState, onChangeStatus: () -> Unit) {
   val state = uiState.state
@@ -135,33 +140,22 @@ fun DashboardScreen(uiState: DashboardUiState, onChangeStatus: () -> Unit) {
   val status = dashboardStatus(state, hiddenItemCount, itemCount)
   val isHidden = status == DashboardStatus.HIDDEN
 
-  Box(modifier = Modifier.fillMaxSize()) {
+  val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+  Scaffold(
+    modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+    topBar = {
+      MediumTopAppBar(
+        title = { Text(stringResource(R.string.dashboard)) },
+        scrollBehavior = scrollBehavior,
+      )
+    },
+    floatingActionButton = {
+      DashboardFab(state = state, isHidden = isHidden, onClick = onChangeStatus)
+    },
+  ) { padding ->
     Column(
-      modifier =
-        Modifier.fillMaxSize()
-          .verticalScroll(rememberScrollState())
-          .windowInsetsPadding(WindowInsets.safeDrawing)
+      modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())
     ) {
-      Spacer(Modifier.height(8.dp))
-
-      // Top bar: title + overflow menu
-      Row(
-        modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 12.dp, top = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        Text(
-          text = stringResource(R.string.app_name),
-          style = MaterialTheme.typography.headlineSmall,
-          fontWeight = FontWeight.Bold,
-          modifier = Modifier.weight(1f),
-        )
-        IconButton(onClick = {}) {
-          Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.dashboard_more))
-        }
-      }
-
-      Spacer(Modifier.height(8.dp))
-
       val pad = Modifier.padding(horizontal = 16.dp)
 
       HeroStatusCard(
@@ -178,9 +172,7 @@ fun DashboardScreen(uiState: DashboardUiState, onChangeStatus: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
       ) {
         StatCard(
-          icon = {
-            Icon(Icons.Default.Apps, contentDescription = null, modifier = Modifier.size(20.dp))
-          },
+          icon = Icons.Default.Apps,
           title = stringResource(R.string.apps),
           mode = uiState.appHiderName,
           enabled = uiState.appHiderEnabled,
@@ -191,9 +183,7 @@ fun DashboardScreen(uiState: DashboardUiState, onChangeStatus: () -> Unit) {
           modifier = Modifier.weight(1f).fillMaxHeight(),
         )
         StatCard(
-          icon = {
-            Icon(Icons.Outlined.Folder, contentDescription = null, modifier = Modifier.size(20.dp))
-          },
+          icon = Icons.Outlined.Folder,
           title = stringResource(R.string.files),
           mode = uiState.fileHiderName,
           enabled = uiState.fileHiderEnabled,
@@ -212,41 +202,40 @@ fun DashboardScreen(uiState: DashboardUiState, onChangeStatus: () -> Unit) {
       // Bottom space so the scrolling content clears the FAB.
       Spacer(Modifier.height(96.dp))
     }
-
-    ExtendedFloatingActionButton(
-      onClick = { if (state != Hider.State.PROCESSING) onChangeStatus() },
-      text = {
-        Text(
-          stringResource(
-            when {
-              state == Hider.State.PROCESSING -> R.string.processing
-              isHidden -> R.string.unhide
-              else -> R.string.hide
-            }
-          )
-        )
-      },
-      icon = {
-        if (state == Hider.State.PROCESSING) {
-          CircularProgressIndicator(
-            modifier = Modifier.size(24.dp),
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
-            strokeWidth = 3.dp,
-          )
-        } else {
-          Icon(
-            painter = painterResource(if (isHidden) R.drawable.ic_wolf else R.drawable.ic_paw),
-            contentDescription = null,
-            modifier = Modifier.size(24.dp),
-          )
-        }
-      },
-      modifier =
-        Modifier.align(Alignment.BottomEnd)
-          .windowInsetsPadding(WindowInsets.safeDrawing)
-          .padding(16.dp),
-    )
   }
+}
+
+@Composable
+private fun DashboardFab(state: Hider.State, isHidden: Boolean, onClick: () -> Unit) {
+  ExtendedFloatingActionButton(
+    onClick = { if (state != Hider.State.PROCESSING) onClick() },
+    text = {
+      Text(
+        stringResource(
+          when {
+            state == Hider.State.PROCESSING -> R.string.processing
+            isHidden -> R.string.unhide
+            else -> R.string.hide
+          }
+        )
+      )
+    },
+    icon = {
+      if (state == Hider.State.PROCESSING) {
+        CircularProgressIndicator(
+          modifier = Modifier.size(24.dp),
+          color = MaterialTheme.colorScheme.onPrimaryContainer,
+          strokeWidth = 3.dp,
+        )
+      } else {
+        Icon(
+          painter = painterResource(if (isHidden) R.drawable.ic_wolf else R.drawable.ic_paw),
+          contentDescription = null,
+          modifier = Modifier.size(24.dp),
+        )
+      }
+    },
+  )
 }
 
 @Composable
@@ -278,13 +267,7 @@ private fun HeroStatusCard(
         )
       }
 
-      Column(modifier = Modifier.padding(start = 20.dp, top = 20.dp, end = 20.dp, bottom = 36.dp)) {
-        Text(
-          text = stringResource(R.string.dashboard_currently).uppercase(),
-          style = MaterialTheme.typography.labelSmall,
-          letterSpacing = 1.2.sp,
-          color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
-        )
+      Column(modifier = Modifier.padding(start = 16.dp, top = 22.dp, end = 16.dp, bottom = 36.dp)) {
         Text(
           text = stringResource(status.labelRes),
           style = MaterialTheme.typography.headlineMedium,
@@ -323,7 +306,7 @@ private val DashboardStatus.labelRes: Int
 
 @Composable
 private fun StatCard(
-  icon: @Composable () -> Unit,
+  icon: ImageVector,
   title: String,
   mode: String,
   enabled: Boolean,
@@ -353,17 +336,7 @@ private fun StatCard(
       modifier =
         Modifier.fillMaxHeight().padding(16.dp).alpha(if (enabled || hasError) 1f else 0.38f)
     ) {
-      // Header stays on one line: title keeps its width, the mode chip is pushed to the
-      // trailing edge and ellipsizes ("OBFUS…") when there isn't room for the full mode.
-      Row(verticalAlignment = Alignment.CenterVertically) {
-        icon()
-        Spacer(Modifier.width(4.dp))
-        Text(text = title, style = MaterialTheme.typography.titleSmall, maxLines = 1)
-        Spacer(Modifier.width(4.dp))
-        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-          if (hasError) ErrorChip() else ModeChip(mode)
-        }
-      }
+      CardHeader(icon = icon, title = title) { if (hasError) ErrorChip() else ModeChip(mode) }
 
       Spacer(Modifier.height(12.dp))
 
@@ -466,19 +439,13 @@ private fun AvatarChip(app: PreviewItem.App, index: Int) {
 @Composable
 private fun FolderChip(label: String) {
   Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surface) {
-    Row(
-      verticalAlignment = Alignment.CenterVertically,
-      modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-    ) {
-      Icon(Icons.Outlined.Folder, contentDescription = null, modifier = Modifier.size(14.dp))
-      Spacer(Modifier.width(4.dp))
-      Text(
-        text = label,
-        style = MaterialTheme.typography.labelMedium,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
-    }
+    Text(
+      text = label,
+      style = MaterialTheme.typography.labelMedium,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+    )
   }
 }
 
@@ -577,116 +544,98 @@ private fun RevealActivityCard(data: DashboardUiState, modifier: Modifier = Modi
     modifier = modifier,
     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
   ) {
-    Column(modifier = Modifier.padding(20.dp)) {
-      Text(
-        text = stringResource(R.string.dashboard_reveal_activity).uppercase(),
-        style = MaterialTheme.typography.labelMedium,
-        letterSpacing = 1.2.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-      )
-      Spacer(Modifier.height(12.dp))
-      Row(verticalAlignment = Alignment.Top) {
-        Column(modifier = Modifier.weight(1f)) {
-          Row(verticalAlignment = Alignment.Bottom) {
-            Text(
-              text = data.daysSinceReveal?.toString() ?: "0",
-              style = MaterialTheme.typography.headlineMedium,
-              fontWeight = FontWeight.SemiBold,
-            )
-            Spacer(Modifier.width(6.dp))
-            Text(
-              text = stringResource(R.string.dashboard_days_ago),
-              style = MaterialTheme.typography.bodyMedium,
-              color = MaterialTheme.colorScheme.onSurfaceVariant,
-              modifier = Modifier.padding(bottom = 6.dp),
-            )
-          }
-          Spacer(Modifier.height(16.dp))
-          LabeledValue(stringResource(R.string.dashboard_last_revealed), data.lastRevealedLabel)
-          Spacer(Modifier.height(12.dp))
-          LabeledValue(stringResource(R.string.dashboard_frequency), data.frequencyLabel)
-        }
-
-        Spacer(Modifier.width(12.dp))
-
-        MiniCalendar(
-          daysInMonth = data.daysInMonth,
-          activeDays = data.revealDaysThisMonth,
-          today = data.today,
+    Column(modifier = Modifier.padding(16.dp)) {
+      CardHeader(icon = Icons.Default.History, title = data.revealHeadline) {
+        Text(
+          text = data.revealRateLabel,
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          maxLines = 1,
         )
       }
+      Spacer(Modifier.height(12.dp))
+      RevealHeatmap(revealDays = data.revealDays, today = data.today)
     }
   }
 }
 
+// Header stays on one line: the title keeps its width and the trailing content is pushed to the
+// end, where it may ellipsize ("OBFUS…") when space runs out.
 @Composable
-private fun LabeledValue(label: String, value: String) {
-  Column {
-    Text(
-      text = label.uppercase(),
-      style = MaterialTheme.typography.labelSmall,
-      letterSpacing = 1.sp,
-      color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    Text(
-      text = value,
-      style = MaterialTheme.typography.titleMedium,
-      fontWeight = FontWeight.SemiBold,
-    )
+private fun CardHeader(
+  icon: ImageVector,
+  title: String,
+  trailing: (@Composable () -> Unit)? = null,
+) {
+  Row(verticalAlignment = Alignment.CenterVertically) {
+    Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
+    Spacer(Modifier.width(8.dp))
+    Text(text = title, style = MaterialTheme.typography.titleSmall, maxLines = 1)
+    if (trailing != null) {
+      Spacer(Modifier.width(8.dp))
+      Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { trailing() }
+    }
   }
 }
 
-private val calendarCellSize = 22.dp
-private val calendarCellShape = RoundedCornerShape(6.dp)
+private const val heatmapMaxWeeks = 53
+private val heatmapCellSize = 10.dp
+private val heatmapGap = 3.dp
+private val heatmapCellShape = RoundedCornerShape(2.dp)
 
 @Composable
-private fun MiniCalendar(daysInMonth: Int, activeDays: Set<Int>, today: Int) {
-  val weeks = (1..daysInMonth).chunked(7)
-  Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-    weeks.forEach { week ->
-      Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-        week.forEach { day -> CalendarCell(day, activeDays, today) }
-        repeat(7 - week.size) { Spacer(Modifier.size(calendarCellSize)) }
+private fun RevealHeatmap(revealDays: Set<LocalDate>, today: LocalDate) {
+  val locale = LocalConfiguration.current.locales[0]
+  val firstDayOfWeek = WeekFields.of(locale).firstDayOfWeek
+  val scheme = MaterialTheme.colorScheme
+
+  BoxWithConstraints(Modifier.fillMaxWidth()) {
+    val weekCount =
+      ((maxWidth + heatmapGap) / (heatmapCellSize + heatmapGap))
+        .toInt()
+        .coerceIn(1, heatmapMaxWeeks)
+    val firstWeekStart =
+      today.with(TemporalAdjusters.previousOrSame(firstDayOfWeek)).minusWeeks(weekCount - 1L)
+    val weeks =
+      List(weekCount) { w ->
+        List(7) { d -> firstWeekStart.plusWeeks(w.toLong()).plusDays(d.toLong()) }
+      }
+
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        weeks.forEach { week ->
+          Column(verticalArrangement = Arrangement.spacedBy(heatmapGap)) {
+            week.forEach { date ->
+              val color =
+                when {
+                  date.isAfter(today) -> Color.Transparent
+                  date in revealDays -> scheme.primary
+                  else -> scheme.onSurface.copy(alpha = 0.07f)
+                }
+              Box(
+                Modifier.size(heatmapCellSize).clip(heatmapCellShape).drawBehind { drawRect(color) }
+              )
+            }
+          }
+        }
+      }
+      Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        weeks.forEach { week ->
+          val monthStart = week.firstOrNull { it.dayOfMonth == 1 }
+          Box(Modifier.width(heatmapCellSize)) {
+            if (monthStart != null) {
+              Text(
+                text = monthStart.month.getDisplayName(TextStyle.SHORT, locale),
+                style = MaterialTheme.typography.labelSmall,
+                color = scheme.onSurfaceVariant,
+                softWrap = false,
+                modifier = Modifier.wrapContentWidth(Alignment.Start, unbounded = true),
+              )
+            }
+          }
+        }
       }
     }
-  }
-}
-
-@Composable
-private fun CalendarCell(day: Int, activeDays: Set<Int>, today: Int) {
-  val scheme = MaterialTheme.colorScheme
-  val active = day in activeDays
-  val isToday = day == today
-  val isPast = day < today
-
-  val background =
-    when {
-      active -> scheme.primary
-      isPast -> scheme.surface
-      else -> Color.Transparent
-    }
-  val textColor =
-    when {
-      active -> scheme.onPrimary
-      day > today -> scheme.onSurfaceVariant.copy(alpha = 0.4f)
-      else -> scheme.onSurface
-    }
-
-  Box(
-    modifier =
-      Modifier.size(calendarCellSize)
-        .clip(calendarCellShape)
-        .let { if (background != Color.Transparent) it.drawBehind { drawRect(background) } else it }
-        .let { if (isToday) it.border(1.5.dp, scheme.primary, calendarCellShape) else it },
-    contentAlignment = Alignment.Center,
-  ) {
-    Text(
-      text = day.toString(),
-      style = MaterialTheme.typography.labelSmall,
-      color = textColor,
-      fontWeight = if (active || isToday) FontWeight.Bold else FontWeight.Normal,
-      textAlign = TextAlign.Center,
-    )
   }
 }
 
@@ -721,12 +670,13 @@ private fun sampleUiState(state: Hider.State) =
       ),
     folderPreviews = listOf(PreviewItem.Folder("abc")),
     lastActionLabel = "3 min ago",
-    daysSinceReveal = 3,
-    lastRevealedLabel = "Sun, Jun 14",
-    frequencyLabel = "1.5 days / week",
-    revealDaysThisMonth = setOf(3, 6, 14),
-    today = 18,
-    daysInMonth = 30,
+    revealHeadline = "Last revealed 3 days ago",
+    revealRateLabel = "~1 time per week",
+    revealDays =
+      listOf(3L, 9, 17, 26, 40, 52, 71, 98, 120, 133)
+        .map { LocalDate.of(2026, 6, 18).minusDays(it) }
+        .toSet(),
+    today = LocalDate.of(2026, 6, 18),
   )
 
 @Preview(showBackground = true, heightDp = 900)
