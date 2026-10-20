@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
@@ -50,7 +51,8 @@ class MainActivity : AmarokActivity() {
     super.onCreate(savedInstanceState)
 
     setContent {
-      AmarokTheme {
+      val settings by settingsRepo.settings.collectAsState()
+      AmarokTheme(dynamicColor = settings.dynamicColor) {
         navController = rememberNavController()
         val backStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = backStackEntry?.destination?.route
