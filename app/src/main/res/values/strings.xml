@@ -49,7 +49,7 @@
     <string name="no_apphider">Please select app-hiding mode in \"More settings\".</string>
     <string name="root_not_ava">Could not gain root access.</string>
     <string name="check_update_on_start">Auto update</string>
-    <string name="check_update_on_start_description">Check for new versions on startup.</string>
+    <string name="check_update_on_start_description">Check GitHub for new versions on startup.</string>
     <string name="check_update">Check for update</string>
     <string name="check_update_description">Current version: %s</string>
     <string name="update_ava">New version available</string>
@@ -61,10 +61,20 @@
     <string name="update_channel_release">Stable releases</string>
     <string name="update_channel_beta">Beta pre-releases</string>
     <string name="update_available_title">Update Available</string>
-    <string name="update_available_message">Version %s is now available for update.</string>
+    <string name="update_available_message">Version %s is available on GitHub.</string>
     <string name="view_on_github">View on GitHub</string>
     <string name="checking_update">Checking for updates…</string>
     <string name="update_check_failed">Failed to check for updates</string>
+    <string name="backup">Backup</string>
+    <string name="export_settings">Export settings</string>
+    <string name="export_settings_description">Save hidden apps, hidden folders and settings to a file. The app lock password is not included.</string>
+    <string name="export_settings_done">Settings exported</string>
+    <string name="export_settings_failed">Could not export settings: %s</string>
+    <string name="import_settings">Import settings</string>
+    <string name="import_settings_description">Restore hidden apps, hidden folders and settings from a file.</string>
+    <string name="import_settings_confirm">Replace your current hidden apps, hidden folders and settings with the ones in this file?</string>
+    <string name="import_settings_done">Settings imported. Restart Amarok to apply all of them.</string>
+    <string name="import_settings_invalid">This file is not an Amarok settings backup.</string>
     <string name="manually_set_path">Pick manually</string>
     <string name="manually_set_path_description">Caution: Ensure the what you select manually actually exists, as this is not validated.</string>
     <string name="view_github_repo">GitHub repository</string>
@@ -125,6 +135,13 @@
     <string name="notification_permission_denied">Notification permission denied.</string>
     <string name="quick_hide_notification_title">Privacy not hidden</string>
     <string name="quick_hide_notification_content">Your privacy is not hidden. Click to hide.</string>
+    <string name="restore_dismissed_notification">Keep notification</string>
+    <string name="restore_dismissed_notification_description">Bring the notification back if it is swiped away.</string>
+    <string name="tile_on">On</string>
+    <string name="tile_off">Off</string>
+    <string name="discreet_tile">Discreet tile</string>
+    <string name="discreet_tile_description">Give the quick settings tile a neutral name and icon, so it does not reveal Amarok on the lock screen.</string>
+    <string name="discreet_tile_label">Display mode</string>
     <string name="invalid_action">Invalid intent received: %s</string>
     <string name="password">Password</string>
     <string name="unlock">Unlock</string>
@@ -150,6 +167,19 @@
     <string name="filter">Filter</string>
     <string name="display_system_apps">Display system apps</string>
     <string name="display_root_apps">Display root-related apps</string>
+    <string name="app_options_hint">Long-press a ticked app for more options</string>
+    <string name="app_options_need_hidden">Tick the app first to set its options.</string>
+    <string name="app_option_icon_only">Hide the icon only, so the app keeps running</string>
+    <string name="app_option_icon_only_unsupported">Hide the icon only (needs Root or Shizuku mode)</string>
+    <string name="app_option_keep_disabled">Keep disabled after unhiding</string>
+    <string name="app_tag_icon_only">Icon only</string>
+    <string name="app_tag_keep_disabled">Stays disabled</string>
+    <string name="open_hidden_apps">Open Hidden Apps</string>
+    <string name="no_hidden_apps">No hidden apps yet.</string>
+    <string name="app_cannot_be_opened">This app has nothing to open.</string>
+    <string name="hide_apps_failed">Could not hide apps: %s</string>
+    <string name="unhide_apps_failed">Could not unhide apps: %s</string>
+    <string name="dhizuku_not_working">Dhizuku is not working. Check that it is still activated.</string>
     <string name="language">Language</string>
     <string name="follow_system">(Follow system)</string>
     <string name="language_description" translatable="false">Language / 语言 / Langue / Sprache / 言語</string>
@@ -165,14 +195,36 @@
     <string name="dark_theme_dark">Dark</string>
     <string name="app_name_calendar">Calendar</string>
     <string name="disguise">App disguise</string>
-    <string name="disguise_description">Disguise Amarok as a calendar app.</string>
+    <string name="disguise_description">Open Amarok as an ordinary calendar or calculator app.</string>
+    <string name="app_name_calculator">Calculator</string>
+    <string name="disguise_type">Disguise as</string>
+    <string name="disguise_type_calendar">Calendar</string>
+    <string name="disguise_type_calculator">Calculator</string>
+    <string name="calculator_unlock_equation">Unlock equation</string>
+    <string name="calculator_unlock_equation_dialog_message">Type this equation on the calculator and press = to open Amarok.</string>
+    <string name="calculator_unlock_equation_invalid">This equation cannot be typed on the calculator keypad.</string>
     <string name="hide_amarok_icon">Hide icon</string>
     <string name="hide_amarok_icon_description">Hide Amarok from the launcher. Dial *#*#262765#*#* to open the Amarok.</string>
     <string name="disable_security_when_unhidden">Disable security when unhidden</string>
     <string name="disable_security_when_unhidden_description">Disable disguise and app lock when not hidden.</string>
     <string name="calendar_about">Pure Calendar | by @koramA</string>
     <string name="close_disguise_spotlight_tip">Long press the <font fgcolor="#FCCA3E"><b>Year Number</b></font> to access Amarok.</string>
+    <string name="close_calculator_disguise_spotlight_tip">Type <font fgcolor="#FCCA3E"><b>^1</b></font> and press = to access Amarok.</string>
     <string name="spotlight_do_not_show_again">DON\'T SHOW AGAIN</string>
+    <string name="calendar_hold_time">Hold time</string>
+    <string name="calendar_hold_time_default">Standard long press</string>
+    <plurals name="calendar_hold_time_seconds">
+        <item quantity="one">Hold for %d second</item>
+        <item quantity="other">Hold for %d seconds</item>
+    </plurals>
+    <string name="calendar_secret_date">Secret date</string>
+    <string name="calendar_secret_date_off">Off. Hold the year to open Amarok.</string>
+    <string name="calendar_secret_date_on">Hold %s to open Amarok. Holding the year does nothing.</string>
+    <string name="calendar_secret_date_change">Change</string>
+    <string name="calendar_secret_date_turn_off">Turn off</string>
+    <string name="use_password">Use password</string>
+    <string name="secret_code_channel_name">Secret code</string>
+    <string name="secret_code_notification_title">Tap to continue</string>
     <string name="filehider_not_ava_title">File hiding unavailable</string>
     <string name="filehider_none">Disabled</string>
     <string name="filehider_none_description">Disable file hiding.</string>
@@ -182,6 +234,10 @@
     <string name="filehider_chmod_description">Change file permissions to make them unreadable. Root access required. The procedure is immediate.</string>
     <string name="filehider_nomedia">NoMedia Mode</string>
     <string name="filehider_nomedia_description">Simply adds .nomedia to folders. No root access required.</string>
+    <string name="filehider_dot_prefix">Dot Prefix Mode</string>
+    <string name="filehider_dot_prefix_description">Renames each hidden folder to start with a dot, which galleries and most file managers skip. Immediate, however many files it holds. No root access required.</string>
+    <string name="hide_new_files">Hide new files</string>
+    <string name="new_files_hidden_toast">New files hidden</string>
     <string name="welcome_title">Welcome</string>
     <string name="welcome_msg">Amarok is a free and freedom tool for hiding private files &amp; applications.\n\nPlease note that Amarok is not an encryption software, but rather a tool for hiding things. We strongly advise against using Amarok to protect confidential files and applications.\n\n<u>Disclaimers: Amarok is provided without any warranties or conditions. The user is fully responsible for any harm or consequences that may arise from using Amarok.</u></string>
     <string name="warning">WARNING</string>

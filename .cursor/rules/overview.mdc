@@ -15,6 +15,7 @@ Core Features
 - **Panic Button:** Floating button to trigger hide operations.
 - **Quick Settings Tile:** Direct access for quick hide/unhide.
 - **App Lock:** Protects with password/fingerprint.
+- **App Disguise:** Opens as a calendar or a working calculator instead of Amarok.
 
 ## Functional Index
 
@@ -37,6 +38,22 @@ The `Hider` class serves as the central management system for both file and app 
 - **Implementations (all extend `BaseFileHider`):**
   - **Obfuscation:** Implemented in `ObfuscateFileHider`
   - **Chmod Mode:** Implemented in `ChmodFileHider`
+  - **Dot Prefix Mode:** Implemented in `DotPrefixFileHider`, which renames each hidden folder to
+    `.folder` (the renaming itself is in `DotPrefixRenamer`)
+
+Obfuscation renames each entry to the Base64 of its name plus an ending mark that records how its
+contents were processed. Base64 is a third longer than what it encodes, so a name of roughly 186
+bytes or more will not fit in a directory entry; those entries take a short id instead and their
+original name is kept in `LongFilenameIndex`, a `.amk_names!amk` file in the same directory. The
+`!amk3`, `!amk4` and `!amk5` marks are the counterparts of `!amk`, `!amk1` and `!amk2` for names
+held that way. `LongFilenameIndex` has no Android dependency and is covered by the JVM unit tests
+under `app/src/test/`.
+
+When a folder cannot be renamed because a folder already holds the name it should take (it was
+recreated while hidden), `FolderMerger` moves its contents across without overwriting anything.
+Obfuscation also puts back each folder's modified time, so hiding does not reorder a list sorted
+by date. While hidden, `Hider.hideNewFiles()` runs the hide pass again for files added since; it
+is offered on the main screen and runs on screen off when auto hide is on.
 
 ### 3. App Hiding Implementations
 
@@ -47,6 +64,18 @@ The `Hider` class serves as the central management system for both file and app 
   - **Shizuku Mode:** `ShizukuAppHider.java`
   - **DSM Mode:** `DsmAppHider.java`
   - **Dhizuku Mode:** `DhizukuAppHider.java`
+
+Per-app options, set by long-pressing a ticked app in `SetHideAppActivity`:
+
+- **Icon only:** turns off just the app's launcher activities, so it keeps running (Root and
+  Shizuku only; `BaseAppHider.supportsComponentHiding()`). The components turned off are recorded
+  in `PrefMgr` so unhiding turns the same ones back on.
+- **Keep disabled:** unhiding makes the app visible without enabling it. Apps that were already
+  disabled before hiding get the same treatment, recorded at hide time by `AppStateUtil`.
+
+`AppHidePlan` splits the hidden list between those treatments; it has no Android dependency and is
+covered by the JVM unit tests. `Hider` catches app-hiding failures, so a broken mode (e.g. Dhizuku
+after its owner rights are revoked) reports an error and the files are still processed.
 
 ### 4. Settings and Preferences
 
@@ -60,6 +89,9 @@ The `Hider` class serves as the central management system for both file and app 
 - Appearance: `AppearanceCategory.java`
 - Work Mode: `WorkModeCategory.java`
 - XHide: `XHideCategory.java`
+- Backup: `BackupCategory.java` exports and imports every setting, including the hidden apps and
+  folders, through `utils/SettingsBackup.java` (covered by the JVM unit tests). Keys in
+  `SettingsBackup.EXCLUDED_KEYS`, such as the password and the current hidden state, stay out.
 
 #### To Add a New Setting
 
@@ -92,12 +124,40 @@ The main app and the module run in different processes, so they communicate with
 
 When a hide/unhide operation is triggered, the main app will call `XHidePrefBridge.commitNewValues()` to activate the module for system queries filtering.
 
-### 6. Quick Hide
+### 6. App Disguise
+
+**Enum:** `app/src/main/java/deltazero/amarok/utils/DisguiseType.java`
+
+When disguise is on, `AmarokActivity.onResume()` opens the disguise activity of the configured
+`DisguiseType` instead of Amarok. Each type pairs an activity with the launcher alias
+`LauncherIconController` enables for it, so the icon matches the app being imitated.
+
+- **Calendar:** `ui/CalendarActivity.java` — long press the year to dismiss the disguise. The
+  settings can require a longer hold, or a secret date to hold instead of the year; the rules
+  are in `utils/CalendarUnlock.java` (covered by the JVM unit tests) and the timing in
+  `utils/HoldGesture.java`.
+- **Calculator:** `ui/CalculatorActivity.java` — type the equation set in the settings and press
+  `=` to dismiss the disguise. Arithmetic lives in `utils/CalculatorEngine.java` and the keypad
+  rules in `utils/CalculatorInput.java`; both are free of Android dependencies and covered by the
+  JVM unit tests under `app/src/test/`.
+
+Either way, dismissing the disguise calls `SecurityUtil.dismissDisguise()` and finishes, which
+hands the user back to the app lock if one is set.
+
+The app lock (`ui/SecurityAuthActivity.java`) offers the biometric prompt once, then falls back to
+the password. The secret dial code (`receivers/DialerReceiver.java`) also posts a tap-to-open
+notification on Android 10+, where opening a screen from the background is blocked unless Amarok
+may draw over other apps.
+
+### 7. Quick Hide
 
 Provides multiple triggers for instant hide/unhide operations:
 
-- **Quick Settings Tile:** `QSTileService.java`
-- **Quick Hide Service:** `QuickHideService.java` (includes notification and panic button functionality)
+- **Quick Settings Tile:** `QSTileService.java`. Shows a neutral On/Off subtitle; the "Discreet
+  tile" setting swaps its name and icon for neutral ones.
+- **Quick Hide Service:** `QuickHideService.java` (includes notification and panic button functionality).
+  `onStartCommand` runs more than once per service, so the panic button is built only on the
+  first call. With "Keep notification" on, the notification's delete intent posts it again.
 - **Auto Hide on Screen Off:** Implemented via `ScreenStatusReceiver.java` and `AutoHideUtil.java`
 - **Intent API:** Managed by `ActionReceiver.java`
 - **Widget:** `ToggleWidget.java`

@@ -115,6 +115,16 @@
 
                         </LinearLayout>
 
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/main_bt_hide_new_files"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="-12dp"
+                            android:onClick="hideNewFiles"
+                            android:text="@string/hide_new_files"
+                            android:visibility="gone" />
+
 
                     </LinearLayout>
 
@@ -159,6 +169,21 @@
                 android:onClick="setHideApps"
                 android:text="@string/set_hide_apps"
                 app:icon="@drawable/ic_app"
+                app:iconPadding="15dp"
+                tools:targetApi="s" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/main_bt_open_hidden_apps"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginHorizontal="50dp"
+                android:layout_marginTop="8dp"
+                android:allowClickWhenDisabled="true"
+                android:gravity="start|center_vertical"
+                android:onClick="openHiddenApps"
+                android:text="@string/open_hidden_apps"
+                app:icon="@drawable/ic_open"
                 app:iconPadding="15dp"
                 tools:targetApi="s" />
 

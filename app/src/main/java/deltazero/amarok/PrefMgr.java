@@ -19,10 +19,12 @@ import deltazero.amarok.apphider.RootAppHider;
 import deltazero.amarok.apphider.ShizukuAppHider;
 import deltazero.amarok.filehider.BaseFileHider;
 import deltazero.amarok.filehider.ChmodFileHider;
+import deltazero.amarok.filehider.DotPrefixFileHider;
 import deltazero.amarok.filehider.NoMediaFileHider;
 import deltazero.amarok.filehider.NoneFileHider;
 import deltazero.amarok.filehider.ObfuscateFileHider;
 import deltazero.amarok.utils.UpdateUtil;
+import deltazero.amarok.utils.DisguiseType;
 
 public final class PrefMgr {
 
@@ -78,6 +80,11 @@ public final class PrefMgr {
     public static final String PANIC_BUTTON_Y = "panicButtonY";
     public static final String PANIC_BUTTON_LEFT_EDGE = "panicButtonLeftEdge";
     public static final String DARK_THEME = "darkTheme";
+    public static final String DISGUISE_TYPE = "disguiseType";
+    public static final String CALCULATOR_UNLOCK_EQUATION = "calculatorUnlockEquation";
+
+    /** Unlikely to be typed by accident, and short enough to remember. */
+    public static final String DEFAULT_CALCULATOR_UNLOCK_EQUATION = "1234+5678";
 
     public static Set<String> getHideFilePath() {
         // Return a defensive copy to avoid SharedPreferences caching issues
@@ -109,6 +116,60 @@ public final class PrefMgr {
 
     public static void setHideApps(Set<String> pkgNames) {
         mPrefEditor.putStringSet(HIDE_PKG_NAMES, pkgNames);
+        mPrefEditor.apply();
+    }
+
+    public static final String ICON_ONLY_PKG_NAMES = "iconOnlyPkgNames";
+    public static final String KEEP_DISABLED_PKG_NAMES = "keepDisabledPkgNames";
+    public static final String WERE_DISABLED_PKG_NAMES = "wereDisabledPkgNames";
+    public static final String ICON_HIDDEN_COMPONENTS = "iconHiddenComponents";
+
+    /**
+     * Apps whose launcher icon alone is hidden, so they keep running.
+     */
+    public static Set<String> getIconOnlyApps() {
+        return new HashSet<>(mPrefs.getStringSet(ICON_ONLY_PKG_NAMES, new HashSet<>()));
+    }
+
+    public static void setIconOnlyApps(Set<String> pkgNames) {
+        mPrefEditor.putStringSet(ICON_ONLY_PKG_NAMES, pkgNames);
+        mPrefEditor.apply();
+    }
+
+    /**
+     * Apps that stay disabled when everything else is unhidden.
+     */
+    public static Set<String> getKeepDisabledApps() {
+        return new HashSet<>(mPrefs.getStringSet(KEEP_DISABLED_PKG_NAMES, new HashSet<>()));
+    }
+
+    public static void setKeepDisabledApps(Set<String> pkgNames) {
+        mPrefEditor.putStringSet(KEEP_DISABLED_PKG_NAMES, pkgNames);
+        mPrefEditor.apply();
+    }
+
+    /**
+     * Apps that were already disabled when they were hidden, recorded so unhiding leaves them so.
+     */
+    public static Set<String> getWereDisabledApps() {
+        return new HashSet<>(mPrefs.getStringSet(WERE_DISABLED_PKG_NAMES, new HashSet<>()));
+    }
+
+    public static void setWereDisabledApps(Set<String> pkgNames) {
+        mPrefEditor.putStringSet(WERE_DISABLED_PKG_NAMES, pkgNames);
+        mPrefEditor.apply();
+    }
+
+    /**
+     * Launcher activities turned off to hide an icon, as "package/class", recorded so unhiding
+     * turns the same ones back on.
+     */
+    public static Set<String> getIconHiddenComponents() {
+        return new HashSet<>(mPrefs.getStringSet(ICON_HIDDEN_COMPONENTS, new HashSet<>()));
+    }
+
+    public static void setIconHiddenComponents(Set<String> components) {
+        mPrefEditor.putStringSet(ICON_HIDDEN_COMPONENTS, components);
         mPrefEditor.apply();
     }
 
@@ -147,6 +208,7 @@ public final class PrefMgr {
             case 1 -> new ObfuscateFileHider(context);
             case 2 -> new NoMediaFileHider(context);
             case 3 -> new ChmodFileHider(context);
+            case 4 -> new DotPrefixFileHider(context);
             default -> throw new IndexOutOfBoundsException("Should not reach here");
         };
     }
@@ -161,14 +223,22 @@ public final class PrefMgr {
             modeCode = 2;
         else if (mode == ChmodFileHider.class)
             modeCode = 3;
+        else if (mode == DotPrefixFileHider.class)
+            modeCode = 4;
         else
             throw new IndexOutOfBoundsException("Should not reach here");
         mPrefEditor.putInt(FILE_HIDER_MODE, modeCode);
         mPrefEditor.apply();
     }
 
+    /**
+     * Update checks go to GitHub. F-Droid users get their updates from F-Droid, so the FOSS build
+     * only checks once asked to.
+     */
+    public static final boolean DEFAULT_ENABLE_AUTO_UPDATE = !"foss".equals(BuildConfig.FLAVOR);
+
     public static boolean getEnableAutoUpdate() {
-        return mPrefs.getBoolean(IS_ENABLE_AUTO_UPDATE, true);
+        return mPrefs.getBoolean(IS_ENABLE_AUTO_UPDATE, DEFAULT_ENABLE_AUTO_UPDATE);
     }
 
     public static void setEnableAutoUpdate(boolean isEnable) {
@@ -259,6 +329,53 @@ public final class PrefMgr {
         mPrefEditor.apply();
     }
 
+    public static DisguiseType getDisguiseType() {
+        return DisguiseType.fromKey(mPrefs.getString(DISGUISE_TYPE, DisguiseType.CALENDAR.key));
+    }
+
+    public static void setDisguiseType(DisguiseType disguiseType) {
+        mPrefEditor.putString(DISGUISE_TYPE, disguiseType.key);
+        mPrefEditor.apply();
+    }
+
+    public static String getCalculatorUnlockEquation() {
+        return mPrefs.getString(CALCULATOR_UNLOCK_EQUATION, DEFAULT_CALCULATOR_UNLOCK_EQUATION);
+    }
+
+    public static void setCalculatorUnlockEquation(String equation) {
+        mPrefEditor.putString(CALCULATOR_UNLOCK_EQUATION, equation);
+        mPrefEditor.apply();
+    }
+
+    public static final String CALENDAR_HOLD_SECONDS = "calendarHoldSeconds";
+    public static final String CALENDAR_SECRET_DATE = "calendarSecretDate";
+
+    /**
+     * How long the calendar disguise must be held to open Amarok, in seconds. 0 is the system's
+     * long press.
+     */
+    public static int getCalendarHoldSeconds() {
+        return mPrefs.getInt(CALENDAR_HOLD_SECONDS, 0);
+    }
+
+    public static void setCalendarHoldSeconds(int seconds) {
+        mPrefEditor.putInt(CALENDAR_HOLD_SECONDS, seconds);
+        mPrefEditor.apply();
+    }
+
+    /**
+     * The date to hold in the calendar disguise instead of the year, as yyyy-mm-dd, or null.
+     */
+    @Nullable
+    public static String getCalendarSecretDate() {
+        return mPrefs.getString(CALENDAR_SECRET_DATE, null);
+    }
+
+    public static void setCalendarSecretDate(@Nullable String date) {
+        mPrefEditor.putString(CALENDAR_SECRET_DATE, date);
+        mPrefEditor.apply();
+    }
+
     public static boolean getHideAmarokIcon() {
         return mPrefs.getBoolean(HIDE_AMAROK_ICON, false);
     }
@@ -346,6 +463,33 @@ public final class PrefMgr {
 
     public static void setInvertTileColor(boolean invertTileColor) {
         mPrefEditor.putBoolean(INVERT_TILE_COLOR, invertTileColor);
+        mPrefEditor.apply();
+    }
+
+    public static final String DISCREET_TILE = "discreetTile";
+    public static final String RESTORE_DISMISSED_NOTIFICATION = "restoreDismissedNotification";
+
+    /**
+     * Whether the quick settings tile goes by a neutral name and icon instead of Amarok's.
+     */
+    public static boolean getDiscreetTile() {
+        return mPrefs.getBoolean(DISCREET_TILE, false);
+    }
+
+    public static void setDiscreetTile(boolean discreetTile) {
+        mPrefEditor.putBoolean(DISCREET_TILE, discreetTile);
+        mPrefEditor.apply();
+    }
+
+    /**
+     * Whether the quick hide notification comes back when swiped away.
+     */
+    public static boolean getRestoreDismissedNotification() {
+        return mPrefs.getBoolean(RESTORE_DISMISSED_NOTIFICATION, false);
+    }
+
+    public static void setRestoreDismissedNotification(boolean restore) {
+        mPrefEditor.putBoolean(RESTORE_DISMISSED_NOTIFICATION, restore);
         mPrefEditor.apply();
     }
 
