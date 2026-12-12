@@ -17,7 +17,7 @@
     <string name="debug_info_description">يعرض معلومات للمساعدة في استكشاف المشكلات وإصلاحها.</string>
     <string name="app_name_calendar">تقويم</string>
     <string name="about_description">عرض معلومات حول التطبيق.</string>
-    <string name="hidden_toast">مخفي</string>
+    <string name="hidden_toast">تم الاخفاء</string>
     <string name="obfuscate_filename_description">يجعل اسم الملف غير قابل للقراءة البشرية. ميزة أساسية لإخفاء الملفات لا يمكن إيقافها.</string>
     <string name="quick_hide_notification_title">الخصوصية ليست مخفية</string>
     <string name="apphider_shizuku">وضع Shizuku (Sui)</string>
@@ -29,16 +29,9 @@
     <string name="notification_permission_denied">تم رفض إذن الإشعار.</string>
     <string name="add_hide_files">إضافة مجلد مخفي</string>
     <string name="manually_set_path">اختر يدوياً</string>
-    <string name="folder_selector_hints">تلميحات لمحدد المجلد:
-\n← 1. انقر فوق \"استخدام هذا المجلد\" لتحديد المجلد
-\n← 2. حدد دائما ملفا على الجهاز
-\n← (مرر من يمين الشاشة لفتح الملفات المحلية)</string>
+    <string name="folder_selector_hints">تلميحات لمحدد المجلد: \n← 1. انقر فوق \"استخدام هذا المجلد\" لتحديد المجلد \n← 2. حدد دائما ملفا على الجهاز \n← (مرر من يمين الشاشة لفتح الملفات المحلية)</string>
     <string name="biometric_auth_description">استخدم المصادقة البيومترية للجهاز للوصول إلى Amarok، عندما يكون ذلك متاحًا.</string>
-    <string name="path_duplicated_description"><u>\'%1$s\'</u>
-\n
-\nيحتوي
-\n
-\n<u>\'%2$s\'</u></string>
+    <string name="path_duplicated_description"><u>\'%1$s\'</u> \n \nيحتوي \n \n<u>\'%2$s\'</u></string>
     <string name="shizuku_hidden_api_error">تعذر إخفاء التطبيق: تعذر الوصول إلى واجهة برمجة( API)تطبيقات نظام مدير الحزم.</string>
     <string name="dynamic_color_description">تمكين نسق الألوان الديناميكي.</string>
     <string name="password">‪كلمة مرور</string>
@@ -77,9 +70,7 @@
     <string name="obfuscate_text_file_enhanced">تشويش الملفات النصية بالكامل - محسن</string>
     <string name="invalid_action">تم استلام نية او نشاط غير صالحة: %s</string>
     <string name="check_update_on_start">التحديث تلقائياً</string>
-    <string name="force_unhide_confirm_msg">محاولة لاستعادة كل شيء؟
-\n
-\n<b>تحذير: </b> قد يؤدي هذا الخيار إلى إتلاف ملفاتك. استخدمه فقط عندما تواجه مشكلة ولا يمكنك أداء وظيفة \"الإظهار\" بشكل طبيعي.</string>
+    <string name="force_unhide_confirm_msg">محاولة لاستعادة كل شيء؟ \n \n<b>تحذير: </b> قد يؤدي هذا الخيار إلى إتلاف ملفاتك. استخدمه فقط عندما تواجه مشكلة ولا يمكنك أداء وظيفة \"الإظهار\" بشكل طبيعي.</string>
     <string name="set_password">تعيين كلمة المرور</string>
     <string name="set_hide_files">تحديد الملفات المخفية</string>
     <string name="apply_on_restart">أعد تشغيل التطبيق لتطبيق التغييرات الحديثة.</string>
@@ -93,12 +84,9 @@
     <string name="quick_hide_notification_description">يعرض إشعارًا دائمًا لتنبيه المستخدمين عندما لا يكون التطبيق مخفيًا.</string>
     <string name="quick_hide_notification_content">خصوصيتك ليست مخفية. انقر للاخفاء.</string>
     <string name="obfuscate_file_header">تشويش رؤوس الملفات</string>
-    <string name="apphider_root_description">إخفاء التطبيق من خلال صلاحيات الروت.
-\nيوصى به إذا كان جهازك به روت، ولكنه يحتاج إلى إطار عمل Xposed. مطلوب صلاحيات الروت.</string>
+    <string name="apphider_root_description">إخفاء التطبيق من خلال صلاحيات الروت. \nيوصى به إذا كان جهازك به روت، ولكنه يحتاج إلى إطار عمل Xposed. مطلوب صلاحيات الروت.</string>
     <string name="switch_file_hider">تبديل وضع إخفاء الملفات</string>
-    <string name="apphider_shizuku_description">إخفاء التطبيق مع Shizuku (أو Sui).
-\nموصى به إذا كان جهازك يعمل بنظام أندرويد 11+ أو يحتوي على إطار عمل Xposed. مطلوب Shizuku أو Sui مثبت ونشط.
-\n</string>
+    <string name="apphider_shizuku_description">إخفاء التطبيق مع Shizuku (أو Sui). \nموصى به إذا كان جهازك يعمل بنظام أندرويد 11+ أو يحتوي على إطار عمل Xposed. مطلوب Shizuku أو Sui مثبت ونشط. \n</string>
     <string name="apphider_none_description">أوقف إخفاء التطبيقات.</string>
     <string name="spotlight_do_not_show_again">عدم الظهور مرة أخرى</string>
     <string name="shizuku_permission_denied">Shizuku: تم رفض الإذن</string>
@@ -133,7 +121,7 @@
     <string name="usage_description">فتح مركز المساعدة.</string>
     <string name="never">أبداً</string>
     <string name="in_app_update_failed">الإصدار الجديد متاح، ولكن فشل التنزيل. يرجى التحديث يدويا.</string>
-    <string name="participate_translation_description">ساعدنا في ترجمة \t  إلى لغتك.</string>
+    <string name="participate_translation_description">ساعدنا في ترجمة \t إلى لغتك.</string>
     <string name="password_mismatch_error">كلمات المرور غير متطابقة.</string>
     <string name="check_update_description">الإصدار الحالي: %s</string>
     <string name="apphider_not_ava_title">الخدمة غير متوفرة</string>
@@ -158,11 +146,7 @@
     <string name="filehider_obfuscate_description">تشويش أسماء الملفات وتوقيعات الملفات. لا يتطلب صلاحيات الجذر. قد يستغرق بعض الوقت للمعالجة.</string>
     <string name="filehider_nomedia">وضع لا وسائط</string>
     <string name="filehider_none">معطّل</string>
-    <string name="welcome_msg">Amarok هي أداة مجانية وحرة لإخفاء الملفات والتطبيقات الخاصة.
-\n
-\nيرجى ملاحظة أن Amarok ليس برنامج تشفير، بل أداة لإخفاء الأشياء. ننصح بشدة بعدم استخدام Amarok لحماية الملفات والتطبيقات السرية.
-\n
-\n<u>إخلاء المسؤولية: يتم توفير Amarok دون أي ضمانات أو شروط. يتحمل المستخدم المسؤولية الكاملة عن أي ضرر أو عواقب قد تنشأ عن استخدام Amarok.</u></string>
+    <string name="welcome_msg">Amarok هي أداة مجانية وحرة لإخفاء الملفات والتطبيقات الخاصة. \n \nيرجى ملاحظة أن Amarok ليس برنامج تشفير، بل أداة لإخفاء الأشياء. ننصح بشدة بعدم استخدام Amarok لحماية الملفات والتطبيقات السرية. \n \n<u>إخلاء المسؤولية: يتم توفير Amarok دون أي ضمانات أو شروط. يتحمل المستخدم المسؤولية الكاملة عن أي ضرر أو عواقب قد تنشأ عن استخدام Amarok.</u></string>
     <string name="welcome_title">مرحباً</string>
     <string name="filehider_obfuscate">وضع التشويش</string>
     <string name="filehider_not_ava_title">إخفاء الملف غير متوفر</string>
@@ -208,4 +192,11 @@
     <string name="hide_from_recents_description">قم بإخفاء تطبيق Amarok من قائمة التطبيقات الحديثة.</string>
     <string name="hide_amarok_icon_dialog_title">إخفاء أيقونة Amarok</string>
     <string name="hide_amarok_icon_dialog_message">سيؤدي هذا الخيار إلى إخفاء Amarok من قائمة التطبيقات. يمكنك طلب الرقم *#*#262765#*#* (حيث يُكتب الرقم 262765 على لوحة مفاتيح T9 كلمة \"amarok\") للوصول إلى Amarok مرة أخرى.</string>
+    <string name="panic_button_color">لون زر الذعر</string>
+    <string name="panic_button_color_description">تخصيص لون زر الذعر.</string>
+    <string name="dark_theme_dark">مظلم</string>
+    <string name="dark_theme_light">ضوء</string>
+    <string name="dark_theme_follow_system">اتبع النظام</string>
+    <string name="dark_theme_description">حدد موضوع التطبيق</string>
+    <string name="dark_theme">موضوع مظلم</string>
 </resources>
