@@ -20,11 +20,11 @@
     <string name="more_settings">Daha fazla ayar</string>
     <string name="switch_file_hider">Dosya gizleme yöntemini değiştir</string>
     <string name="apply_on_restart">Yeni değişikliklerin etkili olabilmesi için uygulamayı yeniden başlatın.</string>
-    <string name="unhidden_toast">Gizleme kaldırıldı. Dikkatli ol.</string>
+    <string name="unhidden_toast">Gizleme kaldırıldı</string>
     <string name="show_debug_info">Hata ayıklama bilgisi</string>
     <string name="debug_info_description">Sorunları çözmeye yardımcı olacak bilgileri gösterir.</string>
     <string name="add_hide_files">Gizli klasör ekle</string>
-    <string name="remove_hide_path">Gizli klasörü kaldırmak istiyor musunuz\?</string>
+    <string name="remove_hide_path">Gizli klasörü kaldırmak istiyor musunuz?</string>
     <string name="remove_hide_path_description">‘%s’ klasörü gizlenenlerden kaldırılsın mı?</string>
     <string name="confirm">Onayla</string>
     <string name="not_local_storage_description">Seçtiğiniz dosyanın yerel hafızada olduğundan ve sanal bir dosya olmadığından emin olun.</string>
@@ -32,7 +32,7 @@
     <string name="path_duplicated">Gizli klasörü yinele</string>
     <string name="no_apphider">Lütfen “Daha fazla ayar” kısmından uygulama gizleme yöntemi seçin.</string>
     <string name="root_not_ava">Kök (root) erişimi alınamadı.</string>
-    <string name="check_update_on_start_description">Uygulama başlatıldığında Amarok için güncellemeleri kontrol et.</string>
+    <string name="check_update_on_start_description">Açılışta yeni sürümleri kontrol et.</string>
     <string name="check_update_description">Mevcut sürüm: %s</string>
     <string name="update_ava">Yeni sürüm mevcut</string>
     <string name="update_description">Amarok %s (%d) indirilip kurulabilir.</string>
@@ -45,14 +45,12 @@
     <string name="shizuku_permission_denied">Shizuku: İzin reddedildi</string>
     <string name="shizuku_not_working">Shizuku: Servis kullanılamıyor. Shizuku/Sui cihazınızda kurulu mu?</string>
     <string name="shizuku_hidden_api_error">Uygulama gizlenemedi: IPackageManager API erişimi sağlanamadı.</string>
-    <string name="apphider_not_ava_title">Uygulama gizleme devre dışı</string>
+    <string name="apphider_not_ava_title">Servis devredışı</string>
     <string name="apphider_none">Devre dışı bırakıldı</string>
     <string name="apphider_none_description">Uygulama gizlemeyi kapat.</string>
     <string name="apphider_root">Root (kök) yöntemi</string>
     <string name="apphider_shizuku">Shizuku (Sui) yöntemi</string>
-    <string name="apphider_shizuku_description">Shizuku (veya Sui) kullanarak uygulama gizleme.
-\nCihazınız Android 11 ve üzeri ise veya Xposed Framework yüklü ise bu yöntem önerilir . Shizuku (veya Sui) yüklü ve etkin olmalıdır.
-\n</string>
+    <string name="apphider_shizuku_description">Shizuku (veya Sui) kullanarak uygulama gizleme. \nCihazınız Android 11 ve üzeri ise veya Xposed Framework yüklü ise bu yöntem önerilir . Shizuku (veya Sui) yüklü ve etkin olmalıdır. \n</string>
     <string name="learn_more">Kurulum eğitimi</string>
     <string name="option_unava_when_hidden">Gizleme kapatılmadığı sürece seçenekler kullanılamıyor.</string>
     <string name="obfuscate_filename">Dosya adlarını gizle</string>
@@ -70,9 +68,9 @@
     <string name="alert_permission_denied">Diğer uygulamaların üzerinde gösterme izni reddedildi.</string>
     <string name="alert_permission_request_title">Açılır pencereler oluşturmak için izin gerekli</string>
     <string name="workmode">Çalışma yöntemi</string>
-    <string name="misc">Çeşitli</string>
+    <string name="misc">Çeşitli.</string>
     <string name="security">Güvenlik</string>
-    <string name="panic_button">Panik Butonu</string>
+    <string name="panic_button">Panik düğmesi</string>
     <string name="in_app_update_failed">Yeni sürüm mevcut ancak otomatik olarak güncellenemedi. Lütfen manuel olarak güncelleyin.</string>
     <string name="failed_to_open_doc_tree">Sistem dosya seçici açılamadı</string>
     <string name="failed_to_open_doc_tree_description">Hata! Sisteminizde varsayılan bir dosya yöneticisi yok. Lütfen \"Gizli klasör ekle\" düğmesine basılı tutun ve ardından yolu manuel olarak girin.</string>
@@ -89,17 +87,13 @@
     <string name="unhide">Gizlemeyi kaldır</string>
     <string name="about_description">Uygulama hakkında bilgi gösterir.</string>
     <string name="usage">Kullanım</string>
-    <string name="hidden_toast">Gizlendi. Arkana-yaslan-ve-rahatla~!</string>
-    <string name="folder_selector_hints">Klasör seçimi için ipuçları:
-\n\t 1. Klasörü seçmek için “Bu klasörü kullan”a tıklayın
-\n\t 2. Cihaz hafızasında bulunan bir dosyayı seçtiğinizden emin olun
-\n\t(Yerel dosyalara erişmek için ekranın sağından kaydırın)</string>
+    <string name="hidden_toast">Gizlendi</string>
+    <string name="folder_selector_hints">Klasör seçimi için ipuçları: \n\t 1. Klasörü seçmek için “Bu klasörü kullan”a tıklayın \n\t 2. Cihaz hafızasında bulunan bir dosyayı seçtiğinizden emin olun \n\t(Yerel dosyalara erişmek için ekranın sağından kaydırın)</string>
     <string name="not_local_storage">Desteklenmeyen dizin</string>
     <string name="check_update_on_start">Otomatik güncelleme</string>
     <string name="path_duplicated_description"><u>\'%1$s\'</u>\n\niçerir\n\n<u>\'%2$s\'</u></string>
     <string name="check_update">Güncellemeleri kontrol et</string>
-    <string name="apphider_root_description">Root (kök) erişimi ile uygulama gizleme.
-\nCihazınızda root erişimi varsa ve Xposed Framework etkin değilse bu yöntem önerilir. Root izni gereklidir.</string>
+    <string name="apphider_root_description">Root (kök) erişimi ile uygulama gizleme. \nCihazınızda root erişimi varsa ve Xposed Framework etkin değilse bu yöntem önerilir. Root izni gereklidir.</string>
     <string name="manually_set_path_description">Dikkat: Seçtiğiniz dizinin varlığından emin olun çünkü dizinin geçerliliği doğrulanamıyor.</string>
     <string name="shizuku_service_not_running">Shizuku: Hizmet çalışmıyor.</string>
     <string name="panic_button_description">Acil durumlarda uygulamaları ve dosyaları gizlemek için kullanılan yüzen bir buton görüntüler. Amarok gizli değilken diğer tüm uygulamaların üzerinde gösterilir.</string>
@@ -126,16 +120,14 @@
     <string name="app_lock_description">Amarok\'a erişmek için parola girmeyi gerektir.</string>
     <string name="biometric_auth_description">Amarok\'a erişmek için mümkünse cihazın biyometrik kimlik doğrulama verilerini kullan.</string>
     <string name="dhizuku_pre_v5">Dhizuku: Desteklenmeyen Dhizuku sürümü. Lütfen Dhizuku\'yu 5 ya da daha yüksek bir sürüme güncelleyin.</string>
-    <string name="apphider_dhizuku_description">[Deneysel] Dhizuku ile uygulama gizleme. \nRoot erişimi olmayan cihazlarda uygulamaları gizlemek için modern ve geliştirilmiş bir çözüm. Dhizuku uygulamasının yüklenmesi ve aktif edilmesi gereklidir.</string>
+    <string name="apphider_dhizuku_description">[Deneysel] Dhizuku ile uygulama gizleme.\nRoot erişimi olmayan cihazlarda uygulamaları gizlemek için modern ve geliştirilmiş bir çözüm. Dhizuku uygulamasının yüklenmesi ve aktif edilmesi gereklidir.</string>
     <string name="performing_force_unhide">Görünür kılmaya zorlanıyor, lütfen bekleyiniz.</string>
     <string name="app_name_calendar">Takvim</string>
     <string name="filter">Filtre</string>
     <string name="dynamic_color_description">Dinamik renkli temayı etkinleştir.</string>
-    <string name="close_disguise_spotlight_tip">Amarok\'a erişmek için <font fgcolor="#FCCA3E"><b> Yıl sayısına</b></font> basılı tut.</string>
+    <string name="close_disguise_spotlight_tip">Amarok\'a erişmek için <font fgcolor="#FCCA3E"><b>Yıl Sayısına</b></font> basılı tut.</string>
     <string name="disguise">Amarok\'u sakla</string>
-    <string name="force_unhide_confirm_msg">Her şeyi kurtarmak istediğinize emin misiniz\?
-\n
-\n<b>WARNING: </b>Bu, dosyalarınıza zarar verebilir, bunu yalnızca normal olarak gizlemeyi kaldıramadığınızda kullanın.</string>
+    <string name="force_unhide_confirm_msg">Her şeyi kurtarmak istediğinize emin misiniz? \n \n<b>WARNING: </b>Bu, dosyalarınıza zarar verebilir, bunu yalnızca normal olarak gizlemeyi kaldıramadığınızda kullanın.</string>
     <string name="invalid_path">Geçersiz dizin.</string>
     <string name="spotlight_do_not_show_again">TEKRAR GÖSTERME</string>
     <string name="force_unhide_description">Tüm uygulamalar ve dosyaları kurtarmaya çalış. Bu seçeneği yalnızca problem yaşadığınızda kullanın.</string>
@@ -150,7 +142,7 @@
     <string name="enable_dynamic_color">Dinamik renk</string>
     <string name="block_screenshots">Ekran resimlerini engelle</string>
     <string name="warning">UYARI</string>
-    <string name="chmod_samsung_warning"><b><font fgcolor="#ff0000">Bazı Samsung kullanıcıları ChmodFileHider kullanmanın cihazlarının önyüklemede başarısız olmasına neden olduğunu bildirdi.</font> Daha fazla bilgi için GitHub sayı #105\'e bakın. Riski size ait olmak üzere kullanın</b></string>
+    <string name="chmod_samsung_warning"><b><font fgcolor="#ff0000">Bazı Samsung kullanıcıları ChmodFileHider kullanmanın cihazlarının önyüklemede başarısız olmasına neden olduğunu bildirdi.</font> Daha fazla bilgi için GitHub sayı #105\'e bakın. Riski size ait olmak üzere kullanın</b>.</string>
     <string name="filehider_not_ava_title">Dosya gizleme kullanılamıyor</string>
     <string name="appearance">Görünüm</string>
     <string name="auto_hide">Otomatik gizle</string>
@@ -161,11 +153,7 @@
     <string name="filehider_chmod_description">Okunamaz olmaları için dosyaların izinlerini değiştir. Root erişimi gerektirir. İşleme anlık gerçekleşir.</string>
     <string name="filehider_nomedia">NoMedia Modu</string>
     <string name="filehider_nomedia_description">Sadece klasörlere .nomedia ekle. Root erişimi gerektirmez.</string>
-    <string name="welcome_msg">Amarok, özel dosyaları ve uygulamaları gizlemek için ücretsiz ve özgürlük sağlayan bir araçtır.
-\n
-\nAmarok\'un bir şifreleme yazılımı değil, bir şeyleri gizlemeye yönelik bir araç olduğunu lütfen unutmayın. Gizli dosyaları ve uygulamaları korumak için Amarok\'u kullanmamanızı önemle tavsiye ederiz.
-\n
-\n<u>Sorumluluk reddi beyanları: Amarok herhangi bir garanti veya koşul olmaksızın sağlanır. Kullanıcı her türlü sorumluluktan tamamen sorumludur.</u></string>
+    <string name="welcome_msg">Amarok, özel dosyaları ve uygulamaları gizlemek için ücretsiz ve özgürlük sağlayan bir araçtır. \n \nAmarok\'un bir şifreleme yazılımı değil, bir şeyleri gizlemeye yönelik bir araç olduğunu lütfen unutmayın. Gizli dosyaları ve uygulamaları korumak için Amarok\'u kullanmamanızı önemle tavsiye ederiz. \n \n<u>Sorumluluk reddi beyanları: Amarok herhangi bir garanti veya koşul olmaksızın sağlanır. Kullanıcı her türlü sorumluluktan tamamen sorumludur.</u></string>
     <string name="auto_hide_delay_description">Ekran kapandığında gizlemeden önceki dakika gecikmesi.</string>
     <string name="block_screenshots_description">Amarok\'ta ekran resimlerini engelle ve son uygulamalarda bulanıklaştır.</string>
     <string name="xposed_desc">Uygulamaları sistem menülerinde gizlemek için Amarok\'u etkinleştir.</string>
@@ -173,13 +161,13 @@
     <string name="enable_x_hide">Xhide\'ı etkinleştir</string>
     <string name="filehider_none">Devre dışı</string>
     <string name="filehider_none_description">Dosya gizlemeyi devre dışı bırak.</string>
-    <string name="filehider_obfuscate">Şaşırtma Modu</string>
+    <string name="filehider_obfuscate">Karartma Modu</string>
     <string name="filehider_chmod">Chmod Modu</string>
     <string name="display_root_apps">Kök erişimi (Root) ile alakalı uygulamaları göster</string>
     <string name="hide_amarok_icon">ikonu gizle</string>
     <string name="hide_amarok_icon_description">Amarok\'u başlatıcıdan gizle. Amarok\'u geri açmak için *#*#262765#*#* numarasını ara.</string>
     <string name="disable_security_when_unhidden">Gizli değilken güvenliği devre dışı bırak</string>
-    <string name="disable_security_when_unhidden_description">Gizli değilken uygulama kilidi ve saklanmayı devre dışı bırak</string>
+    <string name="disable_security_when_unhidden_description">Gizli değilken uygulama kilidi ve saklanmayı devre dışı bırak.</string>
     <string name="disable_only_with_xhide">Sadece uygulamaları devre dışı bırak</string>
     <string name="disable_only_with_xhide_description">Sadece uygulamaları devre dışı bırak ve XHide\'ın gizlemeyi özel olarak ele almasına izin ver. Gizleme sırasında gecikmeyi düşürebilir.</string>
     <string name="disable_toasts">Toast\'ları devre dışı bırak</string>
@@ -191,4 +179,24 @@
     <string name="warning_system_apps">Sistem uygulamalarını gizlemek önyükleme döngüsüne (bootloop) yol açabilir. Sistem uygulamalarını gizlerken lütfen dikkatli olun.</string>
     <string name="warning_root_apps">Amarok Kök erişimi (Root) ile alakalı uygulamaları gizlemek için tasarlanmamıştır. Root erişimi kaybına yol açabilir. \"Dr-TSNG\" ya da \"Hide-My-Applist\" kullanmayı düşünün.</string>
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku: `DELEGATION_PACKAGE_ACCESS` erişimi verilemedi. Lütfen Dhizuku\'yu yeniden aktifleştirmeyi deneyin.</string>
+    <string name="hide_amarok_icon_dialog_message">Bu seçenek, Amarok\'u başlatıcıdan gizleyecektir. Amarok\'a tekrar erişmek için *#*#262765#*#* tuşlayabilirsiniz (262765, T9 tuş takımında \"amarok\" kelimesini oluşturur).</string>
+    <string name="panic_button_color">Panik butonu rengi</string>
+    <string name="panic_button_color_description">Panik butonunun rengini özelleştir.</string>
+    <string name="dark_theme_dark">Karanlık</string>
+    <string name="view_on_github">Github\'da görüntüle</string>
+    <string name="update_available_message">%s sürümü artık güncellenmeye hazır.</string>
+    <string name="update_check_failed">Güncellemeler kontrol edilemedi</string>
+    <string name="dark_theme_light">Aydınlık</string>
+    <string name="dark_theme_follow_system">Sistemi Takip Et</string>
+    <string name="update_channel">Güncelleme kanalı</string>
+    <string name="hide_from_recents">Son Kullanılanlardan Gizle</string>
+    <string name="update_channel_beta">Beta sürümler</string>
+    <string name="dark_theme_description">Uygulama temasını seçin</string>
+    <string name="update_channel_release">Kararlı sürümler</string>
+    <string name="hide_amarok_icon_dialog_title">Amarok simgesini gizle</string>
+    <string name="dark_theme">Karanlık tema</string>
+    <string name="checking_update">Güncellemeler kontrol ediliyor…</string>
+    <string name="confirm_with_countdown">Onayla (%1$ds)</string>
+    <string name="hide_from_recents_description">Amarok\'u son kullanılan uygulamalar ekranından gizle.</string>
+    <string name="update_available_title">Yeni bir sürüm mevcut</string>
 </resources>
