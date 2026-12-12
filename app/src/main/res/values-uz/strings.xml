@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_description">Ilova haqida ma’lumot.</string>
+    <string name="visible_status">Körinarli</string>
+    <string name="apphider_not_ava">Ilova yaşiriş hozirda imkonsiz. “Boshqa Sozlamalar” → “Ilova-yaşiriş holatini özgartirish”ni tekşiring.</string>
+    <string name="storage_permission_denied">Hotiraga ruhsat berilmadi. Fayllarni yaşiriş hozirda imkonsiz</string>
+    <string name="storage_permission_request_message">Fayllarni yaşiriş uçun Amarok’ga taşqi hotiradan foydalanişga ruhsat bering.</string>
+    <string name="more_settings">Boşqa Sozlamalar</string>
+    <string name="current_mode">Joriy rejim: %s</string>
+    <string name="set_hide_files">Yaşirin Fayllarni Belgilaş</string>
+    <string name="ok">Tasdiqlaş</string>
+    <string name="setting_not_ava_when_hidden">Bu sozlamani özgartiriş uçun yaşirişni öçiring</string>
+    <string name="about">Haqida</string>
+    <string name="storage_permission_request_title">Hotiradan foydalanişga ruhsat beriş lozim</string>
+    <string name="unhide">Körsatiş</string>
+    <string name="hide">Yaşiriş</string>
+    <string name="cancel">Bekor qiliş</string>
+    <string name="usage_description">Yordam markazini oçiş.</string>
+    <string name="set_hide_apps">Yaşirin Ilovalarni Belgilaş</string>
+    <string name="hidden_status">Yaşirin</string>
+</resources>
