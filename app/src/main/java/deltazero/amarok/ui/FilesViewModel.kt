@@ -31,22 +31,12 @@ constructor(
         hiderStateRepo.managedFolders.value.toList(),
       )
 
-  private val folderStatesFlow =
-    Hider.folderStates.stateIn(
-      viewModelScope,
-      SharingStarted.WhileSubscribed(5000),
-      Hider.folderStates.value,
-    )
-
-  val hiddenFolders: StateFlow<Set<String>> =
-    folderStatesFlow
-      .map { states -> states.filterValues { it == Hider.State.HIDDEN }.keys }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+  val hiddenFolders = hiderStateRepo.hiddenFolders
 
   val folderProgress = Hider.folderProgress
 
   val processingFolders: StateFlow<Set<String>> =
-    folderStatesFlow
+    Hider.folderStates
       .map { states -> states.filterValues { it == Hider.State.PROCESSING }.keys }
       .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
 
@@ -67,7 +57,7 @@ constructor(
 
   fun removeFolder(path: String) {
     viewModelScope.launch {
-      if (path !in hiderStateRepo.managedFolders.value) return@launch
+      if (Hider.folderStates.value[path] != Hider.State.VISIBLE) return@launch
       hiderStateRepo.removeManagedFolder(path)
     }
   }

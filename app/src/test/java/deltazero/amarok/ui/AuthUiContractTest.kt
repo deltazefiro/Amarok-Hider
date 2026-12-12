@@ -25,7 +25,8 @@ class AuthUiContractTest {
 
   @Test
   fun mainActivityStillInheritsAmarokActivityGuards() {
-    assertSame(AmarokActivity::class.java, MainActivity::class.java.superclass)
+    // Hilt inserts a generated superclass between the two activities.
+    assertTrue(AmarokActivity::class.java.isAssignableFrom(MainActivity::class.java))
   }
 
   @Test

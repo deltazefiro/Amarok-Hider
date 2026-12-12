@@ -3,21 +3,14 @@
     <string name="app_name" translatable="false">Amarok</string>
     <string name="unhide">Reveal</string>
     <string name="hide">Hide</string>
-    <string name="reveal">Reveal</string>
     <string name="hide_all">Hide all</string>
     <string name="reveal_all">Reveal all</string>
-    <string name="hide_apps">Hide apps</string>
-    <string name="unhide_apps">Reveal apps</string>
-    <string name="hide_files">Hide files</string>
-    <string name="unhide_files">Reveal files</string>
     <string name="visible_status">Visible</string>
     <string name="hidden_status">Hidden</string>
     <string name="partial_hidden_status">Partial</string>
     <string name="item_counts">%1$d apps, %2$d folders</string>
     <string name="app_hiding_mode">App hiding method</string>
     <string name="file_hiding_mode">File hiding method</string>
-    <string name="dashboard_tap_to_reveal">Tap to reveal</string>
-    <string name="dashboard_tap_to_hide">Tap to hide</string>
     <plurals name="dashboard_item_count">
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>

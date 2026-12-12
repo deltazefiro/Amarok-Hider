@@ -68,18 +68,11 @@ constructor(
       paths.sorted().take(MAX_PREVIEWS).map { PreviewItem.Folder(folderName(it)) }
     }
 
-  private data class Counts(
-    val apps: Int,
-    val folders: Int,
-    val hiddenApps: Int,
-    val hiddenFolders: Int,
-  )
-
   private data class HiderInfo(val name: String, val enabled: Boolean, val hasError: Boolean)
 
   private data class Core(
-    val state: Hider.State,
-    val counts: Counts,
+    val apps: VisibilityCounts,
+    val folders: VisibilityCounts,
     val appHider: HiderInfo,
     val fileHider: HiderInfo,
   )
@@ -90,29 +83,14 @@ constructor(
     val revealDays: Set<LocalDate>,
   )
 
-  private val countsFlow: Flow<Counts> =
-    combine(
-      hiderStateRepo.managedApps,
-      hiderStateRepo.managedFolders,
-      hiderStateRepo.hiddenApps,
-      hiderStateRepo.hiddenFolders,
-    ) { managedApps, managedFolders, hiddenApps, hiddenFolders ->
-      Counts(
-        apps = managedApps.size,
-        folders = managedFolders.size,
-        hiddenApps = hiddenApps.size,
-        hiddenFolders = hiddenFolders.size,
-      )
-    }
-
   private val coreFlow: Flow<Core> =
-    combine(Hider.state, countsFlow, appHiderInfo, fileHiderInfo) {
-      state,
-      counts,
-      appHider,
-      fileHider ->
-      Core(state = state, counts = counts, appHider = appHider, fileHider = fileHider)
-    }
+    combine(
+      combine(hiderStateRepo.managedApps, hiderStateRepo.hiddenApps, ::VisibilityCounts),
+      combine(hiderStateRepo.managedFolders, hiderStateRepo.hiddenFolders, ::VisibilityCounts),
+      appHiderInfo,
+      fileHiderInfo,
+      ::Core,
+    )
 
   private val activityFlow: Flow<Activity> =
     combine(activityRepo.lastHiddenAt, activityRepo.lastRevealedAt, activityRepo.revealDays) {
@@ -129,7 +107,19 @@ constructor(
     combine(coreFlow, activityFlow, previewsFlow) { core, activity, previews ->
         buildUiState(core, activity, previews)
       }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DashboardUiState())
+      .stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        DashboardUiState(
+          apps =
+            VisibilityCounts(hiderStateRepo.managedApps.value, hiderStateRepo.hiddenApps.value),
+          folders =
+            VisibilityCounts(
+              hiderStateRepo.managedFolders.value,
+              hiderStateRepo.hiddenFolders.value,
+            ),
+        ),
+      )
 
   private fun buildUiState(
     core: Core,
@@ -139,17 +129,19 @@ constructor(
     val today = LocalDate.now()
 
     val actionTs =
-      if (core.state == Hider.State.HIDDEN) activity.lastHiddenAt else activity.lastRevealedAt
+      when ((core.apps + core.folders).dashboardStatus) {
+        DashboardStatus.HIDDEN -> activity.lastHiddenAt
+        DashboardStatus.VISIBLE -> activity.lastRevealedAt
+        DashboardStatus.PARTIALLY_HIDDEN ->
+          listOfNotNull(activity.lastHiddenAt, activity.lastRevealedAt).maxOrNull()
+      }
     val lastActionLabel = actionTs?.let(::relativeTime).orEmpty()
 
     val revealsLast30 = activity.revealDays.count { it.isAfter(today.minusDays(30)) }
 
     return DashboardUiState(
-      state = core.state,
-      appCount = core.counts.apps,
-      folderCount = core.counts.folders,
-      hiddenAppCount = core.counts.hiddenApps,
-      hiddenFolderCount = core.counts.hiddenFolders,
+      apps = core.apps,
+      folders = core.folders,
       appHiderName = core.appHider.name,
       fileHiderName = core.fileHider.name,
       appHiderEnabled = core.appHider.enabled,
@@ -185,9 +177,6 @@ constructor(
       }
     return PreviewItem.App(packageName = pkgName, label = label)
   }
-
-  private fun folderName(path: String): String =
-    path.trimEnd('/').substringAfterLast('/').ifEmpty { path }
 
   private fun relativeTime(timestamp: Long): String =
     DateUtils.getRelativeTimeSpanString(

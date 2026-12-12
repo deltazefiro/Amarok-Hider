@@ -30,6 +30,7 @@ constructor(
 
   private val _allApps = MutableStateFlow<List<AppInfo>?>(null)
 
+  // A pending package query is not an empty grid: keep the shared pill in place while loading.
   val managedApps: StateFlow<List<AppInfo>?> =
     combine(_allApps, hiderStateRepo.managedApps) { allApps, managed ->
         allApps?.filter { it.packageName() in managed }

@@ -100,8 +100,11 @@ fun FilesScreen(
 ) {
   var pathToConfirmRemove by remember { mutableStateOf<String?>(null) }
 
-  // Remove confirmation dialog
   pathToConfirmRemove?.let { path ->
+    if (path !in folders || path in hiddenFolders || path in processingFolders) {
+      SideEffect { pathToConfirmRemove = null }
+      return@let
+    }
     AlertDialog(
       onDismissRequest = { pathToConfirmRemove = null },
       title = { Text(stringResource(R.string.remove_hide_path)) },
@@ -148,9 +151,11 @@ fun FilesScreen(
         )
       }
     } else {
+      val storageRoot = remember { Environment.getExternalStorageDirectory().path }
       LazyColumn(
         modifier = Modifier.fillMaxSize().padding(padding),
-        contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 128.dp),
+        contentPadding =
+          PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = HideRevealBarClearance),
         verticalArrangement = Arrangement.spacedBy(2.dp),
       ) {
         itemsIndexed(folders, key = { _, path -> path }) { index, path ->
@@ -158,8 +163,7 @@ fun FilesScreen(
           val isProcessing = processingFolders.contains(path)
           // Only removable while fully visible: removing a hidden folder would strand its files,
           // and removing one mid-process would race the in-flight operation.
-          val canRemove = !isHidden && !isProcessing
-          val folderName = path.substringAfterLast(File.separator).ifEmpty { path }
+          val canRemove by rememberUpdatedState(!isHidden && !isProcessing)
 
           val dismissState =
             rememberSwipeToDismissBoxState(
@@ -197,8 +201,8 @@ fun FilesScreen(
             },
           ) {
             FolderListItem(
-              folderName = folderName,
-              displayPath = formatFolderPath(path),
+              folderName = folderName(path),
+              displayPath = formatFolderPath(path, storageRoot),
               isHidden = isHidden,
               isProcessing = isProcessing,
               progress = folderProgress[path],
@@ -211,8 +215,15 @@ fun FilesScreen(
   }
 }
 
-private fun formatFolderPath(path: String): String =
-  path.removePrefix("/storage/emulated/0").ifEmpty { "/" }
+internal fun folderName(path: String): String =
+  path.trimEnd('/').substringAfterLast('/').ifEmpty { path }
+
+private fun formatFolderPath(path: String, storageRoot: String): String =
+  when {
+    path == storageRoot -> "/"
+    path.startsWith("$storageRoot/") -> path.removePrefix(storageRoot)
+    else -> path
+  }
 
 @Composable
 private fun FolderListItem(
@@ -294,7 +305,7 @@ private fun FolderListItem(
     } else {
       Button(
         onClick = onToggle,
-        modifier = Modifier.defaultMinSize(minWidth = 72.dp, minHeight = 36.dp).height(36.dp),
+        modifier = Modifier.widthIn(min = 72.dp).height(36.dp),
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
         colors =
           ButtonDefaults.buttonColors(
@@ -304,7 +315,7 @@ private fun FolderListItem(
         border = BorderStroke(1.dp, borderColor),
       ) {
         Text(
-          text = stringResource(if (isHidden) R.string.reveal else R.string.hide),
+          text = stringResource(if (isHidden) R.string.unhide else R.string.hide),
           style = MaterialTheme.typography.labelMedium,
           maxLines = 1,
         )
