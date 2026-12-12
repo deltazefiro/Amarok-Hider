@@ -7,14 +7,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -24,9 +19,6 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavBackStackEntry
@@ -60,27 +52,11 @@ class MainActivity : AmarokActivity() {
   private val settingsViewModel: SettingsViewModel by viewModels()
   private lateinit var navController: NavHostController
 
-  private data class FloatingBarState(
-    val route: String,
-    val canHide: Boolean,
-    val canReveal: Boolean,
-    val isProcessing: Boolean,
-    val onHide: () -> Unit,
-    val onReveal: () -> Unit,
-  )
-
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
 
     setContent {
       val settings by settingsRepo.settings.collectAsState()
-      val hiderState by Hider.state.collectAsState()
-      val appStates by Hider.appStates.collectAsState()
-      val folderStates by Hider.folderStates.collectAsState()
-      val managedApps by hiderStateRepo.managedApps.collectAsState()
-      val managedFolders by hiderStateRepo.managedFolders.collectAsState()
-      val hiddenApps by hiderStateRepo.hiddenApps.collectAsState()
-      val hiddenFolders by hiderStateRepo.hiddenFolders.collectAsState()
 
       AmarokTheme(dynamicColor = settings.dynamicColor) {
         navController = rememberNavController()
@@ -89,77 +65,10 @@ class MainActivity : AmarokActivity() {
         val showBottomBar =
           currentRoute in AmarokRoute.tabRoutes || currentRoute == AmarokRoutes.APP_PICKER
 
-        val barState =
-          when (currentRoute) {
-            AmarokRoute.DASHBOARD.route -> {
-              val itemCount = managedApps.size + managedFolders.size
-              val hiddenCount = hiddenApps.size + hiddenFolders.size
-              FloatingBarState(
-                route = currentRoute,
-                canHide = hiddenCount < itemCount,
-                canReveal = hiddenCount > 0,
-                isProcessing = hiderState == Hider.State.PROCESSING,
-                onHide = { processAll(Hider.Action.HIDE) },
-                onReveal = { processAll(Hider.Action.UNHIDE) },
-              )
-            }
-            AmarokRoute.APPS.route ->
-              if (managedApps.isNotEmpty()) {
-                val hiddenCount = managedApps.count { it in hiddenApps }
-                FloatingBarState(
-                  route = currentRoute,
-                  canHide = hiddenCount < managedApps.size,
-                  canReveal = hiddenCount > 0,
-                  isProcessing = appStates.values.any { it == Hider.State.PROCESSING },
-                  onHide = { Hider.processApps(this, managedApps, Hider.Action.HIDE) },
-                  onReveal = { Hider.processApps(this, managedApps, Hider.Action.UNHIDE) },
-                )
-              } else null
-            AmarokRoute.FILES.route ->
-              if (managedFolders.isNotEmpty()) {
-                val hiddenCount = managedFolders.count { it in hiddenFolders }
-                FloatingBarState(
-                  route = currentRoute,
-                  canHide = hiddenCount < managedFolders.size,
-                  canReveal = hiddenCount > 0,
-                  isProcessing = folderStates.values.any { it == Hider.State.PROCESSING },
-                  onHide = { Hider.processFolders(this, managedFolders, Hider.Action.HIDE) },
-                  onReveal = { Hider.processFolders(this, managedFolders, Hider.Action.UNHIDE) },
-                )
-              } else null
-            else -> null
-          }
-        var lastBarState by remember { mutableStateOf(barState) }
-        if (barState != null) lastBarState = barState
-
         Scaffold(
           bottomBar = { if (showBottomBar) AmarokNavigationBar(navController) },
           floatingActionButton = {
-            AnimatedVisibility(
-              visible = barState != null,
-              enter =
-                fadeIn(tween(180)) +
-                  scaleIn(
-                    initialScale = 0.8f,
-                    animationSpec =
-                      spring(
-                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                        stiffness = Spring.StiffnessMedium,
-                      ),
-                  ),
-              exit = fadeOut(tween(140)) + scaleOut(targetScale = 0.8f, animationSpec = tween(140)),
-            ) {
-              lastBarState?.let { state ->
-                HideRevealBar(
-                  canHide = state.canHide,
-                  canReveal = state.canReveal,
-                  isProcessing = state.isProcessing,
-                  onHide = state.onHide,
-                  onReveal = state.onReveal,
-                  scopeKey = state.route,
-                )
-              }
-            }
+            MainHideRevealBar(backStackEntry, hiderStateRepo, ::processAll)
           },
           // Let each screen's top app bar own the status-bar area so it draws
           // edge-to-edge behind it; only the bottom/horizontal insets are consumed here.
@@ -182,7 +91,7 @@ class MainActivity : AmarokActivity() {
             composable(AmarokRoute.DASHBOARD.route) { DashboardScreen() }
             composable(AmarokRoute.APPS.route) {
               AppsScreen(
-                managedAppCount = managedApps.size,
+                managedAppCount = hiderStateRepo.managedApps.collectAsState().value.size,
                 onOpenEditor = { navController.navigate(AmarokRoutes.APP_PICKER) },
               )
             }

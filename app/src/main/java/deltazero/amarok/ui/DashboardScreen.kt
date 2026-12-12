@@ -76,7 +76,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
-import deltazero.amarok.core.Hider
 import deltazero.amarok.ui.theme.AmarokPurpleLight
 import deltazero.amarok.ui.theme.AmarokTheme
 import deltazero.amarok.ui.theme.AmarokYellow
@@ -95,11 +94,8 @@ sealed interface PreviewItem {
 
 /** Everything the dashboard renders. Defaults make it usable as a loading/preview placeholder. */
 data class DashboardUiState(
-  val state: Hider.State = Hider.State.VISIBLE,
-  val appCount: Int = 0,
-  val folderCount: Int = 0,
-  val hiddenAppCount: Int = 0,
-  val hiddenFolderCount: Int = 0,
+  val apps: VisibilityCounts = VisibilityCounts(),
+  val folders: VisibilityCounts = VisibilityCounts(),
   val appHiderName: String = "",
   val fileHiderName: String = "",
   val appHiderEnabled: Boolean = true,
@@ -114,18 +110,19 @@ data class DashboardUiState(
   val today: LocalDate = LocalDate.now(),
 )
 
-internal enum class DashboardStatus {
-  HIDDEN,
-  PARTIALLY_HIDDEN,
-  VISIBLE,
+internal enum class DashboardStatus(val labelRes: Int) {
+  HIDDEN(R.string.hidden_status),
+  PARTIALLY_HIDDEN(R.string.partial_hidden_status),
+  VISIBLE(R.string.visible_status),
 }
 
-internal fun dashboardStatus(hiddenItemCount: Int, itemCount: Int): DashboardStatus =
-  when {
-    itemCount > 0 && hiddenItemCount >= itemCount -> DashboardStatus.HIDDEN
-    hiddenItemCount > 0 -> DashboardStatus.PARTIALLY_HIDDEN
-    else -> DashboardStatus.VISIBLE
-  }
+internal val VisibilityCounts.dashboardStatus: DashboardStatus
+  get() =
+    when {
+      !canReveal -> DashboardStatus.VISIBLE
+      canHide -> DashboardStatus.PARTIALLY_HIDDEN
+      else -> DashboardStatus.HIDDEN
+    }
 
 @Composable
 fun DashboardScreen(viewModel: MainViewModel = hiltViewModel()) {
@@ -136,10 +133,6 @@ fun DashboardScreen(viewModel: MainViewModel = hiltViewModel()) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(uiState: DashboardUiState) {
-  val itemCount = uiState.appCount + uiState.folderCount
-  val hiddenItemCount = uiState.hiddenAppCount + uiState.hiddenFolderCount
-  val status = dashboardStatus(hiddenItemCount, itemCount)
-
   val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   Scaffold(
     modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -156,9 +149,7 @@ fun DashboardScreen(uiState: DashboardUiState) {
       val pad = Modifier.padding(horizontal = 16.dp)
 
       HeroStatusCard(
-        status = status,
-        hiddenItemCount = hiddenItemCount,
-        itemCount = itemCount,
+        counts = uiState.apps + uiState.folders,
         lastActionLabel = uiState.lastActionLabel,
         modifier = pad.fillMaxWidth(),
       )
@@ -175,8 +166,8 @@ fun DashboardScreen(uiState: DashboardUiState) {
           mode = uiState.appHiderName,
           enabled = uiState.appHiderEnabled,
           hasError = uiState.appHiderError,
-          count = uiState.appCount,
-          unit = pluralStringResource(R.plurals.dashboard_apps_unit, uiState.appCount),
+          count = uiState.apps.total,
+          unit = pluralStringResource(R.plurals.dashboard_apps_unit, uiState.apps.total),
           previews = uiState.appPreviews,
           modifier = Modifier.weight(1f).fillMaxHeight(),
         )
@@ -186,8 +177,8 @@ fun DashboardScreen(uiState: DashboardUiState) {
           mode = uiState.fileHiderName,
           enabled = uiState.fileHiderEnabled,
           hasError = uiState.fileHiderError,
-          count = uiState.folderCount,
-          unit = pluralStringResource(R.plurals.dashboard_folders, uiState.folderCount),
+          count = uiState.folders.total,
+          unit = pluralStringResource(R.plurals.dashboard_folders, uiState.folders.total),
           previews = uiState.folderPreviews,
           modifier = Modifier.weight(1f).fillMaxHeight(),
         )
@@ -197,20 +188,18 @@ fun DashboardScreen(uiState: DashboardUiState) {
 
       RevealActivityCard(data = uiState, modifier = pad.fillMaxWidth())
 
-      // Bottom space so the scrolling content clears the floating bar.
-      Spacer(Modifier.height(128.dp))
+      Spacer(Modifier.height(HideRevealBarClearance))
     }
   }
 }
 
 @Composable
 private fun HeroStatusCard(
-  status: DashboardStatus,
-  hiddenItemCount: Int,
-  itemCount: Int,
+  counts: VisibilityCounts,
   lastActionLabel: String,
   modifier: Modifier = Modifier,
 ) {
+  val status = counts.dashboardStatus
   val scheme = MaterialTheme.colorScheme
   val containerColor by
     animateColorAsState(
@@ -242,7 +231,7 @@ private fun HeroStatusCard(
     )
   val progress by
     animateFloatAsState(
-      targetValue = if (itemCount > 0) hiddenItemCount.toFloat() / itemCount else 0f,
+      targetValue = if (counts.total > 0) counts.hidden.toFloat() / counts.total else 0f,
       animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
       label = "hero-progress",
     )
@@ -250,8 +239,7 @@ private fun HeroStatusCard(
   Card(
     modifier = modifier,
     shape = RoundedCornerShape(20.dp),
-    colors =
-      CardDefaults.cardColors(containerColor = containerColor, contentColor = contentColor),
+    colors = CardDefaults.cardColors(containerColor = containerColor, contentColor = contentColor),
   ) {
     Box(modifier = Modifier.fillMaxWidth().clipToBounds()) {
       Image(
@@ -264,7 +252,9 @@ private fun HeroStatusCard(
             .alpha(wolfAlpha),
       )
 
-      Column(modifier = Modifier.padding(start = 20.dp, top = 22.dp, end = 144.dp, bottom = 22.dp)) {
+      Column(
+        modifier = Modifier.padding(start = 20.dp, top = 22.dp, end = 144.dp, bottom = 22.dp)
+      ) {
         Text(
           text = stringResource(status.labelRes),
           style = MaterialTheme.typography.headlineSmall,
@@ -285,9 +275,9 @@ private fun HeroStatusCard(
           Spacer(Modifier.width(6.dp))
           val countText =
             if (status == DashboardStatus.PARTIALLY_HIDDEN) {
-              stringResource(R.string.dashboard_partial_count, hiddenItemCount, itemCount)
+              stringResource(R.string.dashboard_partial_count, counts.hidden, counts.total)
             } else {
-              pluralStringResource(R.plurals.dashboard_item_count, itemCount, itemCount)
+              pluralStringResource(R.plurals.dashboard_item_count, counts.total, counts.total)
             }
           Text(
             text = if (lastActionLabel.isBlank()) countText else "$countText · $lastActionLabel",
@@ -318,14 +308,6 @@ private fun HeroStatusCard(
     }
   }
 }
-
-private val DashboardStatus.labelRes: Int
-  get() =
-    when (this) {
-      DashboardStatus.HIDDEN -> R.string.hidden_status
-      DashboardStatus.PARTIALLY_HIDDEN -> R.string.partial_hidden_status
-      DashboardStatus.VISIBLE -> R.string.visible_status
-    }
 
 @Composable
 private fun StatCard(
@@ -495,9 +477,11 @@ private fun AdaptiveChipRow(
     val childConstraints = constraints.copy(minWidth = 0, minHeight = 0)
     val spacingPx = spacing.roundToPx()
     val overflowPlaceables =
-      overflowCounts.zip(measurables.drop(visibleCapacity)) { remaining, measurable ->
-        remaining to measurable.measure(childConstraints)
-      }.toMap()
+      overflowCounts
+        .zip(measurables.drop(visibleCapacity)) { remaining, measurable ->
+          remaining to measurable.measure(childConstraints)
+        }
+        .toMap()
     // Reserve room for +N unless that leaves too little space for a readable folder name.
     val firstOverflow = overflowPlaceables[totalCount - 1]
     val firstConstraints =
@@ -703,13 +687,10 @@ private fun Modifier.dashedBorder(color: Color): Modifier =
     )
   }
 
-private fun sampleUiState(state: Hider.State) =
+private fun sampleUiState(hidden: Boolean) =
   DashboardUiState(
-    state = state,
-    appCount = 14,
-    folderCount = 3,
-    hiddenAppCount = if (state == Hider.State.HIDDEN) 14 else 0,
-    hiddenFolderCount = if (state == Hider.State.HIDDEN) 3 else 0,
+    apps = VisibilityCounts(14, if (hidden) 14 else 0),
+    folders = VisibilityCounts(3, if (hidden) 3 else 0),
     appHiderName = "Root",
     fileHiderName = "Obfuscate",
     appPreviews =
@@ -732,13 +713,11 @@ private fun sampleUiState(state: Hider.State) =
 @Preview(showBackground = true, heightDp = 900, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun DashboardScreenHiddenPreview() {
-  AmarokTheme(dynamicColor = false) { DashboardScreen(uiState = sampleUiState(Hider.State.HIDDEN)) }
+  AmarokTheme(dynamicColor = false) { DashboardScreen(uiState = sampleUiState(hidden = true)) }
 }
 
 @Preview(showBackground = true, heightDp = 900)
 @Composable
 private fun DashboardScreenVisiblePreview() {
-  AmarokTheme(dynamicColor = false) {
-    DashboardScreen(uiState = sampleUiState(Hider.State.VISIBLE))
-  }
+  AmarokTheme(dynamicColor = false) { DashboardScreen(uiState = sampleUiState(hidden = false)) }
 }

@@ -105,7 +105,8 @@ fun AppsScreen(
       LazyVerticalGrid(
         columns = GridCells.Fixed(4),
         modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 8.dp),
-        contentPadding = PaddingValues(start = 8.dp, top = 8.dp, end = 8.dp, bottom = 128.dp),
+        contentPadding =
+          PaddingValues(start = 8.dp, top = 8.dp, end = 8.dp, bottom = HideRevealBarClearance),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
       ) {
