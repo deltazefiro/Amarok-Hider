@@ -30,18 +30,13 @@
     <string name="unhidden_toast">Unversteckt. Seien Sie vorsichtig.</string>
     <string name="show_debug_info">Debug-Informationen</string>
     <string name="debug_info_description">Informationen anzeigen, um bei der Problemlösung zu helfen.</string>
-    <string name="folder_selector_hints">Hinweise zur Ordnerauswahl:
-\n\t 1. Klicken Sie auf \"Diesen Ordner verwenden\", um den Ordner auszuwählen
-\n\t 2. Wählen Sie immer die Datei aus dem lokalen Speicher
-\n\t(Sie können von der rechten Seite des Bildschirms schieben, um lokale Dateien zu öffnen)</string>
+    <string name="folder_selector_hints">Hinweise zur Ordnerauswahl: \n\t 1. Klicken Sie auf \"Diesen Ordner verwenden\", um den Ordner auszuwählen \n\t 2. Wählen Sie immer die Datei aus dem lokalen Speicher \n\t(Sie können von der rechten Seite des Bildschirms schieben, um lokale Dateien zu öffnen)</string>
     <string name="check_update_on_start">Automatische Aktualisierung</string>
-    <string name="apphider_shizuku_description">App-Verstecken mit Shizuku (oder Sui).
-\nEmpfohlen, wenn Ihr Gerät mit Android 11+ läuft oder das Xposed-Framework hat. Installiertes und aktives Shizuku oder Sui erforderlich.
-\n</string>
+    <string name="apphider_shizuku_description">App-Verstecken mit Shizuku (oder Sui). \nEmpfohlen, wenn Ihr Gerät mit Android 11+ läuft oder das Xposed-Framework hat. Installiertes und aktives Shizuku oder Sui erforderlich. \n</string>
     <string name="obfuscate_filename">Dateiname verschleiern</string>
     <string name="add_hide_files">Versteckter-Ordner hinzufügen</string>
     <string name="apphider_not_ava_title">Verstecken von Apps inaktiv</string>
-    <string name="remove_hide_path">Pfad verbergen entfernen\?</string>
+    <string name="remove_hide_path">Pfad verbergen entfernen?</string>
     <string name="root_not_ava">Root-Zugriff nicht möglich.</string>
     <string name="check_update_on_start_description">Prüfen Sie, ob es beim Start von Amarok Aktualisierungen gibt.</string>
     <string name="check_update">Aktualisierung überprüfen</string>
@@ -62,8 +57,7 @@
     <string name="shizuku_not_working">Shizuku: Dienst nicht verfügbar. Haben Sie Shizuku/Sui auf Ihrem Gerät installiert?</string>
     <string name="shizuku_service_not_running">Shizuku: Der Dienst läuft nicht.</string>
     <string name="apphider_none">Behinderte</string>
-    <string name="apphider_root_description">HideApp mit Root.
-\nEmpfohlen, wenn Ihr Gerät verwurzelt ist, aber ohne Xposed-Verschalung. Root-Erlaubnis ist erforderlich.</string>
+    <string name="apphider_root_description">HideApp mit Root. \nEmpfohlen, wenn Ihr Gerät verwurzelt ist, aber ohne Xposed-Verschalung. Root-Erlaubnis ist erforderlich.</string>
     <string name="apphider_shizuku">Shizuku (Sui) Modus - <font fgcolor="#de5f1b">DeepHide</font></string>
     <string name="filename_only">Nur Dateiname</string>
     <string name="panic_button">Panik-Taste</string>
@@ -121,9 +115,7 @@
     <string name="password">Passwort</string>
     <string name="unlock_required">Entsperren notwendig</string>
     <string name="force_unhide_description">Versuche alles wiederherzustellen. Verwenden Sie diese Option, wenn Probleme auftreten.</string>
-    <string name="force_unhide_confirm_msg">Alles wiederherstellen\?
-\n
-\n<b>ACHTUNG:</b> Diese Funktion kann Ihre Dateien beschädigen. Verwenden Sie sie nur, wenn Probleme auftreten und Sie die \"Einblenden\"-Funktion nicht normal ausführen können.</string>
+    <string name="force_unhide_confirm_msg">Alles wiederherstellen? \n \n<b>ACHTUNG:</b> Diese Funktion kann Ihre Dateien beschädigen. Verwenden Sie sie nur, wenn Probleme auftreten und Sie die \"Einblenden\"-Funktion nicht normal ausführen können.</string>
     <string name="notification_permission_request_message">Der Dienst zum schnellen Verstecken benötigt die Berechtigung für Benachrichtigungen.</string>
     <string name="unlock">Entsperren</string>
     <string name="password_incorrect">Falsches Passwort.</string>
@@ -151,11 +143,7 @@
     <string name="calendar_about">Pure Calendar | von @koramA</string>
     <string name="dhizuku_not_init">Dhizuku: Der Dienst ist nicht verfügbar. Bitte stellen Sie sicher, dass Sie Dhizuku installiert und aktiviert haben.</string>
     <string name="filehider_obfuscate_description">Verschleierung von Dateinamen und Dateisignaturen. Es ist kein Root-Zugriff erforderlich. Die Verarbeitung kann einige Zeit in Anspruch nehmen.</string>
-    <string name="welcome_msg">Amarok ist ein kostenloses und freies Tool zum Verstecken privater Dateien &amp; Anwendungen.
-\n
-\nBitte beachten Sie, dass Amarok keine Verschlüsselungssoftware ist, sondern eher ein Werkzeug zum Verstecken von Dingen. Wir raten dringend davon ab, Amarok zum Schutz vertraulicher Dateien und Anwendungen zu verwenden.
-\n
-\n<u>Haftungsausschlüsse: Amarok wird ohne jegliche Garantien oder Bedingungen zur Verfügung gestellt. Der Benutzer trägt die volle Verantwortung für jegliche Schäden oder Konsequenzen, die aus der Verwendung von Amarok entstehen können.</u></string>
+    <string name="welcome_msg">Amarok ist ein kostenloses und freies Tool zum Verstecken privater Dateien &amp; Anwendungen. \n \nBitte beachten Sie, dass Amarok keine Verschlüsselungssoftware ist, sondern eher ein Werkzeug zum Verstecken von Dingen. Wir raten dringend davon ab, Amarok zum Schutz vertraulicher Dateien und Anwendungen zu verwenden. \n \n<u>Haftungsausschlüsse: Amarok wird ohne jegliche Garantien oder Bedingungen zur Verfügung gestellt. Der Benutzer trägt die volle Verantwortung für jegliche Schäden oder Konsequenzen, die aus der Verwendung von Amarok entstehen können.</u></string>
     <string name="chmod_samsung_warning"><b><font fgcolor="#ff0000">Einige Samsung-Benutzer haben berichtet, dass die Verwendung von ChmodFileHider dazu führt, dass ihre Geräte nicht mehr booten.</font> Weitere Informationen finden Sie in GitHub issue #105. Die Verwendung erfolgt auf eigene Gefahr.</b></string>
     <string name="appearance">Aussehen</string>
     <string name="auto_hide_description">Automatisches Ausblenden, nachdem der Bildschirm ausgeschaltet wurde.</string>
