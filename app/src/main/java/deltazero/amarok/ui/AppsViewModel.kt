@@ -28,13 +28,13 @@ constructor(
 ) : ViewModel() {
   private val appInfoUtil = AppInfoUtil(context, hiderStateRepo)
 
-  private val _allApps = MutableStateFlow<List<AppInfo>>(emptyList())
+  private val _allApps = MutableStateFlow<List<AppInfo>?>(null)
 
-  val managedApps: StateFlow<List<AppInfo>> =
+  val managedApps: StateFlow<List<AppInfo>?> =
     combine(_allApps, hiderStateRepo.managedApps) { allApps, managed ->
-        allApps.filter { it.packageName() in managed }
+        allApps?.filter { it.packageName() in managed }
       }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
   private val appStatesFlow =
     Hider.appStates.stateIn(

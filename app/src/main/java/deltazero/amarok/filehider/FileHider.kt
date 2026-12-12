@@ -15,10 +15,15 @@ sealed interface FileHider {
 
   companion object {
     @JvmStatic
-    fun build(context: Context, mode: FileHiderMode, settings: SettingsSnapshot): FileHider =
+    fun build(
+      context: Context,
+      mode: FileHiderMode,
+      settings: SettingsSnapshot,
+      onProgress: (path: String, percent: Int) -> Unit = { _, _ -> },
+    ): FileHider =
       when (mode) {
         FileHiderMode.NONE -> NoneFileHider()
-        FileHiderMode.OBFUSCATE -> ObfuscateFileHider(context, settings)
+        FileHiderMode.OBFUSCATE -> ObfuscateFileHider(context, settings, onProgress)
         FileHiderMode.NOMEDIA -> NoMediaFileHider(context)
         FileHiderMode.CHMOD -> ChmodFileHider(context)
       }

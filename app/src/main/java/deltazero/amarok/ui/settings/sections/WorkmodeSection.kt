@@ -94,7 +94,7 @@ private val fileHiderModes =
 
 private val obfuscateLevels =
   listOf(
-    ObfuscateLevelOption(0, R.string.filehider_none, R.string.filehider_obfuscate_description),
+    ObfuscateLevelOption(0, R.string.filename_only, R.string.obfuscate_filename_description),
     ObfuscateLevelOption(
       1,
       R.string.obfuscate_file_header,
@@ -227,7 +227,7 @@ private fun FileHiderCard(
         .then(
           if (isHidden)
             Modifier.clickable {
-              Toast.makeText(context, R.string.setting_not_ava_when_hidden, Toast.LENGTH_SHORT)
+              Toast.makeText(context, R.string.option_unava_when_hidden, Toast.LENGTH_SHORT)
                 .show()
             }
           else Modifier
@@ -305,7 +305,7 @@ private fun ObfuscationOptions(
     obfuscateLevels.find { it.level == obfuscateLevel }?.nameResId ?: obfuscateLevels[0].nameResId
   val levelDesc =
     obfuscateLevels.find { it.level == obfuscateLevel }?.descResId
-      ?: R.string.filehider_obfuscate_description
+      ?: obfuscateLevels[0].descResId
 
   Column {
     Spacer(Modifier.height(16.dp))

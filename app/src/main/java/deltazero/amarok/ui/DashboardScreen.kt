@@ -4,14 +4,11 @@ import android.content.res.Configuration
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -70,6 +67,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -111,7 +109,6 @@ data class DashboardUiState(
   val appPreviews: List<PreviewItem> = emptyList(),
   val folderPreviews: List<PreviewItem> = emptyList(),
   val lastActionLabel: String = "",
-  val revealHeadline: String = "",
   val revealRateLabel: String = "",
   val revealDays: Set<LocalDate> = emptySet(),
   val today: LocalDate = LocalDate.now(),
@@ -179,7 +176,7 @@ fun DashboardScreen(uiState: DashboardUiState) {
           enabled = uiState.appHiderEnabled,
           hasError = uiState.appHiderError,
           count = uiState.appCount,
-          unit = stringResource(R.string.dashboard_apps_unit),
+          unit = pluralStringResource(R.plurals.dashboard_apps_unit, uiState.appCount),
           previews = uiState.appPreviews,
           modifier = Modifier.weight(1f).fillMaxHeight(),
         )
@@ -190,7 +187,7 @@ fun DashboardScreen(uiState: DashboardUiState) {
           enabled = uiState.fileHiderEnabled,
           hasError = uiState.fileHiderError,
           count = uiState.folderCount,
-          unit = stringResource(R.string.dashboard_folders),
+          unit = pluralStringResource(R.plurals.dashboard_folders, uiState.folderCount),
           previews = uiState.folderPreviews,
           modifier = Modifier.weight(1f).fillMaxHeight(),
         )
@@ -237,17 +234,6 @@ private fun HeroStatusCard(
       animationSpec = tween(260),
       label = "hero-fg",
     )
-  val wolfOffsetY by
-    animateDpAsState(
-      targetValue =
-        when (status) {
-          DashboardStatus.HIDDEN -> 56.dp
-          DashboardStatus.PARTIALLY_HIDDEN -> 38.dp
-          DashboardStatus.VISIBLE -> 22.dp
-        },
-      animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
-      label = "wolf-offset",
-    )
   val wolfAlpha by
     animateFloatAsState(
       targetValue = if (status == DashboardStatus.HIDDEN) 0.82f else 1f,
@@ -268,19 +254,15 @@ private fun HeroStatusCard(
       CardDefaults.cardColors(containerColor = containerColor, contentColor = contentColor),
   ) {
     Box(modifier = Modifier.fillMaxWidth().clipToBounds()) {
-      // Wolf peeks out by status: tucked low when hidden, higher as items are revealed.
-      // Wrapped in matchParentSize() so the oversized image doesn't dictate card height.
-      Box(Modifier.matchParentSize()) {
-        Image(
-          painter = painterResource(R.drawable.img_status_visible),
-          contentDescription = null,
-          modifier =
-            Modifier.align(Alignment.BottomEnd)
-              .requiredSize(132.dp)
-              .offset(x = 8.dp, y = wolfOffsetY)
-              .alpha(wolfAlpha),
-        )
-      }
+      Image(
+        painter = painterResource(R.drawable.img_status_visible),
+        contentDescription = null,
+        modifier =
+          Modifier.align(Alignment.BottomEnd)
+            .requiredSize(132.dp)
+            .offset(y = 38.dp)
+            .alpha(wolfAlpha),
+      )
 
       Column(modifier = Modifier.padding(start = 20.dp, top = 22.dp, end = 144.dp, bottom = 22.dp)) {
         Text(
@@ -305,7 +287,7 @@ private fun HeroStatusCard(
             if (status == DashboardStatus.PARTIALLY_HIDDEN) {
               stringResource(R.string.dashboard_partial_count, hiddenItemCount, itemCount)
             } else {
-              stringResource(R.string.dashboard_item_count, itemCount)
+              pluralStringResource(R.plurals.dashboard_item_count, itemCount, itemCount)
             }
           Text(
             text = if (lastActionLabel.isBlank()) countText else "$countText · $lastActionLabel",
@@ -316,19 +298,21 @@ private fun HeroStatusCard(
           )
         }
 
-        AnimatedVisibility(
-          visible = status == DashboardStatus.PARTIALLY_HIDDEN,
-          enter = expandVertically() + fadeIn(),
-          exit = shrinkVertically() + fadeOut(),
-        ) {
-          LinearProgressIndicator(
-            progress = { progress },
-            modifier = Modifier.padding(top = 12.dp).width(112.dp).height(4.dp).clip(CircleShape),
-            color = scheme.primary,
-            trackColor = contentColor.copy(alpha = 0.14f),
-            gapSize = 0.dp,
-            drawStopIndicator = {},
-          )
+        Column(Modifier.padding(top = 12.dp).width(112.dp).height(4.dp)) {
+          AnimatedVisibility(
+            visible = status == DashboardStatus.PARTIALLY_HIDDEN,
+            enter = fadeIn(),
+            exit = fadeOut(),
+          ) {
+            LinearProgressIndicator(
+              progress = { progress },
+              modifier = Modifier.fillMaxSize().clip(CircleShape),
+              color = scheme.primary,
+              trackColor = contentColor.copy(alpha = 0.14f),
+              gapSize = 0.dp,
+              drawStopIndicator = {},
+            )
+          }
         }
       }
     }
@@ -379,7 +363,7 @@ private fun StatCard(
 
       Spacer(Modifier.height(12.dp))
 
-      Row(verticalAlignment = Alignment.Bottom) {
+      Row(modifier = Modifier.padding(start = 6.dp), verticalAlignment = Alignment.Bottom) {
         Text(
           text = count.toString(),
           style = MaterialTheme.typography.headlineMedium,
@@ -400,6 +384,7 @@ private fun StatCard(
       // Show as many previews as fit; the rest collapse into a "+N" chip (width-measured).
       AdaptiveChipRow(
         totalCount = count,
+        keepFirstChip = previews.firstOrNull() is PreviewItem.Folder,
         spacing = 6.dp,
         overflow = { remaining -> OverflowChip(remaining) },
         modifier = Modifier.fillMaxWidth(),
@@ -491,6 +476,7 @@ private fun FolderChip(label: String) {
 @Composable
 private fun AdaptiveChipRow(
   totalCount: Int,
+  keepFirstChip: Boolean,
   spacing: Dp,
   overflow: @Composable (Int) -> Unit,
   modifier: Modifier = Modifier,
@@ -508,11 +494,21 @@ private fun AdaptiveChipRow(
   ) { measurables, constraints ->
     val childConstraints = constraints.copy(minWidth = 0, minHeight = 0)
     val spacingPx = spacing.roundToPx()
-    val chipPlaceables =
-      List(visibleCapacity) { index -> measurables[index].measure(childConstraints) }
     val overflowPlaceables =
       overflowCounts.zip(measurables.drop(visibleCapacity)) { remaining, measurable ->
         remaining to measurable.measure(childConstraints)
+      }.toMap()
+    // Reserve room for +N unless that leaves too little space for a readable folder name.
+    val firstOverflow = overflowPlaceables[totalCount - 1]
+    val firstConstraints =
+      if (keepFirstChip && firstOverflow != null) {
+        val available = constraints.maxWidth - spacingPx - firstOverflow.width
+        if (available >= 56.dp.roundToPx()) childConstraints.copy(maxWidth = available)
+        else childConstraints
+      } else childConstraints
+    val chipPlaceables =
+      List(visibleCapacity) { index ->
+        measurables[index].measure(if (index == 0) firstConstraints else childConstraints)
       }
 
     var visibleCount = visibleCapacity
@@ -522,7 +518,12 @@ private fun AdaptiveChipRow(
 
     while (visibleCount >= 0) {
       val remaining = totalCount - visibleCount
-      val candidateOverflow = overflowPlaceables.firstOrNull { it.first == remaining }?.second
+      val candidateOverflow =
+        overflowPlaceables[remaining]?.takeUnless {
+          keepFirstChip &&
+            visibleCount == 1 &&
+            chipPlaceables.first().width + spacingPx + it.width > constraints.maxWidth
+        }
       val itemCount = visibleCount + if (candidateOverflow != null) 1 else 0
       val contentSpacing = spacingPx * (itemCount - 1).coerceAtLeast(0)
       val contentWidth =
@@ -590,7 +591,7 @@ private fun RevealActivityCard(data: DashboardUiState, modifier: Modifier = Modi
       ) {
         Icon(Icons.Default.History, contentDescription = null, modifier = Modifier.size(20.dp))
         Text(
-          text = data.revealHeadline,
+          text = stringResource(R.string.dashboard_history),
           style = MaterialTheme.typography.titleSmall,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
@@ -717,10 +718,9 @@ private fun sampleUiState(state: Hider.State) =
         PreviewItem.App(packageName = "com.wire", label = "Wire"),
         PreviewItem.App(packageName = "org.telegram.messenger", label = "Telegram"),
       ),
-    folderPreviews = listOf(PreviewItem.Folder("abc")),
+    folderPreviews = listOf(PreviewItem.Folder("Vacation photos and videos")),
     lastActionLabel = "3 min ago",
-    revealHeadline = "Last revealed 3 days ago",
-    revealRateLabel = "~1 time per week",
+    revealRateLabel = "Revealed ~1 day/week",
     revealDays =
       listOf(3L, 9, 17, 26, 40, 52, 71, 98, 120, 133)
         .map { LocalDate.of(2026, 6, 18).minusDays(it) }

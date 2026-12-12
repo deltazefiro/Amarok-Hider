@@ -100,9 +100,18 @@ private fun PasswordAuthSheet(
       Modifier.fillMaxWidth().padding(start = 40.dp, end = 40.dp, top = 40.dp, bottom = 50.dp)
   ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-      Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(20.dp))
+      Icon(
+        Icons.Outlined.Lock,
+        contentDescription = null,
+        modifier = Modifier.size(20.dp),
+        tint = MaterialTheme.colorScheme.onSurface,
+      )
       Spacer(Modifier.width(5.dp))
-      Text(stringResource(R.string.unlock_required), style = MaterialTheme.typography.titleMedium)
+      Text(
+        stringResource(R.string.unlock_required),
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onSurface,
+      )
     }
     OutlinedTextField(
       value = password,

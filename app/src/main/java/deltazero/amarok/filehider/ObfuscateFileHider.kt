@@ -19,22 +19,27 @@ import java.nio.file.attribute.BasicFileAttributes
 import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.ensureActive
 
-class ObfuscateFileHider(context: Context, settings: SettingsSnapshot) : FileHider {
+class ObfuscateFileHider(
+  private val context: Context,
+  settings: SettingsSnapshot,
+  private val onProgress: (String, Int) -> Unit,
+) : FileHider {
   override val mode = FileHiderMode.OBFUSCATE
   override val name = "Obfuscate"
 
   private val processHeader: Boolean = settings.obfuscateFileHeader
   private val processTextFile: Boolean = settings.obfuscateTextFile
   private val processTextFileEnhanced: Boolean = settings.obfuscateTextFileEnhanced
-  private val context: Context = context
 
   override suspend fun activate() = ActivationResult(success = true, msgResId = 0)
 
   override suspend fun process(targetDirs: Set<String>, action: Hider.Action) {
     val hide = action == Hider.Action.HIDE
+    targetDirs.forEach { onProgress(it, 0) }
     for (dir in targetDirs) {
       try {
-        processTree(Paths.get(dir), hide)
+        processTree(dir, hide)
+        onProgress(dir, 100)
       } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
       } catch (e: Exception) {
@@ -44,8 +49,34 @@ class ObfuscateFileHider(context: Context, settings: SettingsSnapshot) : FileHid
     MediaStoreHelper.scan(context, targetDirs)
   }
 
-  private suspend fun processTree(targetDir: Path, hide: Boolean) {
+  private suspend fun countFiles(targetDir: Path): Long {
+    val jobContext = coroutineContext
+    var count = 0L
+    Files.walkFileTree(
+      targetDir,
+      object : SimpleFileVisitor<Path>() {
+        override fun visitFile(path: Path, attrs: BasicFileAttributes): FileVisitResult {
+          jobContext.ensureActive()
+          if (path.fileName.toString() != ".nomedia") count++
+          return FileVisitResult.CONTINUE
+        }
+      },
+    )
+    return count
+  }
+
+  private suspend fun processTree(dir: String, hide: Boolean) {
+    val targetDir = Paths.get(dir)
     Log.i(TAG, "Start to process file tree: $targetDir")
+    val total =
+      try {
+        countFiles(targetDir)
+      } catch (e: IOException) {
+        Log.w(TAG, "Unable to estimate file count: $targetDir", e)
+        0L
+      }
+    var processed = 0L
+    var lastPercent = 0
 
     Files.walkFileTree(
       targetDir,
@@ -79,6 +110,14 @@ class ObfuscateFileHider(context: Context, settings: SettingsSnapshot) : FileHid
             }
           }
 
+          if (total > 0) {
+            processed++
+            val percent = (processed * 100 / total).coerceAtMost(99).toInt()
+            if (percent != lastPercent) {
+              lastPercent = percent
+              onProgress(dir, percent)
+            }
+          }
           return FileVisitResult.CONTINUE
         }
 

@@ -4,7 +4,7 @@ import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Android
@@ -18,6 +18,7 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -155,10 +156,15 @@ fun AppPickerScreen(
             onRefresh = onRefresh,
           )
     ) {
-      LazyColumn(modifier = Modifier.fillMaxSize()) {
-        items(state.apps, key = { it.packageName() }) { app ->
+      LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+      ) {
+        itemsIndexed(state.apps, key = { _, app -> app.packageName() }) { index, app ->
           val isHidden = state.hiddenApps.contains(app.packageName())
           AppPickerItem(
+            modifier = Modifier.clipGroupedItem(index, state.apps.size),
             label = app.label(),
             packageName = app.packageName(),
             icon = {
@@ -172,7 +178,6 @@ fun AppPickerScreen(
             enabled = !isHidden,
             onToggle = { onToggleApp(app) },
           )
-          HorizontalDivider()
         }
       }
 
@@ -232,6 +237,7 @@ private fun AppPickerItem(
   isManaged: Boolean,
   enabled: Boolean,
   onToggle: () -> Unit,
+  modifier: Modifier = Modifier,
 ) {
   val context = LocalContext.current
   val onClick = {
@@ -241,29 +247,26 @@ private fun AppPickerItem(
       Toast.makeText(context, R.string.setting_not_ava_when_hidden, Toast.LENGTH_SHORT).show()
     }
   }
-  Row(
-    modifier =
-      Modifier.fillMaxWidth()
-        .clickable(onClick = onClick)
-        .padding(horizontal = 16.dp, vertical = 16.dp),
-    verticalAlignment = Alignment.CenterVertically,
-  ) {
-    icon()
-    Spacer(Modifier.width(16.dp))
-    Column(modifier = Modifier.weight(1f)) {
+  val contentAlpha = if (enabled) 1f else 0.45f
+  GroupedListItem(modifier.clickable(onClick = onClick)) {
+    Box(Modifier.alpha(contentAlpha)) { icon() }
+    Spacer(Modifier.width(14.dp))
+    Column(modifier = Modifier.weight(1f).alpha(contentAlpha)) {
       Text(
         text = label,
-        style = MaterialTheme.typography.labelLarge,
+        style = MaterialTheme.typography.bodyLarge,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
       Text(
         text = packageName,
-        style = MaterialTheme.typography.labelSmall,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
     }
+    Spacer(Modifier.width(12.dp))
     Checkbox(checked = isManaged, enabled = enabled, onCheckedChange = null)
   }
 }
@@ -286,8 +289,9 @@ private fun PreviewIcon() {
 private fun AppPickerItemsPreview() {
   AmarokTheme(dynamicColor = false) {
     Surface {
-      Column {
+      Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         AppPickerItem(
+          modifier = Modifier.clipGroupedItem(0, 3),
           label = "Gallery",
           packageName = "com.android.gallery3d",
           icon = { PreviewIcon() },
@@ -295,8 +299,8 @@ private fun AppPickerItemsPreview() {
           enabled = true,
           onToggle = {},
         )
-        HorizontalDivider()
         AppPickerItem(
+          modifier = Modifier.clipGroupedItem(1, 3),
           label = "Messages",
           packageName = "com.android.mms",
           icon = { PreviewIcon() },
@@ -304,8 +308,8 @@ private fun AppPickerItemsPreview() {
           enabled = true,
           onToggle = {},
         )
-        HorizontalDivider()
         AppPickerItem(
+          modifier = Modifier.clipGroupedItem(2, 3),
           label = "Calculator",
           packageName = "com.android.calculator2",
           icon = { PreviewIcon() },
