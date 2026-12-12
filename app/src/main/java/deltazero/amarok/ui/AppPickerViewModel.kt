@@ -15,14 +15,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 data class AppPickerUiState(
   val apps: List<AppInfo> = emptyList(),
-  val managedApps: Set<String> = emptySet(),
-  val hiddenApps: Set<String> = emptySet(),
+  val appStates: Map<String, Hider.State> = emptyMap(),
   val isLoading: Boolean = false,
   val searchQuery: String = "",
   val showSystemApps: Boolean = false,
@@ -52,15 +50,6 @@ constructor(
 
   private val _allApps = MutableStateFlow<List<AppInfo>>(emptyList())
 
-  private val _hiddenApps =
-    Hider.appStates
-      .map { states -> states.filterValues { it == Hider.State.HIDDEN }.keys }
-      .stateIn(
-        viewModelScope,
-        SharingStarted.WhileSubscribed(5000),
-        Hider.appStates.value.filterValues { it == Hider.State.HIDDEN }.keys,
-      )
-
   private val _filteredApps =
     combine(_allApps, _searchQuery, _showSystemApps, _showRootApps) { _, query, showSystem, showRoot
       ->
@@ -68,21 +57,20 @@ constructor(
     }
 
   val uiState: StateFlow<AppPickerUiState> =
-    combine(_filteredApps, hiderStateRepo.managedApps, _isLoading, _searchQuery, _pendingWarning) {
+    combine(_filteredApps, Hider.appStates, _isLoading, _searchQuery, _pendingWarning) {
         apps,
-        managed,
+        appStates,
         loading,
         query,
         warning ->
         AppPickerUiState(
           apps = apps,
-          managedApps = managed,
+          appStates = appStates,
           isLoading = loading,
           searchQuery = query,
           pendingWarning = warning,
         )
       }
-      .combine(_hiddenApps) { state, hidden -> state.copy(hiddenApps = hidden) }
       .combine(combine(_showSystemApps, _showRootApps, ::Pair)) { state, (showSystem, showRoot) ->
         state.copy(showSystemApps = showSystem, showRootApps = showRoot)
       }
@@ -127,12 +115,11 @@ constructor(
 
   fun toggleManagedApp(app: AppInfo) {
     val pkgName = app.packageName()
-    viewModelScope.launch {
-      if (pkgName in hiderStateRepo.managedApps.value) {
-        hiderStateRepo.removeManagedApp(pkgName)
-      } else {
-        hiderStateRepo.addManagedApp(pkgName)
-      }
+    when (Hider.appStates.value[pkgName]) {
+      null -> viewModelScope.launch { hiderStateRepo.addManagedApp(pkgName) }
+      Hider.State.VISIBLE -> Hider.removeManagedApp(pkgName)
+      Hider.State.HIDDEN,
+      Hider.State.PROCESSING -> Unit
     }
   }
 

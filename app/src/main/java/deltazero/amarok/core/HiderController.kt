@@ -60,6 +60,8 @@ constructor(
   private val _processingApps = MutableStateFlow<Set<String>>(emptySet())
   private val processingFolderCounts = mutableMapOf<String, Int>()
   private val processingAppCounts = mutableMapOf<String, Int>()
+  private val removingApps = mutableSetOf<String>()
+  private val removingFolders = mutableSetOf<String>()
   private val _folderStates = MutableStateFlow<Map<String, Hider.State>>(emptyMap())
   private val _appStates = MutableStateFlow<Map<String, Hider.State>>(emptyMap())
   private val _state = MutableStateFlow(Hider.State.VISIBLE)
@@ -103,14 +105,39 @@ constructor(
 
   fun getState(): Hider.State = _state.value
 
+  fun removeManagedApp(pkgName: String) {
+    removeVisible(pkgName, _processingApps, removingApps, hiderStateRepo::removeManagedApp)
+  }
+
+  fun removeManagedFolder(path: String) {
+    removeVisible(path, _processingFolders, removingFolders, hiderStateRepo::removeManagedFolder)
+  }
+
+  // Reserve on the same main dispatcher as target selection, before the DataStore edit suspends.
+  private fun removeVisible(
+    key: String,
+    processing: StateFlow<Set<String>>,
+    removing: MutableSet<String>,
+    remove: suspend (String) -> Unit,
+  ) {
+    scope.launch {
+      if (key in processing.value || !removing.add(key)) return@launch
+      try {
+        remove(key)
+      } finally {
+        removing.remove(key)
+      }
+    }
+  }
+
   fun processAll(context: Context, action: Hider.Action) {
     val appContext = context.applicationContext
     launchTrackedProcess("processAll") {
       val appHider = appHider
       val fileHider = fileHider
       val hide = action == Hider.Action.HIDE
-      val managedApps = hiderStateRepo.managedApps.value
-      val managedFolders = hiderStateRepo.managedFolders.value
+      val managedApps = hiderStateRepo.managedApps.value - removingApps
+      val managedFolders = hiderStateRepo.managedFolders.value - removingFolders
       val cancelledJobs = cancelledJobsToJoin()
       val premarkedApps = if (cancelledJobs.isEmpty()) emptySet() else managedApps
       val premarkedFolders = if (cancelledJobs.isEmpty()) emptySet() else managedFolders
@@ -209,7 +236,7 @@ constructor(
       val appHider = appHider
       val appsToProcess =
         targetsForAction(
-          managed = pkgNames.intersect(hiderStateRepo.managedApps.value),
+          managed = pkgNames.intersect(hiderStateRepo.managedApps.value) - removingApps,
           states = _appStates.value,
           processing = _processingApps.value,
           action = action,
@@ -238,7 +265,7 @@ constructor(
       val fileHider = fileHider
       val foldersToProcess =
         targetsForAction(
-          managed = paths.intersect(hiderStateRepo.managedFolders.value),
+          managed = paths.intersect(hiderStateRepo.managedFolders.value) - removingFolders,
           states = _folderStates.value,
           processing = _processingFolders.value,
           action = action,

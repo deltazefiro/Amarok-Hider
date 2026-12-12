@@ -18,18 +18,17 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
+import deltazero.amarok.core.Hider
 import deltazero.amarok.ui.theme.AmarokTheme
 import deltazero.amarok.utils.AppInfoUtil.AppInfo
 
@@ -162,7 +161,6 @@ fun AppPickerScreen(
         verticalArrangement = Arrangement.spacedBy(2.dp),
       ) {
         itemsIndexed(state.apps, key = { _, app -> app.packageName() }) { index, app ->
-          val isHidden = state.hiddenApps.contains(app.packageName())
           AppPickerItem(
             modifier = Modifier.clipGroupedItem(index, state.apps.size),
             label = app.label(),
@@ -174,8 +172,7 @@ fun AppPickerScreen(
                 modifier = Modifier.size(40.dp),
               )
             },
-            isManaged = state.managedApps.contains(app.packageName()),
-            enabled = !isHidden,
+            state = state.appStates[app.packageName()],
             onToggle = { onToggleApp(app) },
           )
         }
@@ -234,40 +231,25 @@ private fun AppPickerItem(
   label: String,
   packageName: String,
   icon: @Composable () -> Unit,
-  isManaged: Boolean,
-  enabled: Boolean,
+  state: Hider.State?,
   onToggle: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val context = LocalContext.current
-  val onClick = {
-    if (enabled) {
-      onToggle()
-    } else {
-      Toast.makeText(context, R.string.setting_not_ava_when_hidden, Toast.LENGTH_SHORT).show()
-    }
-  }
-  val contentAlpha = if (enabled) 1f else 0.45f
-  GroupedListItem(modifier.clickable(onClick = onClick)) {
-    Box(Modifier.alpha(contentAlpha)) { icon() }
-    Spacer(Modifier.width(14.dp))
-    Column(modifier = Modifier.weight(1f).alpha(contentAlpha)) {
-      Text(
-        text = label,
-        style = MaterialTheme.typography.bodyLarge,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
-      Text(
-        text = packageName,
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
-    }
-    Spacer(Modifier.width(12.dp))
-    Checkbox(checked = isManaged, enabled = enabled, onCheckedChange = null)
+  val enabled = state == null || state == Hider.State.VISIBLE
+  GroupedListItem(
+    title = label,
+    subtitle = packageName,
+    icon = icon,
+    contentAlpha = if (enabled) 1f else 0.45f,
+    modifier =
+      modifier.clickable(enabled = state != Hider.State.PROCESSING) {
+        if (enabled) onToggle()
+        else
+          Toast.makeText(context, R.string.setting_not_ava_when_hidden, Toast.LENGTH_SHORT).show()
+      },
+  ) {
+    Checkbox(checked = state != null, enabled = enabled, onCheckedChange = null)
   }
 }
 
@@ -295,8 +277,7 @@ private fun AppPickerItemsPreview() {
           label = "Gallery",
           packageName = "com.android.gallery3d",
           icon = { PreviewIcon() },
-          isManaged = false,
-          enabled = true,
+          state = null,
           onToggle = {},
         )
         AppPickerItem(
@@ -304,8 +285,7 @@ private fun AppPickerItemsPreview() {
           label = "Messages",
           packageName = "com.android.mms",
           icon = { PreviewIcon() },
-          isManaged = true,
-          enabled = true,
+          state = Hider.State.VISIBLE,
           onToggle = {},
         )
         AppPickerItem(
@@ -313,8 +293,7 @@ private fun AppPickerItemsPreview() {
           label = "Calculator",
           packageName = "com.android.calculator2",
           icon = { PreviewIcon() },
-          isManaged = true,
-          enabled = false,
+          state = Hider.State.HIDDEN,
           onToggle = {},
         )
       }

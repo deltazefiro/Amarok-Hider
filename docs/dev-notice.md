@@ -10,7 +10,4 @@ Observed during [FAR-252](https://linear.app/farlands/issue/FAR-252/improve-app-
 - **Localized update descriptions:** several `app/src/main/res/values-*/strings.xml` translations of `update_description` use multiple unnumbered substitutions. AAPT warns during `assembleFossDebug`.
 - **Update check:** the emulator smoke run received HTTP 403 from the update endpoint. The network/server cause was not diagnosed; icon loading and navigation remained functional.
 
-Observed during [FAR-253](https://linear.app/farlands/issue/FAR-253), outside dashboard-hardening scope:
-
-- **Dashboard localization:** reveal headlines and the weekly-rate strings/plurals exist only in `values/strings.xml`; other locales fall back to English, with locale-aware rate numbers.
-- **Reveal frequency:** “~n times per week” counts distinct reveal days in the last 30 days, not individual actions. Multiple reveals on the same day count once.
+- [Dashboard localization](https://linear.app/farlands/issue/FAR-497): History and the dashboard plurals fall back to English in other locales. The weekly rate uses locale-aware numbers.

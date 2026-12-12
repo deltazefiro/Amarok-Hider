@@ -75,12 +75,8 @@ class HiderStateRepository @Inject constructor(@ApplicationContext context: Cont
       prefs[Keys.MANAGED_APPS] = (prefs[Keys.MANAGED_APPS] ?: emptySet()) + pkgName
     }
 
-  suspend fun removeManagedApp(pkgName: String) =
-    dataStore.edit { prefs ->
-      val managed = (prefs[Keys.MANAGED_APPS] ?: emptySet()) - pkgName
-      prefs[Keys.MANAGED_APPS] = managed
-      prefs[Keys.HIDDEN_APPS] = (prefs[Keys.HIDDEN_APPS] ?: emptySet()).intersect(managed)
-    }
+  internal suspend fun removeManagedApp(pkgName: String) =
+    removeVisible(pkgName, Keys.MANAGED_APPS, Keys.HIDDEN_APPS, managedApps)
 
   suspend fun setManagedFolders(folders: Set<String>) =
     dataStore.edit {
@@ -93,12 +89,24 @@ class HiderStateRepository @Inject constructor(@ApplicationContext context: Cont
       prefs[Keys.MANAGED_FOLDERS] = (prefs[Keys.MANAGED_FOLDERS] ?: emptySet()) + path
     }
 
-  suspend fun removeManagedFolder(path: String) =
-    dataStore.edit { prefs ->
-      val managed = (prefs[Keys.MANAGED_FOLDERS] ?: emptySet()) - path
-      prefs[Keys.MANAGED_FOLDERS] = managed
-      prefs[Keys.HIDDEN_FOLDERS] = (prefs[Keys.HIDDEN_FOLDERS] ?: emptySet()).intersect(managed)
-    }
+  internal suspend fun removeManagedFolder(path: String) =
+    removeVisible(path, Keys.MANAGED_FOLDERS, Keys.HIDDEN_FOLDERS, managedFolders)
+
+  private suspend fun removeVisible(
+    key: String,
+    managedKey: Preferences.Key<Set<String>>,
+    hiddenKey: Preferences.Key<Set<String>>,
+    managed: StateFlow<Set<String>>,
+  ) {
+    val updated =
+      dataStore.edit { prefs ->
+        if (key !in prefs[hiddenKey].orEmpty()) {
+          prefs[managedKey] = prefs[managedKey].orEmpty() - key
+        }
+      }
+    // Keep the controller's reservation until its target snapshot reflects the edit.
+    if (key !in updated[managedKey].orEmpty()) managed.first { key !in it }
+  }
 
   // Hidden-state writes must only be performed by Hider after the corresponding hide/unhide
   // side effect succeeds. UI and other callers should change managed items, not hidden state.
