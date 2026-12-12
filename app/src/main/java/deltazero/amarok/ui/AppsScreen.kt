@@ -2,11 +2,13 @@ package deltazero.amarok.ui
 
 import android.content.res.Configuration
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Edit
@@ -36,7 +38,11 @@ import deltazero.amarok.utils.AppInfoUtil.AppInfo
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
-fun AppsScreen(onOpenEditor: () -> Unit = {}, viewModel: AppsViewModel = hiltViewModel()) {
+fun AppsScreen(
+  managedAppCount: Int,
+  onOpenEditor: () -> Unit = {},
+  viewModel: AppsViewModel = hiltViewModel(),
+) {
   val apps by viewModel.managedApps.collectAsState()
   val hiddenApps by viewModel.hiddenApps.collectAsState()
 
@@ -50,6 +56,7 @@ fun AppsScreen(onOpenEditor: () -> Unit = {}, viewModel: AppsViewModel = hiltVie
   val context = LocalContext.current
   AppsScreen(
     apps = apps,
+    placeholderCount = managedAppCount,
     hiddenApps = hiddenApps,
     onOpenEditor = onOpenEditor,
     onHideApp = { viewModel.hideApp(it) },
@@ -63,7 +70,8 @@ fun AppsScreen(onOpenEditor: () -> Unit = {}, viewModel: AppsViewModel = hiltVie
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun AppsScreen(
-  apps: List<AppInfo>,
+  apps: List<AppInfo>?,
+  placeholderCount: Int = 0,
   hiddenApps: Set<String>,
   onOpenEditor: () -> Unit,
   onHideApp: (String) -> Unit,
@@ -77,13 +85,15 @@ fun AppsScreen(
       MediumTopAppBar(
         title = { Text(stringResource(R.string.apps)) },
         actions = {
-          IconButton(onClick = onOpenEditor) { Icon(Icons.Default.Edit, contentDescription = null) }
+          IconButton(onClick = onOpenEditor) {
+            Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.set_hide_apps))
+          }
         },
         scrollBehavior = scrollBehavior,
       )
     },
   ) { padding ->
-    if (apps.isEmpty()) {
+    if (apps != null && apps.isEmpty()) {
       Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
         Text(
           text = stringResource(R.string.no_managed_apps),
@@ -99,6 +109,10 @@ fun AppsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
       ) {
+        if (apps == null) {
+          items(placeholderCount) { AppGridSkeleton() }
+          return@LazyVerticalGrid
+        }
         items(apps, key = { it.packageName() }) { app ->
           val isHidden = hiddenApps.contains(app.packageName())
 
@@ -113,6 +127,16 @@ fun AppsScreen(
         }
       }
     }
+  }
+}
+
+@Composable
+private fun AppGridSkeleton() {
+  val color = MaterialTheme.colorScheme.surfaceContainerHighest
+  Column(Modifier.padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Spacer(Modifier.size(48.dp).background(color, CircleShape))
+    Spacer(Modifier.height(8.dp))
+    Spacer(Modifier.width(52.dp).height(10.dp).background(color, CircleShape))
   }
 }
 

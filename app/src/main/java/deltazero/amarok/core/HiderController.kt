@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -54,6 +55,8 @@ constructor(
   private lateinit var fileHider: FileHider
 
   private val _processingFolders = MutableStateFlow<Set<String>>(emptySet())
+  private val _folderProgress = MutableStateFlow<Map<String, Int>>(emptyMap())
+  val folderProgress = _folderProgress.asStateFlow()
   private val _processingApps = MutableStateFlow<Set<String>>(emptySet())
   private val processingFolderCounts = mutableMapOf<String, Int>()
   private val processingAppCounts = mutableMapOf<String, Int>()
@@ -473,6 +476,10 @@ constructor(
     processingFlow.value = counts.keys.toSet()
   }
 
+  private fun reportFolderProgress(path: String, percent: Int) {
+    _folderProgress.update { it + (path to percent) }
+  }
+
   private fun removeProcessing(
     processingFlow: MutableStateFlow<Set<String>>,
     counts: MutableMap<String, Int>,
@@ -484,6 +491,9 @@ constructor(
       if (count > 0) counts[key] = count else counts.remove(key)
     }
     processingFlow.value = counts.keys.toSet()
+    if (processingFlow === _processingFolders) {
+      _folderProgress.update { it - keys }
+    }
   }
 
   private fun buildAppHider(context: Context, mode: AppHiderMode): AppHider {
@@ -497,7 +507,7 @@ constructor(
   }
 
   private fun buildFileHider(context: Context, mode: FileHiderMode): FileHider =
-    FileHider.build(context, mode, settingsRepo.settings.value)
+    FileHider.build(context, mode, settingsRepo.settings.value, ::reportFolderProgress)
 
   private data class AppHiderConfig(val mode: AppHiderMode, val disableOnly: Boolean) {
     companion object {

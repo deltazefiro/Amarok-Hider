@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
@@ -26,9 +25,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -49,6 +46,7 @@ fun FilesScreen(viewModel: FilesViewModel = hiltViewModel()) {
   val folders by viewModel.managedFolders.collectAsState()
   val hiddenFolders by viewModel.hiddenFolders.collectAsState()
   val processingFolders by viewModel.processingFolders.collectAsState()
+  val folderProgress by viewModel.folderProgress.collectAsState()
 
   val dirLauncher =
     rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
@@ -79,6 +77,7 @@ fun FilesScreen(viewModel: FilesViewModel = hiltViewModel()) {
     folders = folders,
     hiddenFolders = hiddenFolders,
     processingFolders = processingFolders,
+    folderProgress = folderProgress,
     onAddFolder = { dirLauncher.launch(null) },
     onToggleFolder = { path ->
       val isHidden = hiddenFolders.contains(path)
@@ -94,6 +93,7 @@ fun FilesScreen(
   folders: List<String>,
   hiddenFolders: Set<String>,
   processingFolders: Set<String>,
+  folderProgress: Map<String, Int> = emptyMap(),
   onAddFolder: () -> Unit,
   onToggleFolder: (String) -> Unit,
   onRemoveFolder: (String) -> Unit,
@@ -131,7 +131,9 @@ fun FilesScreen(
       MediumTopAppBar(
         title = { Text(stringResource(R.string.files)) },
         actions = {
-          IconButton(onClick = onAddFolder) { Icon(Icons.Default.Add, contentDescription = null) }
+          IconButton(onClick = onAddFolder) {
+            Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_hide_files))
+          }
         },
         scrollBehavior = scrollBehavior,
       )
@@ -158,7 +160,6 @@ fun FilesScreen(
           // and removing one mid-process would race the in-flight operation.
           val canRemove = !isHidden && !isProcessing
           val folderName = path.substringAfterLast(File.separator).ifEmpty { path }
-          val shape = groupedItemShape(index, folders.size)
 
           val dismissState =
             rememberSwipeToDismissBoxState(
@@ -172,7 +173,7 @@ fun FilesScreen(
 
           SwipeToDismissBox(
             state = dismissState,
-            modifier = Modifier.clip(shape),
+            modifier = Modifier.clipGroupedItem(index, folders.size),
             enableDismissFromEndToStart = false,
             enableDismissFromStartToEnd = canRemove,
             backgroundContent = {
@@ -200,6 +201,7 @@ fun FilesScreen(
               displayPath = formatFolderPath(path),
               isHidden = isHidden,
               isProcessing = isProcessing,
+              progress = folderProgress[path],
               onToggle = { onToggleFolder(path) },
             )
           }
@@ -207,12 +209,6 @@ fun FilesScreen(
       }
     }
   }
-}
-
-private fun groupedItemShape(index: Int, count: Int): Shape {
-  val top = if (index == 0) 16.dp else 4.dp
-  val bottom = if (index == count - 1) 16.dp else 4.dp
-  return RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
 }
 
 private fun formatFolderPath(path: String): String =
@@ -224,6 +220,7 @@ private fun FolderListItem(
   displayPath: String,
   isHidden: Boolean,
   isProcessing: Boolean,
+  progress: Int? = null,
   onToggle: () -> Unit,
 ) {
   val scheme = MaterialTheme.colorScheme
@@ -244,13 +241,7 @@ private fun FolderListItem(
       label = "folder-btn-border",
     )
 
-  Row(
-    modifier =
-      Modifier.fillMaxWidth()
-        .background(scheme.surfaceContainer)
-        .padding(horizontal = 16.dp, vertical = 14.dp),
-    verticalAlignment = Alignment.CenterVertically,
-  ) {
+  GroupedListItem {
     Surface(
       shape = CircleShape,
       color = scheme.surfaceContainerHighest,
@@ -283,11 +274,22 @@ private fun FolderListItem(
     }
     Spacer(Modifier.width(12.dp))
     if (isProcessing) {
-      Box(
+      Row(
         modifier = Modifier.widthIn(min = 72.dp).height(36.dp),
-        contentAlignment = Alignment.Center,
+        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
       ) {
-        CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+        if (progress == null) {
+          CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+        } else {
+          CircularProgressIndicator(
+            progress = { progress / 100f },
+            modifier = Modifier.size(18.dp),
+            strokeWidth = 2.dp,
+            trackColor = scheme.outlineVariant,
+          )
+          Text("$progress%", style = MaterialTheme.typography.labelMedium)
+        }
       }
     } else {
       Button(
@@ -353,6 +355,7 @@ private fun FilesScreenPopulatedPreview() {
         ),
       hiddenFolders = setOf("/storage/emulated/0/DCIM"),
       processingFolders = setOf("/storage/emulated/0/Download/Sensitive"),
+      folderProgress = mapOf("/storage/emulated/0/Download/Sensitive" to 64),
       onAddFolder = {},
       onToggleFolder = {},
       onRemoveFolder = {},
@@ -384,6 +387,7 @@ private fun FolderListItemPreview() {
         displayPath = "/Download",
         isHidden = false,
         isProcessing = true,
+        progress = 64,
         onToggle = {},
       )
     }

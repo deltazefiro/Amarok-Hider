@@ -18,10 +18,7 @@ import deltazero.amarok.core.SettingsRepository
 import deltazero.amarok.filehider.FileHider
 import deltazero.amarok.filehider.FileHiderMode
 import java.text.NumberFormat
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
-import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -145,21 +142,6 @@ constructor(
       if (core.state == Hider.State.HIDDEN) activity.lastHiddenAt else activity.lastRevealedAt
     val lastActionLabel = actionTs?.let(::relativeTime).orEmpty()
 
-    val daysSinceReveal =
-      activity.lastRevealedAt?.let { ChronoUnit.DAYS.between(toLocalDate(it), today).toInt() }
-    val revealHeadline =
-      when (daysSinceReveal) {
-        null -> context.getString(R.string.dashboard_never_revealed)
-        0 -> context.getString(R.string.dashboard_revealed_today)
-        1 -> context.getString(R.string.dashboard_revealed_yesterday)
-        else ->
-          context.resources.getQuantityString(
-            R.plurals.dashboard_last_revealed_days_ago,
-            daysSinceReveal,
-            daysSinceReveal,
-          )
-      }
-
     val revealsLast30 = activity.revealDays.count { it.isAfter(today.minusDays(30)) }
 
     return DashboardUiState(
@@ -177,7 +159,6 @@ constructor(
       appPreviews = previews.first,
       folderPreviews = previews.second,
       lastActionLabel = lastActionLabel,
-      revealHeadline = revealHeadline,
       revealRateLabel = revealRateLabel(revealsLast30),
       revealDays = activity.revealDays,
       today = today,
@@ -229,9 +210,6 @@ constructor(
       text,
     )
   }
-
-  private fun toLocalDate(timestamp: Long): LocalDate =
-    Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()).toLocalDate()
 
   private companion object {
     const val MAX_PREVIEWS = 3

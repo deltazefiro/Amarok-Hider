@@ -36,6 +36,9 @@ object Hider {
   val folderStates: StateFlow<Map<String, State>>
     get() = controller.folderStates
 
+  val folderProgress: StateFlow<Map<String, Int>>
+    get() = controller.folderProgress
+
   val appStates: StateFlow<Map<String, State>>
     get() = controller.appStates
 

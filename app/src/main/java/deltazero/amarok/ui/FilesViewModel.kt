@@ -43,6 +43,8 @@ constructor(
       .map { states -> states.filterValues { it == Hider.State.HIDDEN }.keys }
       .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
 
+  val folderProgress = Hider.folderProgress
+
   val processingFolders: StateFlow<Set<String>> =
     folderStatesFlow
       .map { states -> states.filterValues { it == Hider.State.PROCESSING }.keys }
