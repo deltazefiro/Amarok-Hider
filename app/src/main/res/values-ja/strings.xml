@@ -3,7 +3,7 @@
     <string name="unhide">表示する</string>
     <string name="hide">非表示にする</string>
     <string name="more_settings">その他の設定</string>
-    <string name="hidden_toast">非表示に戻したよ。コケコッコー!</string>
+    <string name="hidden_toast">非表示に戻しました</string>
     <string name="set_hide_apps">非表示にするアプリ</string>
     <string name="set_hide_files">非表示にするファイル</string>
     <string name="about">このアプリについて</string>
@@ -15,12 +15,12 @@
     <string name="usage">使用方法</string>
     <string name="analytics_description">匿名のクラッシュレポートを開発者に送信し、アプリの改善に協力する。</string>
     <string name="usage_description">ヘルプセンターを開く</string>
-    <string name="unhidden_toast">非表示を解除したよ。気をつけてね。</string>
+    <string name="unhidden_toast">非表示を解除しました</string>
     <string name="update">アップデート</string>
     <string name="check_update">アップデートを確認</string>
     <string name="check_update_description">現在のバージョン: %s</string>
     <string name="check_update_on_start">自動アップデート</string>
-    <string name="check_update_on_start_description">アプリ起動時に新しいバージョンを自動で確認する。</string>
+    <string name="check_update_on_start_description">起動時にアプリの更新を確認する。</string>
     <string name="view_github_repo">GitHub リポジトリ</string>
     <string name="security">セキュリティ</string>
     <string name="misc">その他</string>
@@ -47,10 +47,7 @@
     <string name="not_local_storage">サポートされていないディレクトリです</string>
     <string name="add_hide_files">非表示フォルダーを追加</string>
     <string name="manually_set_path">手動で選択</string>
-    <string name="folder_selector_hints">フォルダ選択のヒント:
-\n\t 1. 「このフォルダを使用」をタップしてフォルダを選択します
-\n\t 2. デバイス上のファイルを選択します
-\n\t(画面右からスライドしてローカルファイルを開きます)</string>
+    <string name="folder_selector_hints">フォルダ選択のヒント: \n\t 1. 「このフォルダを使用」をタップしてフォルダを選択します \n\t 2. デバイス上のファイルを選択します \n\t(画面右からスライドしてローカルファイルを開きます)</string>
     <string name="path_duplicated_description"><u>「%1$s」</u>\nは\n<u>「%2$s」</u>\nを含みます</string>
     <string name="shizuku_hidden_api_error">アプリを非表示できません: IPackageManager API にアクセスできません。</string>
     <string name="shizuku_pre_v11">サポートされない Shizuku のバージョン: Shizuku v11 以降をインストールしてください。</string>
@@ -74,11 +71,8 @@
     <string name="help">ヘルプ</string>
     <string name="option_unava_when_hidden">オプションは再表示されるまで利用できません。</string>
     <string name="obfuscate_file_header">ファイルヘッダーを難読化</string>
-    <string name="apphider_root_description">Root でのアプリ非表示。
-\nあなたのデバイスが root 化されているが、Xposed フレームワークがない場合にお勧めします。Root 権限が必要です。</string>
-    <string name="apphider_shizuku_description">Shizuku (Sui) でのアプリ非表示。
-\nお使いのデバイスが Android 11 以上または Xposed フレームワークがある場合にお勧めします。Shizuku または Sui のインストールと有効化が必要です。
-\n</string>
+    <string name="apphider_root_description">Root でのアプリ非表示。 \nあなたのデバイスが root 化されているが、Xposed フレームワークがない場合にお勧めします。Root 権限が必要です。</string>
+    <string name="apphider_shizuku_description">Shizuku (Sui) でのアプリ非表示。 \nお使いのデバイスが Android 11 以上または Xposed フレームワークがある場合にお勧めします。Shizuku または Sui のインストールと有効化が必要です。 \n</string>
     <string name="apphider_none_description">アプリの非表示機能を無効にする。</string>
     <string name="shizuku_permission_denied">Shizuku: 権限が拒否されました</string>
     <string name="manually_set_path_description">警告: 手動で選択したものが実際に存在することを確認してください。</string>
@@ -91,7 +85,7 @@
     <string name="no_update_ava">最新バージョンを使用しています。</string>
     <string name="confirm">確定</string>
     <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
-    <string name="alert_permission_request_message">フローティングボタンは他のアプリに重ねて表示するための権限が必要です。設定から Amarok を許可してください。</string>
+    <string name="alert_permission_request_message">フローティングボタンは他のアプリに重ねて表示するための権限が必要です。設定からAmarokを許可してください。</string>
     <string name="alert_permission_request_title">ポップアップウィンドウを表示するために必要です</string>
     <string name="apphider_not_ava_title">アプリ非表示 無効</string>
     <string name="obfuscate_text_file_description_enhanced">非推奨。「テキストファイルを完全に難読化」の拡張版。このオプションは、標準の方法では効果がない場合にのみ使用してください。処理が劇的に遅くなります。</string>
@@ -157,7 +151,7 @@
     <string name="filehider_nomedia">Nomediaモード</string>
     <string name="welcome_title">ようこそ！</string>
     <string name="warning">警告</string>
-    <string name="chmod_samsung_warning"><b><font fgcolor="#ff0000">一部のSamsungユーザーから、ChmodFileHiderの使用によって端末が起動不能になったとの報告があります。</font> GitHubのIssue #105をご参照ください。ご利用は自己責任でお願いします。</b></string>
+    <string name="chmod_samsung_warning">一部のSamsungユーザーから、Chmodモードの使用によって端末が起動不能になったとの報告があります。詳細はGitHubのIssue #105を参照し、自己責任で使用してください。</string>
     <string name="auto_hide">自動非表示</string>
     <string name="auto_hide_description">画面がオフになると自動的に非表示になります。</string>
     <string name="auto_hide_delay">自動非表示の遅延時間</string>
