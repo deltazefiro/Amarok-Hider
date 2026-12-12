@@ -56,14 +56,6 @@ constructor(
     Hider.processFolders(context, setOf(path), Hider.Action.UNHIDE)
   }
 
-  fun toggleAllFolders() {
-    val hidden = hiddenFolders.value
-    val managed = hiderStateRepo.managedFolders.value
-
-    val action = if (hidden.containsAll(managed)) Hider.Action.UNHIDE else Hider.Action.HIDE
-    Hider.processFolders(context, managed, action)
-  }
-
   fun addFolder(path: String) {
     viewModelScope.launch {
       if (path in hiderStateRepo.managedFolders.value) return@launch

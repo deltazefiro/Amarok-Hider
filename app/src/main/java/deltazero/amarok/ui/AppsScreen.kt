@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -53,7 +52,6 @@ fun AppsScreen(onOpenEditor: () -> Unit = {}, viewModel: AppsViewModel = hiltVie
     apps = apps,
     hiddenApps = hiddenApps,
     onOpenEditor = onOpenEditor,
-    onToggleAllApps = { viewModel.toggleAllApps() },
     onHideApp = { viewModel.hideApp(it) },
     onUnhideApp = { viewModel.unhideApp(it) },
     onLaunchApp = {
@@ -68,7 +66,6 @@ fun AppsScreen(
   apps: List<AppInfo>,
   hiddenApps: Set<String>,
   onOpenEditor: () -> Unit,
-  onToggleAllApps: () -> Unit,
   onHideApp: (String) -> Unit,
   onUnhideApp: (String) -> Unit,
   onLaunchApp: (String) -> Unit,
@@ -85,24 +82,6 @@ fun AppsScreen(
         scrollBehavior = scrollBehavior,
       )
     },
-    floatingActionButton = {
-      if (apps.isNotEmpty()) {
-        val allHidden = hiddenApps.containsAll(apps.map { it.packageName() }.toSet())
-        ExtendedFloatingActionButton(
-          onClick = onToggleAllApps,
-          text = {
-            Text(stringResource(if (allHidden) R.string.unhide_apps else R.string.hide_apps))
-          },
-          icon = {
-            Icon(
-              painter = painterResource(if (allHidden) R.drawable.ic_wolf else R.drawable.ic_paw),
-              contentDescription = null,
-              modifier = Modifier.size(24.dp),
-            )
-          },
-        )
-      }
-    },
   ) { padding ->
     if (apps.isEmpty()) {
       Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
@@ -116,7 +95,7 @@ fun AppsScreen(
       LazyVerticalGrid(
         columns = GridCells.Fixed(4),
         modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 8.dp),
-        contentPadding = PaddingValues(8.dp),
+        contentPadding = PaddingValues(start = 8.dp, top = 8.dp, end = 8.dp, bottom = 128.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
       ) {
@@ -200,7 +179,6 @@ private fun AppsScreenEmptyPreview() {
       apps = emptyList(),
       hiddenApps = emptySet(),
       onOpenEditor = {},
-      onToggleAllApps = {},
       onHideApp = {},
       onUnhideApp = {},
       onLaunchApp = {},
