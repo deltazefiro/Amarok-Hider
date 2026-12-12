@@ -1,6 +1,17 @@
 package deltazero.amarok.ui
 
 import android.content.res.Configuration
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,10 +41,9 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
@@ -111,35 +121,27 @@ internal enum class DashboardStatus {
   HIDDEN,
   PARTIALLY_HIDDEN,
   VISIBLE,
-  PROCESSING,
 }
 
-internal fun dashboardStatus(
-  state: Hider.State,
-  hiddenItemCount: Int,
-  itemCount: Int,
-): DashboardStatus =
+internal fun dashboardStatus(hiddenItemCount: Int, itemCount: Int): DashboardStatus =
   when {
-    state == Hider.State.PROCESSING -> DashboardStatus.PROCESSING
     itemCount > 0 && hiddenItemCount >= itemCount -> DashboardStatus.HIDDEN
     hiddenItemCount > 0 -> DashboardStatus.PARTIALLY_HIDDEN
     else -> DashboardStatus.VISIBLE
   }
 
 @Composable
-fun DashboardScreen(onChangeStatus: () -> Unit, viewModel: MainViewModel = hiltViewModel()) {
+fun DashboardScreen(viewModel: MainViewModel = hiltViewModel()) {
   val uiState by viewModel.uiState.collectAsState()
-  DashboardScreen(uiState = uiState, onChangeStatus = onChangeStatus)
+  DashboardScreen(uiState = uiState)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardScreen(uiState: DashboardUiState, onChangeStatus: () -> Unit) {
-  val state = uiState.state
+fun DashboardScreen(uiState: DashboardUiState) {
   val itemCount = uiState.appCount + uiState.folderCount
   val hiddenItemCount = uiState.hiddenAppCount + uiState.hiddenFolderCount
-  val status = dashboardStatus(state, hiddenItemCount, itemCount)
-  val isHidden = status == DashboardStatus.HIDDEN
+  val status = dashboardStatus(hiddenItemCount, itemCount)
 
   val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   Scaffold(
@@ -150,9 +152,6 @@ fun DashboardScreen(uiState: DashboardUiState, onChangeStatus: () -> Unit) {
         scrollBehavior = scrollBehavior,
       )
     },
-    floatingActionButton = {
-      DashboardFab(state = state, isHidden = isHidden, onClick = onChangeStatus)
-    },
   ) { padding ->
     Column(
       modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())
@@ -161,6 +160,7 @@ fun DashboardScreen(uiState: DashboardUiState, onChangeStatus: () -> Unit) {
 
       HeroStatusCard(
         status = status,
+        hiddenItemCount = hiddenItemCount,
         itemCount = itemCount,
         lastActionLabel = uiState.lastActionLabel,
         modifier = pad.fillMaxWidth(),
@@ -200,95 +200,134 @@ fun DashboardScreen(uiState: DashboardUiState, onChangeStatus: () -> Unit) {
 
       RevealActivityCard(data = uiState, modifier = pad.fillMaxWidth())
 
-      // Bottom space so the scrolling content clears the FAB.
-      Spacer(Modifier.height(96.dp))
+      // Bottom space so the scrolling content clears the floating bar.
+      Spacer(Modifier.height(128.dp))
     }
   }
 }
 
 @Composable
-private fun DashboardFab(state: Hider.State, isHidden: Boolean, onClick: () -> Unit) {
-  ExtendedFloatingActionButton(
-    onClick = { if (state != Hider.State.PROCESSING) onClick() },
-    text = {
-      Text(
-        stringResource(
-          when {
-            state == Hider.State.PROCESSING -> R.string.processing
-            isHidden -> R.string.unhide
-            else -> R.string.hide
-          }
-        )
-      )
-    },
-    icon = {
-      if (state == Hider.State.PROCESSING) {
-        CircularProgressIndicator(
-          modifier = Modifier.size(24.dp),
-          color = MaterialTheme.colorScheme.onPrimaryContainer,
-          strokeWidth = 3.dp,
-        )
-      } else {
-        Icon(
-          painter = painterResource(if (isHidden) R.drawable.ic_wolf else R.drawable.ic_paw),
-          contentDescription = null,
-          modifier = Modifier.size(24.dp),
-        )
-      }
-    },
-  )
-}
-
-@Composable
 private fun HeroStatusCard(
   status: DashboardStatus,
+  hiddenItemCount: Int,
   itemCount: Int,
   lastActionLabel: String,
   modifier: Modifier = Modifier,
 ) {
+  val scheme = MaterialTheme.colorScheme
+  val containerColor by
+    animateColorAsState(
+      targetValue =
+        when (status) {
+          DashboardStatus.HIDDEN -> scheme.primaryContainer
+          DashboardStatus.PARTIALLY_HIDDEN -> scheme.secondaryContainer
+          DashboardStatus.VISIBLE -> scheme.surfaceContainerHigh
+        },
+      animationSpec = tween(260),
+      label = "hero-bg",
+    )
+  val contentColor by
+    animateColorAsState(
+      targetValue =
+        when (status) {
+          DashboardStatus.HIDDEN -> scheme.onPrimaryContainer
+          DashboardStatus.PARTIALLY_HIDDEN -> scheme.onSecondaryContainer
+          DashboardStatus.VISIBLE -> scheme.onSurface
+        },
+      animationSpec = tween(260),
+      label = "hero-fg",
+    )
+  val wolfOffsetY by
+    animateDpAsState(
+      targetValue =
+        when (status) {
+          DashboardStatus.HIDDEN -> 56.dp
+          DashboardStatus.PARTIALLY_HIDDEN -> 38.dp
+          DashboardStatus.VISIBLE -> 22.dp
+        },
+      animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
+      label = "wolf-offset",
+    )
+  val wolfAlpha by
+    animateFloatAsState(
+      targetValue = if (status == DashboardStatus.HIDDEN) 0.82f else 1f,
+      animationSpec = tween(260),
+      label = "wolf-alpha",
+    )
+  val progress by
+    animateFloatAsState(
+      targetValue = if (itemCount > 0) hiddenItemCount.toFloat() / itemCount else 0f,
+      animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+      label = "hero-progress",
+    )
+
   Card(
     modifier = modifier,
+    shape = RoundedCornerShape(20.dp),
     colors =
-      CardDefaults.cardColors(
-        containerColor = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-      ),
+      CardDefaults.cardColors(containerColor = containerColor, contentColor = contentColor),
   ) {
     Box(modifier = Modifier.fillMaxWidth().clipToBounds()) {
-      // Wolf anchored to the bottom edge and pushed down so only its top (ears/eyes) peeks up.
-      // Wrapped in matchParentSize() so the oversized image can't dictate the card height; the
-      // outer Box's clipToBounds() hides the lower half.
+      // Wolf peeks out by status: tucked low when hidden, higher as items are revealed.
+      // Wrapped in matchParentSize() so the oversized image doesn't dictate card height.
       Box(Modifier.matchParentSize()) {
-        // requiredSize (not size) so the image can grow beyond the card's height; size() gets
-        // clamped by the parent constraints, which is why changing it had no effect.
         Image(
           painter = painterResource(R.drawable.img_status_visible),
           contentDescription = null,
-          modifier = Modifier.align(Alignment.BottomEnd).requiredSize(150.dp).offset(y = 42.dp),
+          modifier =
+            Modifier.align(Alignment.BottomEnd)
+              .requiredSize(132.dp)
+              .offset(x = 8.dp, y = wolfOffsetY)
+              .alpha(wolfAlpha),
         )
       }
 
-      Column(modifier = Modifier.padding(start = 16.dp, top = 22.dp, end = 16.dp, bottom = 36.dp)) {
+      Column(modifier = Modifier.padding(start = 20.dp, top = 22.dp, end = 144.dp, bottom = 22.dp)) {
         Text(
           text = stringResource(status.labelRes),
-          style = MaterialTheme.typography.headlineMedium,
+          style = MaterialTheme.typography.headlineSmall,
           fontWeight = FontWeight.SemiBold,
-          modifier = Modifier.padding(vertical = 2.dp),
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
         )
+
+        Spacer(Modifier.height(6.dp))
 
         Row(verticalAlignment = Alignment.CenterVertically) {
           Icon(
             Icons.Default.Schedule,
             contentDescription = null,
-            modifier = Modifier.size(16.dp),
-            tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
+            modifier = Modifier.size(15.dp),
+            tint = contentColor.copy(alpha = 0.72f),
           )
           Spacer(Modifier.width(6.dp))
-          val itemText = stringResource(R.string.dashboard_item_count, itemCount)
+          val countText =
+            if (status == DashboardStatus.PARTIALLY_HIDDEN) {
+              stringResource(R.string.dashboard_partial_count, hiddenItemCount, itemCount)
+            } else {
+              stringResource(R.string.dashboard_item_count, itemCount)
+            }
           Text(
-            text = if (lastActionLabel.isBlank()) itemText else "$lastActionLabel · $itemText",
+            text = if (lastActionLabel.isBlank()) countText else "$countText · $lastActionLabel",
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
+            color = contentColor.copy(alpha = 0.72f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+          )
+        }
+
+        AnimatedVisibility(
+          visible = status == DashboardStatus.PARTIALLY_HIDDEN,
+          enter = expandVertically() + fadeIn(),
+          exit = shrinkVertically() + fadeOut(),
+        ) {
+          LinearProgressIndicator(
+            progress = { progress },
+            modifier = Modifier.padding(top = 12.dp).width(112.dp).height(4.dp).clip(CircleShape),
+            color = scheme.primary,
+            trackColor = contentColor.copy(alpha = 0.14f),
+            gapSize = 0.dp,
+            drawStopIndicator = {},
           )
         }
       }
@@ -302,7 +341,6 @@ private val DashboardStatus.labelRes: Int
       DashboardStatus.HIDDEN -> R.string.hidden_status
       DashboardStatus.PARTIALLY_HIDDEN -> R.string.partial_hidden_status
       DashboardStatus.VISIBLE -> R.string.visible_status
-      DashboardStatus.PROCESSING -> R.string.processing
     }
 
 @Composable
@@ -694,15 +732,13 @@ private fun sampleUiState(state: Hider.State) =
 @Preview(showBackground = true, heightDp = 900, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun DashboardScreenHiddenPreview() {
-  AmarokTheme(dynamicColor = false) {
-    DashboardScreen(uiState = sampleUiState(Hider.State.HIDDEN), onChangeStatus = {})
-  }
+  AmarokTheme(dynamicColor = false) { DashboardScreen(uiState = sampleUiState(Hider.State.HIDDEN)) }
 }
 
 @Preview(showBackground = true, heightDp = 900)
 @Composable
 private fun DashboardScreenVisiblePreview() {
   AmarokTheme(dynamicColor = false) {
-    DashboardScreen(uiState = sampleUiState(Hider.State.VISIBLE), onChangeStatus = {})
+    DashboardScreen(uiState = sampleUiState(Hider.State.VISIBLE))
   }
 }

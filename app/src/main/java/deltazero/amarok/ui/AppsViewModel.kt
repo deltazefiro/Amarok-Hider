@@ -66,12 +66,4 @@ constructor(
   fun unhideApp(pkgName: String) {
     Hider.processApps(context, setOf(pkgName), Hider.Action.UNHIDE)
   }
-
-  fun toggleAllApps() {
-    val hidden = hiddenApps.value
-    val managed = hiderStateRepo.managedApps.value
-
-    val action = if (hidden.containsAll(managed)) Hider.Action.UNHIDE else Hider.Action.HIDE
-    Hider.processApps(context, managed, action)
-  }
 }

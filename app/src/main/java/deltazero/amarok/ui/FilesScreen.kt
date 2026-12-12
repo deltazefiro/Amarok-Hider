@@ -8,22 +8,29 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -73,7 +80,6 @@ fun FilesScreen(viewModel: FilesViewModel = hiltViewModel()) {
     hiddenFolders = hiddenFolders,
     processingFolders = processingFolders,
     onAddFolder = { dirLauncher.launch(null) },
-    onToggleAllFolders = { viewModel.toggleAllFolders() },
     onToggleFolder = { path ->
       val isHidden = hiddenFolders.contains(path)
       if (isHidden) viewModel.unhideFolder(path) else viewModel.hideFolder(path)
@@ -89,7 +95,6 @@ fun FilesScreen(
   hiddenFolders: Set<String>,
   processingFolders: Set<String>,
   onAddFolder: () -> Unit,
-  onToggleAllFolders: () -> Unit,
   onToggleFolder: (String) -> Unit,
   onRemoveFolder: (String) -> Unit,
 ) {
@@ -131,41 +136,6 @@ fun FilesScreen(
         scrollBehavior = scrollBehavior,
       )
     },
-    floatingActionButton = {
-      if (folders.isNotEmpty()) {
-        val anyProcessing = processingFolders.isNotEmpty()
-        val allHidden = hiddenFolders.containsAll(folders.toSet())
-        ExtendedFloatingActionButton(
-          onClick = { if (!anyProcessing) onToggleAllFolders() },
-          text = {
-            Text(
-              stringResource(
-                when {
-                  anyProcessing -> R.string.processing
-                  allHidden -> R.string.unhide_files
-                  else -> R.string.hide_files
-                }
-              )
-            )
-          },
-          icon = {
-            if (anyProcessing) {
-              CircularProgressIndicator(
-                modifier = Modifier.size(24.dp),
-                strokeWidth = 3.dp,
-                color = MaterialTheme.colorScheme.onPrimaryContainer,
-              )
-            } else {
-              Icon(
-                painter = painterResource(if (allHidden) R.drawable.ic_wolf else R.drawable.ic_paw),
-                contentDescription = null,
-                modifier = Modifier.size(24.dp),
-              )
-            }
-          },
-        )
-      }
-    },
   ) { padding ->
     if (folders.isEmpty()) {
       Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
@@ -176,14 +146,19 @@ fun FilesScreen(
         )
       }
     } else {
-      LazyColumn(modifier = Modifier.fillMaxSize().padding(padding)) {
-        items(folders, key = { it }) { path ->
+      LazyColumn(
+        modifier = Modifier.fillMaxSize().padding(padding),
+        contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 128.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+      ) {
+        itemsIndexed(folders, key = { _, path -> path }) { index, path ->
           val isHidden = hiddenFolders.contains(path)
           val isProcessing = processingFolders.contains(path)
           // Only removable while fully visible: removing a hidden folder would strand its files,
           // and removing one mid-process would race the in-flight operation.
           val canRemove = !isHidden && !isProcessing
           val folderName = path.substringAfterLast(File.separator).ifEmpty { path }
+          val shape = groupedItemShape(index, folders.size)
 
           val dismissState =
             rememberSwipeToDismissBoxState(
@@ -197,6 +172,7 @@ fun FilesScreen(
 
           SwipeToDismissBox(
             state = dismissState,
+            modifier = Modifier.clip(shape),
             enableDismissFromEndToStart = false,
             enableDismissFromStartToEnd = canRemove,
             backgroundContent = {
@@ -204,11 +180,11 @@ fun FilesScreen(
                 animateColorAsState(
                   if (dismissState.targetValue == SwipeToDismissBoxValue.StartToEnd)
                     MaterialTheme.colorScheme.errorContainer
-                  else MaterialTheme.colorScheme.surface,
+                  else MaterialTheme.colorScheme.surfaceContainer,
                   label = "swipe-bg",
                 )
               Box(
-                modifier = Modifier.fillMaxSize().background(color).padding(horizontal = 24.dp),
+                modifier = Modifier.fillMaxSize().background(color).padding(horizontal = 20.dp),
                 contentAlignment = Alignment.CenterStart,
               ) {
                 Icon(
@@ -221,58 +197,114 @@ fun FilesScreen(
           ) {
             FolderListItem(
               folderName = folderName,
-              fullPath = path,
+              displayPath = formatFolderPath(path),
               isHidden = isHidden,
               isProcessing = isProcessing,
               onToggle = { onToggleFolder(path) },
             )
           }
-          HorizontalDivider()
         }
       }
     }
   }
 }
 
+private fun groupedItemShape(index: Int, count: Int): Shape {
+  val top = if (index == 0) 16.dp else 4.dp
+  val bottom = if (index == count - 1) 16.dp else 4.dp
+  return RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom)
+}
+
+private fun formatFolderPath(path: String): String =
+  path.removePrefix("/storage/emulated/0").ifEmpty { "/" }
+
 @Composable
 private fun FolderListItem(
   folderName: String,
-  fullPath: String,
+  displayPath: String,
   isHidden: Boolean,
   isProcessing: Boolean,
   onToggle: () -> Unit,
 ) {
+  val scheme = MaterialTheme.colorScheme
+  val contentAlpha by animateFloatAsState(if (isHidden) 0.45f else 1f, label = "folder-alpha")
+  val buttonContainer by
+    animateColorAsState(
+      targetValue = if (isHidden) Color.Transparent else scheme.secondaryContainer,
+      label = "folder-btn-bg",
+    )
+  val buttonContent by
+    animateColorAsState(
+      targetValue = if (isHidden) scheme.onSurfaceVariant else scheme.onSecondaryContainer,
+      label = "folder-btn-fg",
+    )
+  val borderColor by
+    animateColorAsState(
+      targetValue = if (isHidden) scheme.outlineVariant else Color.Transparent,
+      label = "folder-btn-border",
+    )
+
   Row(
     modifier =
       Modifier.fillMaxWidth()
-        .background(MaterialTheme.colorScheme.surface)
-        .padding(horizontal = 24.dp, vertical = 12.dp),
+        .background(scheme.surfaceContainer)
+        .padding(horizontal = 16.dp, vertical = 14.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
-    Column(modifier = Modifier.weight(1f)) {
+    Surface(
+      shape = CircleShape,
+      color = scheme.surfaceContainerHighest,
+      modifier = Modifier.size(40.dp).alpha(contentAlpha),
+    ) {
+      Box(contentAlignment = Alignment.Center) {
+        Icon(
+          imageVector = if (isHidden) Icons.Outlined.FolderOff else Icons.Outlined.Folder,
+          contentDescription = null,
+          tint = scheme.onSurfaceVariant,
+          modifier = Modifier.size(20.dp),
+        )
+      }
+    }
+    Spacer(Modifier.width(14.dp))
+    Column(modifier = Modifier.weight(1f).alpha(contentAlpha)) {
       Text(
         text = folderName,
-        style = MaterialTheme.typography.labelLarge,
+        style = MaterialTheme.typography.bodyLarge,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
       Text(
-        text = fullPath,
-        style = MaterialTheme.typography.labelSmall,
+        text = displayPath,
+        style = MaterialTheme.typography.bodySmall,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = scheme.onSurfaceVariant,
       )
     }
+    Spacer(Modifier.width(12.dp))
     if (isProcessing) {
-      Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+      Box(
+        modifier = Modifier.widthIn(min = 72.dp).height(36.dp),
+        contentAlignment = Alignment.Center,
+      ) {
+        CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
       }
     } else {
-      IconButton(onClick = onToggle) {
-        Icon(
-          if (isHidden) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-          contentDescription = null,
+      Button(
+        onClick = onToggle,
+        modifier = Modifier.defaultMinSize(minWidth = 72.dp, minHeight = 36.dp).height(36.dp),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+        colors =
+          ButtonDefaults.buttonColors(
+            containerColor = buttonContainer,
+            contentColor = buttonContent,
+          ),
+        border = BorderStroke(1.dp, borderColor),
+      ) {
+        Text(
+          text = stringResource(if (isHidden) R.string.reveal else R.string.hide),
+          style = MaterialTheme.typography.labelMedium,
+          maxLines = 1,
         )
       }
     }
@@ -301,7 +333,6 @@ private fun FilesScreenEmptyPreview() {
       hiddenFolders = emptySet(),
       processingFolders = emptySet(),
       onAddFolder = {},
-      onToggleAllFolders = {},
       onToggleFolder = {},
       onRemoveFolder = {},
     )
@@ -323,7 +354,6 @@ private fun FilesScreenPopulatedPreview() {
       hiddenFolders = setOf("/storage/emulated/0/DCIM"),
       processingFolders = setOf("/storage/emulated/0/Download/Sensitive"),
       onAddFolder = {},
-      onToggleAllFolders = {},
       onToggleFolder = {},
       onRemoveFolder = {},
     )
@@ -334,26 +364,24 @@ private fun FilesScreenPopulatedPreview() {
 @Composable
 private fun FolderListItemPreview() {
   AmarokTheme(dynamicColor = false) {
-    Column {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp), modifier = Modifier.padding(16.dp)) {
       FolderListItem(
         folderName = "DCIM",
-        fullPath = "/storage/emulated/0/DCIM",
+        displayPath = "/DCIM",
         isHidden = true,
         isProcessing = false,
         onToggle = {},
       )
-      HorizontalDivider()
       FolderListItem(
         folderName = "Documents",
-        fullPath = "/storage/emulated/0/Documents",
+        displayPath = "/Documents",
         isHidden = false,
         isProcessing = false,
         onToggle = {},
       )
-      HorizontalDivider()
       FolderListItem(
         folderName = "Download",
-        fullPath = "/storage/emulated/0/Download",
+        displayPath = "/Download",
         isHidden = false,
         isProcessing = true,
         onToggle = {},
