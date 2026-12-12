@@ -31,19 +31,14 @@
     <string name="view_github_repo">Репозиторий GitHub</string>
     <string name="never">Никогда</string>
     <string name="manually_set_path">Выбрать вручную</string>
-    <string name="apphider_shizuku_description">Скрытие с помощью Shizuku (или Sui).
-\nРекомендуется, если у вас Android 11+ или есть Xposed. Требуется установленный Shizuku или Sui.
-\n</string>
+    <string name="apphider_shizuku_description">Скрытие с помощью Shizuku (или Sui). \nРекомендуется, если у вас Android 11+ или есть Xposed. Требуется установленный Shizuku или Sui. \n</string>
     <string name="filename_only">Только имена файлов</string>
     <string name="obfuscate_text_file_description">Обфускация заголовков файлов не влияет на текстовые файлы. Включение этой функции приведет к полной обфускации текстовых файлов.</string>
     <string name="obfuscate_text_file_description_enhanced">Не рекомендуется. Расширенная версия опции \"Полностью обфусцировать текстовые файлы\". Используйте эту опцию только в том случае, если стандартный метод оказался неэффективным. Значительно замедляет процесс скрытия.</string>
     <string name="debug_info_description">Отображает информацию, помогающую устранить неполадки.</string>
     <string name="add_hide_files">Добавить папку для скрытия</string>
-    <string name="folder_selector_hints">Подсказки:
-\n\t 1. Нажмите «Использовать эту папку», чтобы выбрать папку.
-\n\t 2. Всегда выбирайте файл на устройстве
-\n\t(Проведите пальцем от правого края экрана, чтобы открыть локальные файлы)</string>
-    <string name="remove_hide_path">Убрать папку из скрытия\?</string>
+    <string name="folder_selector_hints">Подсказки: \n\t 1. Нажмите «Использовать эту папку», чтобы выбрать папку. \n\t 2. Всегда выбирайте файл на устройстве \n\t(Проведите пальцем от правого края экрана, чтобы открыть локальные файлы)</string>
+    <string name="remove_hide_path">Убрать папку из скрытия?</string>
     <string name="remove_hide_path_description">Удалить папку \'%s\' из списка скрытых?</string>
     <string name="confirm">Подтвердить</string>
     <string name="not_local_storage">Папка не поддерживается</string>
@@ -66,8 +61,7 @@
     <string name="apphider_none">Отключен</string>
     <string name="apphider_none_description">Скрытие приложений отключено.</string>
     <string name="apphider_root">Режим Root</string>
-    <string name="apphider_root_description">Скрытие с root-правами.
-\nРекомендуется, если ваше устройство имеет root-права, но отсутствуют Xposed. Необходим root.</string>
+    <string name="apphider_root_description">Скрытие с root-правами. \nРекомендуется, если ваше устройство имеет root-права, но отсутствуют Xposed. Необходим root.</string>
     <string name="apphider_shizuku">Режим Shizuku (Sui)</string>
     <string name="learn_more">Руководство по настройке</string>
     <string name="obfuscate_filename">Обфускация имён файлов</string>
@@ -149,20 +143,14 @@
     <string name="unlock_required">Требуется разблокировка</string>
     <string name="dhizuku_not_init">Dhizuku: Сервис недоступен. Пожалуйста, убедитесь в том, что вы установили и активировали Dhizuku.</string>
     <string name="apphider_dhizuku_description">[Экспериментально] Скрытие приложений при помощи Dhizuku. \nСовременный и продвинутый способ скрытия приложений на устройствах без рут. Требует установленное и активированное приложение Dhizuku.</string>
-    <string name="force_unhide_confirm_msg">Попытаться восстановить всё.
-\n
-\n<b>ВНИМАНИЕ: </b>Эта опция может повредить ваши файлы. Используйте, только если столкнулись с проблемами и не можете нормально убрать скрытие.</string>
+    <string name="force_unhide_confirm_msg">Попытаться восстановить всё. \n \n<b>ВНИМАНИЕ: </b>Эта опция может повредить ваши файлы. Используйте, только если столкнулись с проблемами и не можете нормально убрать скрытие.</string>
     <string name="invalid_path">Неверный путь.</string>
     <string name="close_disguise_spotlight_tip">Зажмите <font fgcolor="#FCCA3E"><b>Номер Года</b></font> для доступа к Amarok.</string>
     <string name="password_length_error">Пароль должен содержать от 3 до 15 символов.</string>
     <string name="biometric_auth">Биометрическая аутентификация</string>
     <string name="app_name_calendar">Календарь</string>
     <string name="filehider_obfuscate_description">Обфусцируйте названия и сигнатуры файлов. Не требуется root-доступ. Может потребоваться некоторое время для обработки.</string>
-    <string name="welcome_msg">Amarok — это бесплатный и свободный инструмент для скрытия приватных файлов &amp; приложений.
-\n
-\nПожалуйста, имейте ввиду, что Amarok — это не приложение для шифрования, а скорее инструмент для скрытия всякого. Мы настоятельно не рекомендуем использовать Amarok для защиты конфиденциальных файлов и приложений.
-\n
-\n<u>Дисклеймер: Amarok предоставляется без каких-либо гаррантий и условий. Пользователь всецело несёт ответственность за любой вред или последствия, которые могут последовать за использованием Amarok.</u></string>
+    <string name="welcome_msg">Amarok — это бесплатный и свободный инструмент для скрытия приватных файлов &amp; приложений. \n \nПожалуйста, имейте ввиду, что Amarok — это не приложение для шифрования, а скорее инструмент для скрытия всякого. Мы настоятельно не рекомендуем использовать Amarok для защиты конфиденциальных файлов и приложений. \n \n<u>Дисклеймер: Amarok предоставляется без каких-либо гаррантий и условий. Пользователь всецело несёт ответственность за любой вред или последствия, которые могут последовать за использованием Amarok.</u></string>
     <string name="filehider_chmod_description">Измените права доступа к файлам, чтобы сделать их нечитаемыми. Требуется корневой доступ. Процедура выполняется немедленно.</string>
     <string name="filehider_nomedia">Режим NoMedia</string>
     <string name="appearance">Внешний вид</string>
