@@ -227,8 +227,7 @@ private fun FileHiderCard(
         .then(
           if (isHidden)
             Modifier.clickable {
-              Toast.makeText(context, R.string.option_unava_when_hidden, Toast.LENGTH_SHORT)
-                .show()
+              Toast.makeText(context, R.string.option_unava_when_hidden, Toast.LENGTH_SHORT).show()
             }
           else Modifier
         ),
@@ -301,11 +300,7 @@ private fun ObfuscationOptions(
   isHidden: Boolean,
   setObfuscateLevel: (Int) -> Unit,
 ) {
-  val levelLabel =
-    obfuscateLevels.find { it.level == obfuscateLevel }?.nameResId ?: obfuscateLevels[0].nameResId
-  val levelDesc =
-    obfuscateLevels.find { it.level == obfuscateLevel }?.descResId
-      ?: obfuscateLevels[0].descResId
+  val level = obfuscateLevels.firstOrNull { it.level == obfuscateLevel } ?: obfuscateLevels.first()
 
   Column {
     Spacer(Modifier.height(16.dp))
@@ -317,7 +312,7 @@ private fun ObfuscationOptions(
     )
     Spacer(Modifier.height(4.dp))
     Text(
-      text = stringResource(levelLabel),
+      text = stringResource(level.nameResId),
       style = MaterialTheme.typography.labelMedium,
       color = MaterialTheme.colorScheme.primary,
     )
@@ -331,7 +326,7 @@ private fun ObfuscationOptions(
     )
     Spacer(Modifier.height(4.dp))
     Text(
-      text = stringResource(levelDesc),
+      text = stringResource(level.descResId),
       style = MaterialTheme.typography.bodySmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

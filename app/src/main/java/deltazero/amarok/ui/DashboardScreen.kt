@@ -64,7 +64,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -72,7 +71,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
@@ -363,23 +361,7 @@ private fun StatCard(
       // Push the preview row to the bottom so both cards align regardless of height.
       Spacer(Modifier.weight(1f).height(12.dp))
 
-      // Show as many previews as fit; the rest collapse into a "+N" chip (width-measured).
-      AdaptiveChipRow(
-        totalCount = count,
-        keepFirstChip = previews.firstOrNull() is PreviewItem.Folder,
-        spacing = 6.dp,
-        overflow = { remaining -> OverflowChip(remaining) },
-        modifier = Modifier.fillMaxWidth(),
-        chips =
-          previews.mapIndexed { index, item ->
-            {
-              when (item) {
-                is PreviewItem.App -> AvatarChip(item, index)
-                is PreviewItem.Folder -> FolderChip(item.name)
-              }
-            }
-          },
-      )
+      PreviewChipRow(count, previews)
     }
   }
 }
@@ -456,90 +438,59 @@ private fun FolderChip(label: String) {
 }
 
 @Composable
-private fun AdaptiveChipRow(
-  totalCount: Int,
-  keepFirstChip: Boolean,
-  spacing: Dp,
-  overflow: @Composable (Int) -> Unit,
-  modifier: Modifier = Modifier,
-  chips: List<@Composable () -> Unit>,
-) {
-  val visibleCapacity = minOf(totalCount.coerceAtLeast(0), chips.size)
-  val overflowCounts = (visibleCapacity downTo 0).map { totalCount - it }.filter { it > 0 }
-
+private fun PreviewChipRow(totalCount: Int, previews: List<PreviewItem>) {
+  val capacity = minOf(totalCount, previews.size)
   Layout(
-    modifier = modifier,
+    modifier = Modifier.fillMaxWidth(),
     content = {
-      repeat(visibleCapacity) { index -> chips[index]() }
-      overflowCounts.forEach { remaining -> overflow(remaining) }
+      repeat(capacity) { index ->
+        when (val item = previews[index]) {
+          is PreviewItem.App -> AvatarChip(item, index)
+          is PreviewItem.Folder -> FolderChip(item.name)
+        }
+      }
+      // Index each +N chip by how many previews precede it.
+      repeat(minOf(capacity + 1, totalCount)) { visible -> OverflowChip(totalCount - visible) }
     },
   ) { measurables, constraints ->
     val childConstraints = constraints.copy(minWidth = 0, minHeight = 0)
-    val spacingPx = spacing.roundToPx()
-    val overflowPlaceables =
-      overflowCounts
-        .zip(measurables.drop(visibleCapacity)) { remaining, measurable ->
-          remaining to measurable.measure(childConstraints)
-        }
-        .toMap()
-    // Reserve room for +N unless that leaves too little space for a readable folder name.
-    val firstOverflow = overflowPlaceables[totalCount - 1]
-    val firstConstraints =
-      if (keepFirstChip && firstOverflow != null) {
-        val available = constraints.maxWidth - spacingPx - firstOverflow.width
-        if (available >= 56.dp.roundToPx()) childConstraints.copy(maxWidth = available)
-        else childConstraints
-      } else childConstraints
-    val chipPlaceables =
-      List(visibleCapacity) { index ->
-        measurables[index].measure(if (index == 0) firstConstraints else childConstraints)
+    val spacing = 6.dp.roundToPx()
+    val overflow = measurables.drop(capacity).map { it.measure(childConstraints) }
+    val keepFolder = capacity > 0 && previews.first() is PreviewItem.Folder
+    val firstWidth = constraints.maxWidth - spacing - (overflow.getOrNull(1)?.width ?: 0)
+    val reserveOverflow = keepFolder && totalCount > 1 && firstWidth >= 56.dp.roundToPx()
+    val row =
+      MutableList(capacity) { index ->
+        val bounds =
+          if (index == 0 && reserveOverflow) childConstraints.copy(maxWidth = firstWidth)
+          else childConstraints
+        measurables[index].measure(bounds)
       }
 
-    var visibleCount = visibleCapacity
-    var overflowPlaceable: Placeable? = null
-    var rowWidth = 0
-    var rowHeight = 0
-
-    while (visibleCount >= 0) {
-      val remaining = totalCount - visibleCount
-      val candidateOverflow =
-        overflowPlaceables[remaining]?.takeUnless {
-          keepFirstChip &&
-            visibleCount == 1 &&
-            chipPlaceables.first().width + spacingPx + it.width > constraints.maxWidth
-        }
-      val itemCount = visibleCount + if (candidateOverflow != null) 1 else 0
-      val contentSpacing = spacingPx * (itemCount - 1).coerceAtLeast(0)
-      val contentWidth =
-        chipPlaceables.take(visibleCount).sumOf { it.width } +
-          (candidateOverflow?.width ?: 0) +
-          contentSpacing
-
-      if (contentWidth <= constraints.maxWidth || visibleCount == 0) {
-        overflowPlaceable = candidateOverflow
-        rowWidth = contentWidth
-        rowHeight =
-          (chipPlaceables.take(visibleCount) + listOfNotNull(candidateOverflow)).maxOfOrNull {
-            it.height
-          } ?: 0
+    var width = row.sumOf { it.width } + spacing * (row.size - 1).coerceAtLeast(0)
+    while (true) {
+      val more = overflow.getOrNull(row.size)
+      val extra = if (more == null) 0 else more.width + if (row.isEmpty()) 0 else spacing
+      if (width + extra <= constraints.maxWidth) {
+        if (more != null) row.add(more)
+        width += extra
         break
       }
-
-      visibleCount--
+      // On narrow cards prefer the folder name alone to a bare +N.
+      if (keepFolder && row.size == 1) break
+      width -= row.removeAt(row.lastIndex).width
+      if (row.isNotEmpty()) width -= spacing
     }
 
+    val height = row.maxOfOrNull { it.height } ?: 0
     layout(
-      width = rowWidth.coerceIn(constraints.minWidth, constraints.maxWidth),
-      height = rowHeight.coerceIn(constraints.minHeight, constraints.maxHeight),
+      width.coerceIn(constraints.minWidth, constraints.maxWidth),
+      height.coerceIn(constraints.minHeight, constraints.maxHeight),
     ) {
       var x = 0
-      repeat(visibleCount) { index ->
-        val placeable = chipPlaceables[index]
-        placeable.placeRelative(x, (rowHeight - placeable.height) / 2)
-        x += placeable.width + spacingPx
-      }
-      overflowPlaceable?.let { placeable ->
-        placeable.placeRelative(x, (rowHeight - placeable.height) / 2)
+      for (chip in row) {
+        chip.placeRelative(x, (height - chip.height) / 2)
+        x += chip.width + spacing
       }
     }
   }

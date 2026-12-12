@@ -15,9 +15,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @HiltViewModel
 class AppsViewModel
@@ -28,36 +27,28 @@ constructor(
 ) : ViewModel() {
   private val appInfoUtil = AppInfoUtil(context, hiderStateRepo)
 
-  private val _allApps = MutableStateFlow<List<AppInfo>?>(null)
+  private data class PackageSnapshot(val apps: List<AppInfo>, val managed: Set<String>)
 
-  // A pending package query is not an empty grid: keep the shared pill in place while loading.
+  private val packages = MutableStateFlow<PackageSnapshot?>(null)
+
   val managedApps: StateFlow<List<AppInfo>?> =
-    combine(_allApps, hiderStateRepo.managedApps) { allApps, managed ->
-        allApps?.filter { it.packageName() in managed }
+    combine(packages, hiderStateRepo.managedApps) { snapshot, managed ->
+        if (snapshot == null) return@combine null
+        val matches = snapshot.apps.filter { it.packageName() in managed }
+        // The picker can select a newly installed app missing from the last package query.
+        if (matches.isEmpty() && !snapshot.managed.containsAll(managed)) null else matches
       }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+      .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-  private val appStatesFlow =
-    Hider.appStates.stateIn(
-      viewModelScope,
-      SharingStarted.WhileSubscribed(5000),
-      Hider.appStates.value,
-    )
+  val appStates = Hider.appStates
 
-  val hiddenApps: StateFlow<Set<String>> =
-    appStatesFlow
-      .map { states -> states.filterValues { it == Hider.State.HIDDEN }.keys }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
-
-  init {
-    loadManagedApps()
-  }
-
-  fun loadManagedApps() {
-    viewModelScope.launch(Dispatchers.IO) {
-      appInfoUtil.refresh()
-      _allApps.value = appInfoUtil.getFilteredApps(null, true, true)
-    }
+  suspend fun loadManagedApps() {
+    val apps =
+      withContext(Dispatchers.IO) {
+        appInfoUtil.refresh()
+        appInfoUtil.getFilteredApps(null, true, true)
+      }
+    packages.value = PackageSnapshot(apps, hiderStateRepo.managedApps.value)
   }
 
   fun hideApp(pkgName: String) {

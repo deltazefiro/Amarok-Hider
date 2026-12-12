@@ -197,8 +197,8 @@
     <string name="disguise_description">Disguise Amarok as a calendar app.</string>
     <string name="hide_amarok_icon">Hide Amarok’s icon</string>
     <string name="hide_amarok_icon_description">Remove Amarok from the launcher. Dial *#*#262765#*#* to open it.</string>
-    <string name="disable_security_when_unhidden">Lock only when all items are hidden</string>
-    <string name="disable_security_when_unhidden_description">Skip the app lock and calendar disguise if any item is visible.</string>
+    <string name="disable_security_when_unhidden">Skip lock when items are visible</string>
+    <string name="disable_security_when_unhidden_description">Skip the app lock and calendar disguise if any item is visible or the list is empty. This doesn’t apply during Hide or Reveal.</string>
     <string name="calendar_about">Pure Calendar | by @koramA</string>
     <string name="close_disguise_spotlight_tip">Touch and hold the year to open Amarok.</string>
     <string name="spotlight_do_not_show_again">Don’t show again</string>

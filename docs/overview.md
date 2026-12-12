@@ -4,17 +4,16 @@
 
 **Files:** `app/src/main/java/deltazero/amarok/core/Hider.kt`, `HiderController.kt`, `HiderStateRepository.kt`, `SettingsRepository.kt`, `ActivityRepository.kt`
 
-The DataStore-backed repositories own persisted facts. `HiderController` (`@Singleton`, Hilt-injected) owns active hider strategies, activation errors, transient processing state, and hide/unhide orchestration using coroutines. `Hider` is a thin static facade that delegates to `HiderController` for entrypoints that lack DI access.
+DataStore holds settings (`SettingsRepository`), managed and hidden sets (`HiderStateRepository`), and dashboard activity (`ActivityRepository`). The Hilt singleton `HiderController` owns active strategies, errors, and transient processing state. `Hider` is its static facade.
 
-- **Persisted configuration:** `SettingsRepository.settings: StateFlow<SettingsSnapshot>` owns settings such as hider modes, XHide flags, quick-hide settings, security settings, appearance, and updates.
-- **Persisted hide model:** `HiderStateRepository` owns `managedApps`, `managedFolders`, `hiddenApps`, and `hiddenFolders`. Managed items are user configuration; hidden sets are the persisted result of successful `Hider` operations.
-- **Persisted activity (dashboard):** `ActivityRepository` (DataStore `activity`) owns `lastHiddenAt`, `lastRevealedAt`, and `revealDays` (set of `LocalDate`s on which an unhide occurred, pruned to a 371-day window). `HiderController` stamps these via `recordActivity()` after a successful `processAll/processApps/processFolders` (only when something was actually processed). Consumed by `MainViewModel` for the dashboard's relative action time, weekly rate, and reveal heatmap. The rate counts distinct reveal days in the last 30 days × 7/30, not individual actions; it uses locale-aware numbers with at most one decimal. Timestamp-only writes do not reparse reveal history.
+- **Recorded outcomes:** Managed sets are user selections. Hidden sets and History record controller outcomes, not verified success for every target. Obfuscate can log a folder failure and continue. `recordActivity()` skips no-op actions.
+- **History:** `ActivityRepository` keeps `lastHiddenAt`, `lastRevealedAt`, and distinct `revealDays` over 371 days. Timestamp-only writes do not reparse the dates. `MainViewModel` computes the weekly rate as distinct reveal days in the last 30 days × 7/30, formatted locally with at most one decimal.
 - **State:** `Hider.state: StateFlow<State>` — derived from repository-backed app/folder state plus transient per-item processing sets. Aggregate state stays `PROCESSING` until all active targets finish. The Dashboard pill uses this state; the hero reads persisted counts instead.
 - **Unified process:** `Hider.processAll(context, Hider.Action)` computes all managed app/folder targets, marks them processing up front, then runs app and folder hider work concurrently; blocking I/O runs on `Dispatchers.IO`.
 - **Targeted operations:** `Hider.processApps()` and `Hider.processFolders()` handle explicit app/folder sets. They ignore keys already processing, but no longer block different keys.
+- **Removal:** The picker and Files request removal through `HiderController`. It reserves the key against targeted and bulk actions until the managed set reflects the write. DataStore checks hidden membership inside the edit so a completed hide cannot be lost to a stale UI snapshot.
 - **Per-item state:** `Hider.appStates` and `Hider.folderStates` are `StateFlow<Map<String, Hider.State>>`, derived from managed sets, hidden sets, and transient processing sets.
-- **Mode source of truth:** hider modes are read from `SettingsRepository.settings`; ViewModels should use settings flows for display. `Hider` keeps only active strategy instances and observes settings changes to rebuild/reactivate them.
-- **Strategy ownership:** `HiderController` receives `settingsRepo` and `hiderStateRepo` via Hilt; `Hider.init(context)` triggers it to build the selected app/file hiders, observe relevant settings, and attempt one activation pass. `switchAppHider()` / `switchFileHider()` only persist desired modes; the settings observer rebuilds/reactivates strategies.
+- **Strategy ownership:** `Hider.init(context)` builds and activates the configured strategies. Mode switches persist settings; the controller observes changes and rebuilds the affected strategy. ViewModels read modes from `SettingsRepository.settings`.
 - **State observation:** `Hider.stateLiveData` / `Hider.appStatesLiveData` expose LiveData bridges for UI observers.
 
 ## File Hiding Implementations
@@ -25,10 +24,10 @@ The DataStore-backed repositories own persisted facts. `HiderController` (`@Sing
 - **Mode enum:** `FileHiderMode` — `NONE`, `OBFUSCATE`, `NOMEDIA`, `CHMOD` with string keys.
 - **Implementations (all implement `FileHider`):**
     - `NoneFileHider.kt` — no-op
-    - `ObfuscateFileHider.kt` — Base64 filename encoding + optional content obfuscation
+    - `ObfuscateFileHider.kt` — Base64 filename encoding + optional content obfuscation. The Files screen shows a spinner while a folder is queued or being counted. `Hider.folderProgress` reports a per-path percentage of files visited, not time or success. Both passes skip `.nomedia` and check cancellation between entries. The controller clears progress when processing ends.
     - `NoMediaFileHider.kt` — creates/removes .nomedia files
     - `ChmodFileHider.kt` — changes file permissions via root
-- **Factory:** `FileHider.build(context, mode)` creates instances from enum values.
+- **Factory:** `FileHider.build(context, mode, settings, onProgress)` creates instances from enum values.
 
 ## App Hiding Implementations
 
@@ -68,31 +67,28 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 
 **ViewModels:**
 - `MainViewModel.kt` — managed and hidden counts, hider mode names, and activity labels for `DashboardScreen`.
-- `AppsViewModel.kt` — resolved managed apps, hidden membership, and per-app actions. The pill reads processing from `Hider.appStates`.
+- `AppsViewModel.kt` — resolved managed apps, hidden membership, and per-app actions. The grid refreshes metadata on resume and tracks selections while the picker is open. It shows placeholders based on the managed count during initial loading or when a new selection has no matches in the cached package list. The pill reads processing from `Hider.appStates`.
 - `FilesViewModel.kt` — managed folders list, per-folder hidden/processing state, add/remove/hide/unhide actions
 - `settings/SettingsViewModel.kt` — settings state and action methods
 - `AppPickerViewModel.kt` — app picker for selecting which apps to hide (used by `AppPickerScreen`)
 
-**Files:** Grouped rows offer Hide or Reveal. Only visible, idle folders allow swipe removal. Starting a hide cancels pending removal.
+**Files:** Only visible, idle folders allow swipe removal. Starting a hide dismisses an open confirmation. Once confirmed, the removal reservation excludes that folder from new hide/reveal actions.
 
-**Dashboard:** The hero shows Hidden, Partial, or Visible from persisted counts. Apps and folders can commit separately, so Partial can appear while the pill is busy. The History header reserves space for the weekly rate and ellipsizes its title. The heatmap caches locale-aligned calendar dates and keeps each month label in its week column.
+**Dashboard:** The hero shows Hidden, Partial, or Visible from persisted counts. Apps and folders can commit separately, so Partial can appear while the pill is busy. The hero reserves space for the partial-progress bar. Folder previews keep the first name, ellipsized alongside the overflow count when space allows. The History header reserves space for the weekly rate and ellipsizes its title. The heatmap caches locale-aligned calendar dates and keeps each month label in its week column.
 
-**App picker:** `AppPickerScreen.kt` — navigated to from `AppsScreen`'s edit button via NavHost route `app_picker`.
+**App picker:** `AppPickerScreen.kt` — navigated to from `AppsScreen`'s edit button via NavHost route `app_picker`. The picker and Files share `GroupedListItem` and allow removal only when the controller reports `VISIBLE`.
 
 **App icons:** `AppInfoUtil` publishes metadata without decoding icons. `PackageAppIcon.kt` loads icons on IO for composed picker rows, app-grid cells, and dashboard previews, with fixed-size fallbacks on initial/reset loads or when unavailable. Requests reset when the package name or resource configuration changes; picker and grid icons also reload after a successful metadata refresh, keeping the existing drawable visible during that reload. Dashboard requests use package identity and configuration only. Drawables stay local to each composed item, without a shared cache. Metadata enumeration and label loading remain eager.
 
 ## Settings and Persistence
 
-- Settings persistence is handled by `SettingsRepository.kt` using Preferences DataStore. It exposes a typed `SettingsSnapshot` flow and setter methods.
-- Hide-model persistence is handled by `HiderStateRepository.kt` using Preferences DataStore. It exposes managed/hidden app and folder flows plus managed-item mutation helpers.
-- Compose hosts (`MainActivity`, `SetPasswordFragment`, and `PasswordAuthFragment`) observe settings and pass `dynamicColor` to `AmarokTheme`. Changes update Compose immediately: enabled uses wallpaper colours on Android 12+, while disabled or unsupported uses Amarok's palette. View-based activity colours are applied at startup and still require a restart.
+- The two password sheets share `PasswordSheet` for padding and the themed lock heading. Compose hosts (`MainActivity`, `SetPasswordFragment`, and `PasswordAuthFragment`) observe settings and pass `dynamicColor` to `AmarokTheme`. Changes update Compose immediately: enabled uses wallpaper colours on Android 12+, while disabled or unsupported uses Amarok's palette. View-based activity colours are applied at startup and still require a restart.
 - UI is implemented under `app/src/main/java/deltazero/amarok/ui/settings/`.
 - `SettingsRoute.kt` wires the screen to `SettingsViewModel`, platform callbacks, and update checks.
 - `SettingsScreen.kt` owns the scaffold and section ordering.
 - `settings/sections/*.kt` holds one composable file per preference category.
 - `SettingsState.kt` groups `SettingsUiState` into section-specific sub-states; `SettingsActions.kt` mirrors that with section action bundles.
 - Business logic for settings is in `SettingsViewModel.kt`, which derives `SettingsUiState` from repository and `Hider` flows. Actions persist settings through repositories.
-- Activation is flow-driven: changing persisted app/file hider mode updates `SettingsRepository`; `Hider` observes the settings flow, rebuilds the active strategy, and updates activation error flows.
 
 ## Preference Categories
 
@@ -113,7 +109,7 @@ Settings sections are defined in `settings/sections/`:
 cold start is always locked/disguised. `unlock()` / `dismissDisguise()` clear them after auth;
 `lockAndDisguise()` re-arms both. `AmarokActivity.onResume` checks `isDisguiseNeeded` →
 `CalendarActivity`, else `isUnlockRequired` → `SecurityAuthActivity`. Both checks are bypassed when
-`disableSecurityWhenUnhidden` is set and files are currently visible.
+`disableSecurityWhenUnhidden` is set and aggregate state is `VISIBLE` (some app or folder is visible, or nothing is managed). The bypass does not apply during processing.
 
 **Re-arm timing (`LockTrigger`, persisted as `lockTrigger`, default `SCREEN_OFF`):**
 - `APP_BACKGROUND` — `ProcessLifecycleOwner` `ON_STOP` observer in `AmarokApplication` (covers screen-off too).
@@ -121,7 +117,7 @@ cold start is always locked/disguised. `unlock()` / `dismissDisguise()` clear th
 - `ON_REOPEN` — no runtime trigger; relies on the cold-start default.
 
 `SecurityUtil.onTrigger(trigger, settingsRepo)` calls `lockAndDisguise()` only when the trigger
-matches the configured `lockTrigger`. UI is the "Lock when" dropdown in `PrivacySection`.
+matches the configured `lockTrigger`. UI is the "Lock Amarok" dropdown in `PrivacySection`.
 
 ## XHide (`docs/xhide.md`)
 

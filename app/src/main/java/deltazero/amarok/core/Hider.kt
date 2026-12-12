@@ -72,6 +72,10 @@ object Hider {
   fun processFolders(context: Context, paths: Set<String>, action: Action) =
     controller.processFolders(context, paths, action)
 
+  fun removeManagedApp(pkgName: String) = controller.removeManagedApp(pkgName)
+
+  fun removeManagedFolder(path: String) = controller.removeManagedFolder(path)
+
   @JvmStatic fun cancelProcess() = controller.cancelProcess()
 
   @JvmStatic suspend fun switchAppHider(mode: AppHiderMode) = controller.switchAppHider(mode)

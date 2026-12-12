@@ -24,16 +24,15 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
+import deltazero.amarok.core.Hider
 import deltazero.amarok.ui.theme.AmarokTheme
 import deltazero.amarok.utils.SDCardUtil
 import java.io.File
@@ -43,9 +42,8 @@ import java.nio.file.Paths
 @Composable
 fun FilesScreen(viewModel: FilesViewModel = hiltViewModel()) {
   val context = LocalContext.current
-  val folders by viewModel.managedFolders.collectAsState()
+  val folderStates by viewModel.folderStates.collectAsState()
   val hiddenFolders by viewModel.hiddenFolders.collectAsState()
-  val processingFolders by viewModel.processingFolders.collectAsState()
   val folderProgress by viewModel.folderProgress.collectAsState()
 
   val dirLauncher =
@@ -61,9 +59,8 @@ fun FilesScreen(viewModel: FilesViewModel = hiltViewModel()) {
         return@rememberLauncherForActivityResult
       }
       // Check for path overlap
-      val current = folders
       val p2 = Paths.get(newPath).toAbsolutePath()
-      for (p in current) {
+      for (p in folderStates.keys) {
         val p1 = Paths.get(p).toAbsolutePath()
         if (p1.startsWith(p2) || p2.startsWith(p1)) {
           Toast.makeText(context, R.string.path_duplicated, Toast.LENGTH_LONG).show()
@@ -74,14 +71,12 @@ fun FilesScreen(viewModel: FilesViewModel = hiltViewModel()) {
     }
 
   FilesScreen(
-    folders = folders,
+    folderStates = folderStates,
     hiddenFolders = hiddenFolders,
-    processingFolders = processingFolders,
     folderProgress = folderProgress,
     onAddFolder = { dirLauncher.launch(null) },
     onToggleFolder = { path ->
-      val isHidden = hiddenFolders.contains(path)
-      if (isHidden) viewModel.unhideFolder(path) else viewModel.hideFolder(path)
+      if (path in hiddenFolders) viewModel.unhideFolder(path) else viewModel.hideFolder(path)
     },
     onRemoveFolder = { viewModel.removeFolder(it) },
   )
@@ -90,9 +85,8 @@ fun FilesScreen(viewModel: FilesViewModel = hiltViewModel()) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilesScreen(
-  folders: List<String>,
+  folderStates: Map<String, Hider.State>,
   hiddenFolders: Set<String>,
-  processingFolders: Set<String>,
   folderProgress: Map<String, Int> = emptyMap(),
   onAddFolder: () -> Unit,
   onToggleFolder: (String) -> Unit,
@@ -100,8 +94,9 @@ fun FilesScreen(
 ) {
   var pathToConfirmRemove by remember { mutableStateOf<String?>(null) }
 
+  val folders = remember(folderStates) { folderStates.keys.toList() }
   pathToConfirmRemove?.let { path ->
-    if (path !in folders || path in hiddenFolders || path in processingFolders) {
+    if (folderStates[path] != Hider.State.VISIBLE || path in hiddenFolders) {
       SideEffect { pathToConfirmRemove = null }
       return@let
     }
@@ -159,11 +154,9 @@ fun FilesScreen(
         verticalArrangement = Arrangement.spacedBy(2.dp),
       ) {
         itemsIndexed(folders, key = { _, path -> path }) { index, path ->
-          val isHidden = hiddenFolders.contains(path)
-          val isProcessing = processingFolders.contains(path)
-          // Only removable while fully visible: removing a hidden folder would strand its files,
-          // and removing one mid-process would race the in-flight operation.
-          val canRemove by rememberUpdatedState(!isHidden && !isProcessing)
+          val state = folderStates.getValue(path)
+          val isHidden = path in hiddenFolders
+          val canRemove by rememberUpdatedState(state == Hider.State.VISIBLE && !isHidden)
 
           val dismissState =
             rememberSwipeToDismissBoxState(
@@ -204,7 +197,7 @@ fun FilesScreen(
               folderName = folderName(path),
               displayPath = formatFolderPath(path, storageRoot),
               isHidden = isHidden,
-              isProcessing = isProcessing,
+              isProcessing = state == Hider.State.PROCESSING,
               progress = folderProgress[path],
               onToggle = { onToggleFolder(path) },
             )
@@ -252,38 +245,27 @@ private fun FolderListItem(
       label = "folder-btn-border",
     )
 
-  GroupedListItem {
-    Surface(
-      shape = CircleShape,
-      color = scheme.surfaceContainerHighest,
-      modifier = Modifier.size(40.dp).alpha(contentAlpha),
-    ) {
-      Box(contentAlignment = Alignment.Center) {
-        Icon(
-          imageVector = if (isHidden) Icons.Outlined.FolderOff else Icons.Outlined.Folder,
-          contentDescription = null,
-          tint = scheme.onSurfaceVariant,
-          modifier = Modifier.size(20.dp),
-        )
+  GroupedListItem(
+    title = folderName,
+    subtitle = displayPath,
+    contentAlpha = contentAlpha,
+    icon = {
+      Surface(
+        shape = CircleShape,
+        color = scheme.surfaceContainerHighest,
+        modifier = Modifier.size(40.dp),
+      ) {
+        Box(contentAlignment = Alignment.Center) {
+          Icon(
+            imageVector = if (isHidden) Icons.Outlined.FolderOff else Icons.Outlined.Folder,
+            contentDescription = null,
+            tint = scheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp),
+          )
+        }
       }
-    }
-    Spacer(Modifier.width(14.dp))
-    Column(modifier = Modifier.weight(1f).alpha(contentAlpha)) {
-      Text(
-        text = folderName,
-        style = MaterialTheme.typography.bodyLarge,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-      )
-      Text(
-        text = displayPath,
-        style = MaterialTheme.typography.bodySmall,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        color = scheme.onSurfaceVariant,
-      )
-    }
-    Spacer(Modifier.width(12.dp))
+    },
+  ) {
     if (isProcessing) {
       Row(
         modifier = Modifier.widthIn(min = 72.dp).height(36.dp),
@@ -342,9 +324,8 @@ private fun getPathFromUri(context: android.content.Context, uri: Uri): String? 
 private fun FilesScreenEmptyPreview() {
   AmarokTheme(dynamicColor = false) {
     FilesScreen(
-      folders = emptyList(),
+      folderStates = emptyMap(),
       hiddenFolders = emptySet(),
-      processingFolders = emptySet(),
       onAddFolder = {},
       onToggleFolder = {},
       onRemoveFolder = {},
@@ -358,14 +339,13 @@ private fun FilesScreenEmptyPreview() {
 private fun FilesScreenPopulatedPreview() {
   AmarokTheme(dynamicColor = false) {
     FilesScreen(
-      folders =
-        listOf(
-          "/storage/emulated/0/DCIM",
-          "/storage/emulated/0/Documents/Private",
-          "/storage/emulated/0/Download/Sensitive",
+      folderStates =
+        mapOf(
+          "/storage/emulated/0/DCIM" to Hider.State.HIDDEN,
+          "/storage/emulated/0/Documents/Private" to Hider.State.VISIBLE,
+          "/storage/emulated/0/Download/Sensitive" to Hider.State.PROCESSING,
         ),
       hiddenFolders = setOf("/storage/emulated/0/DCIM"),
-      processingFolders = setOf("/storage/emulated/0/Download/Sensitive"),
       folderProgress = mapOf("/storage/emulated/0/Download/Sensitive" to 64),
       onAddFolder = {},
       onToggleFolder = {},

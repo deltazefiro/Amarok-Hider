@@ -8,10 +8,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import deltazero.amarok.core.Hider
 import deltazero.amarok.core.HiderStateRepository
 import javax.inject.Inject
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 @HiltViewModel
@@ -22,23 +18,9 @@ constructor(
   private val hiderStateRepo: HiderStateRepository,
 ) : ViewModel() {
 
-  val managedFolders: StateFlow<List<String>> =
-    hiderStateRepo.managedFolders
-      .map { it.toList() }
-      .stateIn(
-        viewModelScope,
-        SharingStarted.WhileSubscribed(5000),
-        hiderStateRepo.managedFolders.value.toList(),
-      )
-
   val hiddenFolders = hiderStateRepo.hiddenFolders
-
+  val folderStates = Hider.folderStates
   val folderProgress = Hider.folderProgress
-
-  val processingFolders: StateFlow<Set<String>> =
-    Hider.folderStates
-      .map { states -> states.filterValues { it == Hider.State.PROCESSING }.keys }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
 
   fun hideFolder(path: String) {
     Hider.processFolders(context, setOf(path), Hider.Action.HIDE)
@@ -55,10 +37,5 @@ constructor(
     }
   }
 
-  fun removeFolder(path: String) {
-    viewModelScope.launch {
-      if (Hider.folderStates.value[path] != Hider.State.VISIBLE) return@launch
-      hiderStateRepo.removeManagedFolder(path)
-    }
-  }
+  fun removeFolder(path: String) = Hider.removeManagedFolder(path)
 }

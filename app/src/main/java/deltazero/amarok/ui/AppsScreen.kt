@@ -33,21 +33,18 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import deltazero.amarok.R
+import deltazero.amarok.core.Hider
 import deltazero.amarok.ui.theme.AmarokTheme
 import deltazero.amarok.utils.AppInfoUtil.AppInfo
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
-fun AppsScreen(
-  managedAppCount: Int,
-  onOpenEditor: () -> Unit = {},
-  viewModel: AppsViewModel = hiltViewModel(),
-) {
+fun AppsScreen(onOpenEditor: () -> Unit = {}, viewModel: AppsViewModel = hiltViewModel()) {
   val apps by viewModel.managedApps.collectAsState()
-  val hiddenApps by viewModel.hiddenApps.collectAsState()
+  val appStates by viewModel.appStates.collectAsState()
 
   val lifecycleOwner = LocalLifecycleOwner.current
-  LaunchedEffect(lifecycleOwner) {
+  LaunchedEffect(lifecycleOwner, viewModel) {
     lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
       viewModel.loadManagedApps()
     }
@@ -56,8 +53,7 @@ fun AppsScreen(
   val context = LocalContext.current
   AppsScreen(
     apps = apps,
-    placeholderCount = managedAppCount,
-    hiddenApps = hiddenApps,
+    appStates = appStates,
     onOpenEditor = onOpenEditor,
     onHideApp = { viewModel.hideApp(it) },
     onUnhideApp = { viewModel.unhideApp(it) },
@@ -71,8 +67,7 @@ fun AppsScreen(
 @Composable
 fun AppsScreen(
   apps: List<AppInfo>?,
-  placeholderCount: Int = 0,
-  hiddenApps: Set<String>,
+  appStates: Map<String, Hider.State>,
   onOpenEditor: () -> Unit,
   onHideApp: (String) -> Unit,
   onUnhideApp: (String) -> Unit,
@@ -111,11 +106,11 @@ fun AppsScreen(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
       ) {
         if (apps == null) {
-          items(placeholderCount) { AppGridSkeleton() }
+          items(appStates.size) { AppGridSkeleton() }
           return@LazyVerticalGrid
         }
         items(apps, key = { it.packageName() }) { app ->
-          val isHidden = hiddenApps.contains(app.packageName())
+          val isHidden = appStates[app.packageName()] == Hider.State.HIDDEN
 
           AppGridItem(
             app = app,
@@ -202,7 +197,7 @@ private fun AppsScreenEmptyPreview() {
   AmarokTheme(dynamicColor = false) {
     AppsScreen(
       apps = emptyList(),
-      hiddenApps = emptySet(),
+      appStates = emptyMap(),
       onOpenEditor = {},
       onHideApp = {},
       onUnhideApp = {},

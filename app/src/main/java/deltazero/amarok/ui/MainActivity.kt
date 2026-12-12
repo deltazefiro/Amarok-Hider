@@ -90,10 +90,7 @@ class MainActivity : AmarokActivity() {
           ) {
             composable(AmarokRoute.DASHBOARD.route) { DashboardScreen() }
             composable(AmarokRoute.APPS.route) {
-              AppsScreen(
-                managedAppCount = hiderStateRepo.managedApps.collectAsState().value.size,
-                onOpenEditor = { navController.navigate(AmarokRoutes.APP_PICKER) },
-              )
+              AppsScreen(onOpenEditor = { navController.navigate(AmarokRoutes.APP_PICKER) })
             }
             composable(AmarokRoute.FILES.route) { FilesScreen() }
             composable(AmarokRoutes.APP_PICKER) {

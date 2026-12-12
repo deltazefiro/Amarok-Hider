@@ -113,7 +113,9 @@ private fun CalendarScreen(settingsRepo: SettingsRepository, onDismissDisguise: 
       onDismissRequest = { showInstruction = false },
       title = { Text(stringResource(R.string.app_name_calendar)) },
       text = { Text(stringResource(R.string.close_disguise_spotlight_tip)) },
-      confirmButton = { TextButton(onClick = { showInstruction = false }) { Text(stringResource(R.string.ok)) } },
+      confirmButton = {
+        TextButton(onClick = { showInstruction = false }) { Text(stringResource(R.string.ok)) }
+      },
       dismissButton = {
         TextButton(
           onClick = {

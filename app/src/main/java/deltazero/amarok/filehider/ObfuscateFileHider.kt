@@ -17,6 +17,7 @@ import java.nio.file.Paths
 import java.nio.file.SimpleFileVisitor
 import java.nio.file.attribute.BasicFileAttributes
 import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ensureActive
 
 class ObfuscateFileHider(
@@ -35,12 +36,11 @@ class ObfuscateFileHider(
 
   override suspend fun process(targetDirs: Set<String>, action: Hider.Action) {
     val hide = action == Hider.Action.HIDE
-    targetDirs.forEach { onProgress(it, 0) }
     for (dir in targetDirs) {
       try {
         processTree(dir, hide)
         onProgress(dir, 100)
-      } catch (e: kotlinx.coroutines.CancellationException) {
+      } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
         Log.w(TAG, "Failed to process $dir: ", e)
@@ -49,87 +49,86 @@ class ObfuscateFileHider(
     MediaStoreHelper.scan(context, targetDirs)
   }
 
-  private suspend fun countFiles(targetDir: Path): Long {
-    val jobContext = coroutineContext
-    var count = 0L
-    Files.walkFileTree(
-      targetDir,
-      object : SimpleFileVisitor<Path>() {
-        override fun visitFile(path: Path, attrs: BasicFileAttributes): FileVisitResult {
-          jobContext.ensureActive()
-          if (path.fileName.toString() != ".nomedia") count++
-          return FileVisitResult.CONTINUE
-        }
-      },
-    )
-    return count
-  }
-
   private suspend fun processTree(dir: String, hide: Boolean) {
     val targetDir = Paths.get(dir)
     Log.i(TAG, "Start to process file tree: $targetDir")
-    val total =
-      try {
-        countFiles(targetDir)
-      } catch (e: IOException) {
-        Log.w(TAG, "Unable to estimate file count: $targetDir", e)
-        0L
-      }
+    val total = countFiles(targetDir)
     var processed = 0L
     var lastPercent = 0
+    if (total > 0) onProgress(dir, 0)
 
+    walkFiles(targetDir, onDirectory = { processFilename(it, hide, FILENAME_NO_PROCESS_MARK) }) {
+      path ->
+      processFile(path, hide)
+      if (total > 0) {
+        processed++
+        // The tree may change between passes. Reserve 100% for the end of the walk.
+        val percent = (processed * 100 / total).coerceAtMost(99).toInt()
+        if (percent != lastPercent) {
+          lastPercent = percent
+          onProgress(dir, percent)
+        }
+      }
+    }
+  }
+
+  private suspend fun countFiles(targetDir: Path): Long {
+    var count = 0L
+    try {
+      walkFiles(targetDir) { count++ }
+    } catch (e: IOException) {
+      Log.w(TAG, "Unable to estimate file count: $targetDir", e)
+      return 0L
+    }
+    return count
+  }
+
+  private suspend fun walkFiles(
+    root: Path,
+    onDirectory: ((Path) -> Unit)? = null,
+    onFile: (Path) -> Unit,
+  ) {
+    val jobContext = coroutineContext
     Files.walkFileTree(
-      targetDir,
+      root,
       object : SimpleFileVisitor<Path>() {
+        override fun preVisitDirectory(dir: Path, attrs: BasicFileAttributes): FileVisitResult {
+          jobContext.ensureActive()
+          return FileVisitResult.CONTINUE
+        }
+
         override fun visitFile(path: Path, attrs: BasicFileAttributes): FileVisitResult {
-          // Check cancellation via thread interrupt (walkFileTree is blocking)
-          if (Thread.currentThread().isInterrupted) {
-            Log.w(TAG, "File process interrupted.")
-            return FileVisitResult.TERMINATE
-          }
-
-          // Skip .nomedia
-          if (path.fileName.toString() == ".nomedia") return FileVisitResult.CONTINUE
-
-          val shouldProcessHeader = checkShouldProcessHeader(path, hide)
-          val shouldProcessWhole = checkShouldProcessWhole(path, hide)
-
-          val endingMark =
-            when {
-              shouldProcessWhole -> FILENAME_FULL_PROCESS_MARK
-              shouldProcessHeader -> FILENAME_HEADER_PROCESS_MARK
-              else -> FILENAME_NO_PROCESS_MARK
-            }
-
-          val newPath = processFilename(path, hide, endingMark)
-
-          if (newPath != null) {
-            when {
-              shouldProcessWhole -> processWholeFile(newPath)
-              shouldProcessHeader -> processFileHeader(newPath)
-            }
-          }
-
-          if (total > 0) {
-            processed++
-            val percent = (processed * 100 / total).coerceAtMost(99).toInt()
-            if (percent != lastPercent) {
-              lastPercent = percent
-              onProgress(dir, percent)
-            }
-          }
+          jobContext.ensureActive()
+          if (path.fileName.toString() != ".nomedia") onFile(path)
           return FileVisitResult.CONTINUE
         }
 
         override fun postVisitDirectory(dir: Path, e: IOException?): FileVisitResult {
-          if (dir != targetDir) processFilename(dir, hide, FILENAME_NO_PROCESS_MARK)
+          if (onDirectory == null) return super.postVisitDirectory(dir, e)
+          jobContext.ensureActive()
+          if (dir != root) onDirectory(dir)
           return FileVisitResult.CONTINUE
         }
       },
     )
+    jobContext.ensureActive()
+  }
 
-    // Rethrow as CancellationException if interrupted
-    coroutineContext.ensureActive()
+  private fun processFile(path: Path, hide: Boolean) {
+    val shouldProcessHeader = checkShouldProcessHeader(path, hide)
+    val shouldProcessWhole = checkShouldProcessWhole(path, hide)
+    val endingMark =
+      when {
+        shouldProcessWhole -> FILENAME_FULL_PROCESS_MARK
+        shouldProcessHeader -> FILENAME_HEADER_PROCESS_MARK
+        else -> FILENAME_NO_PROCESS_MARK
+      }
+
+    val newPath = processFilename(path, hide, endingMark) ?: return
+    when {
+      shouldProcessWhole -> processWholeFile(newPath)
+      shouldProcessHeader -> processFileHeader(newPath)
+    }
   }
 
   private fun processFilename(path: Path, hide: Boolean, extraEndingMark: String): Path? {
