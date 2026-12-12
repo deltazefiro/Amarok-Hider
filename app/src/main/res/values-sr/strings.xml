@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="dhizuku_not_init">Dhizuku: Услуга недоступна. Уверите се да сте инсталирали и активирали Dhizuku.</string>
-    <string name="unhidden_toast">Откривено. Будите пажљиви.</string>
+    <string name="unhidden_toast">Откривено.</string>
     <string name="performing_force_unhide">Извршавање присилног откривања. Молимо, стрпите се.</string>
     <string name="debug_info_description">Приказује информације које помажу у решавању проблема.</string>
     <string name="app_name_calendar">Календар</string>
     <string name="about_description">Приказује информације о апликацији.</string>
-    <string name="hidden_toast">Сакривено. Ку-ку-ри-ку~!</string>
+    <string name="hidden_toast">Сакривено.</string>
     <string name="obfuscate_filename_description">Чини називе фајлова нечитљивим за људе. Основна функција сакривања фајлова која се не може искључити.</string>
     <string name="quick_hide_notification_title">Приватност није сакривена</string>
     <string name="apphider_shizuku">Shizuku (Sui) режим</string>
@@ -18,17 +18,10 @@
     <string name="notification_permission_denied">Дозвола за обавештење је одбијена.</string>
     <string name="add_hide_files">Додај скривени фолдер</string>
     <string name="manually_set_path">Изаберите ручно</string>
-    <string name="folder_selector_hints">Савети за бирач фолдера:
-\n\t1. Кликните на „Користи овај фолдер“ да бисте изабрали фолдер
-\n\t2. Увек изаберите фајл на уређају
-\n\t(Превуците с десне стране екрана да бисте отворили локалне фајлове)</string>
+    <string name="folder_selector_hints">Савети за бирач фолдера: \n\t1. Кликните на „Користи овај фолдер“ да бисте изабрали фолдер \n\t2. Увек изаберите фајл на уређају \n\t(Превуците с десне стране екрана да бисте отворили локалне фајлове)</string>
     <string name="biometric_auth_description">Користите биометријску аутентификацију за приступ Amarok-у, када је доступно.</string>
     <string name="visible_status">Видљиво</string>
-    <string name="path_duplicated_description"><u>„%1$s“</u>
-\n
-\nсадржи
-\n
-\n<u>„%2$s“</u></string>
+    <string name="path_duplicated_description"><u>„%1$s“</u> \n \nсадржи \n \n<u>„%2$s“</u></string>
     <string name="shizuku_hidden_api_error">Није могуће сакрити апликацију: Није могуће приступити IPackageManager API-ју.</string>
     <string name="dynamic_color_description">Омогућите динамичку тему боја.</string>
     <string name="password">Лозинка</string>
@@ -68,16 +61,14 @@
     <string name="obfuscate_text_file_enhanced">Потпуно замагли текстуалне фајлове - Побољшано</string>
     <string name="invalid_action">Примљена неважећа намера: %s</string>
     <string name="check_update_on_start">Аутоматско ажурирање</string>
-    <string name="force_unhide_confirm_msg">Покушајте да вратите све\?
-\n
-\n<b>УПОЗОРЕЊЕ: </b>Ова опција може оштетити ваше фајлове. Користите је само када наиђете на проблеме и не можете нормално да извршите функцију „Откриј“.</string>
+    <string name="force_unhide_confirm_msg">Покушајте да вратите све? \n \n<b>УПОЗОРЕЊЕ: </b>Ова опција може оштетити ваше фајлове. Користите је само када наиђете на проблеме и не можете нормално да извршите функцију „Откриј“.</string>
     <string name="set_password">Поставите лозинку</string>
     <string name="set_hide_files">Подеси скривене фајлове</string>
     <string name="apply_on_restart">Рестартујте апликацију да бисте применили нове промене.</string>
     <string name="help">Помоћ</string>
     <string name="unlock_required">Потребно је откључавање</string>
     <string name="biometric_auth">Биометријска аутентификација</string>
-    <string name="check_update_on_start_description">Проверавање да ли постоје нове верзије Amarok-а при отварању апликације.</string>
+    <string name="check_update_on_start_description">Проверавање да ли постоје нове верзије при покретању.</string>
     <string name="invalid_path">Неважећа путања.</string>
     <string name="analytics_description">Шаљите анонимне извештаје о отказивању програмерима на анализу.</string>
     <string name="ok">ОК</string>
@@ -86,12 +77,9 @@
     <string name="quick_hide_notification_description">Приказује трајно обавештење за обавештавање корисника када није скривено.</string>
     <string name="quick_hide_notification_content">Ваша приватност није сакривена. Кликните да бисте сакрили.</string>
     <string name="obfuscate_file_header">Замагли заглавља фајлова</string>
-    <string name="apphider_root_description">Сакривање апликација с root приступом.
-\nПрепоручено, ако је ваш уређај root-ован, али му недостаје Xposed оквир. Потребна је root дозвола.</string>
+    <string name="apphider_root_description">Сакривање апликација с root приступом. \nПрепоручено, ако је ваш уређај root-ован, али му недостаје Xposed оквир. Потребна је root дозвола.</string>
     <string name="switch_file_hider">Промени режим сакривања фајлова</string>
-    <string name="apphider_shizuku_description">Сакривање апликација помоћу Shizuku-а (или Sui-ја).
-\nПрепоручено, ако ваш уређај користи Android 11+ или има Xposed оквир. Потребан је инсталиран и активан Shizuku или Sui.
-\n</string>
+    <string name="apphider_shizuku_description">Сакривање апликација помоћу Shizuku-а (или Sui-ја). \nПрепоручено, ако ваш уређај користи Android 11+ или има Xposed оквир. Потребан је инсталиран и активан Shizuku или Sui. \n</string>
     <string name="apphider_none_description">Искључите сакривање апликација.</string>
     <string name="about">О апликацији</string>
     <string name="spotlight_do_not_show_again">НЕ ПРИКАЗУЈ ПОНОВО</string>
@@ -125,7 +113,7 @@
     <string name="participate_translation">Учествуј у превођењу</string>
     <string name="enable_analytics">Анонимна аналитика</string>
     <string name="force_unhide">Присилно откриј</string>
-    <string name="apphider_dhizuku_description">[Експериментално] Сакривање апликација помоћу Dhizuku-а. \nМодерно и побољшано решење за сакривање апликација на уређајима без root-а. Потребна је инсталација и активација апликације Dhizuku.</string>
+    <string name="apphider_dhizuku_description">Сакривање апликација помоћу Dhizuku-а. \nМодерно и побољшано решење за сакривање апликација на уређајима без root-а. Потребна је инсталација и активација апликације Dhizuku.</string>
     <string name="alert_permission_request_title">Потребна је дозвола за покретање искачућих прозора</string>
     <string name="password_length_error">Лозинка мора бити између 3 и 15 знакова.</string>
     <string name="usage_description">Отворите центар за помоћ.</string>
@@ -135,14 +123,14 @@
     <string name="password_mismatch_error">Лозинке се не подударају.</string>
     <string name="set_hide_apps">Подеси скривене апликације</string>
     <string name="check_update_description">Тренутна верзија: %s</string>
-    <string name="apphider_not_ava_title">Сакривање апликација неактивно</string>
+    <string name="apphider_not_ava_title">Услуга недоступна</string>
     <string name="disguise_description">Прерушите Amarok као апликацију календара.</string>
     <string name="security">Безбедност</string>
     <string name="hidden_status">Сакривено</string>
     <string name="app_lock">Закључавање апликације</string>
     <string name="obfuscate_text_file_description_enhanced">Није препоручено. Побољшана верзија опције „Потпуно замагли текстуалне фајлове“. Користите ову опцију само ако се стандардни метод покаже неефикасним. Драматично успорава процес сакривања.</string>
     <string name="check_update">Провери ажурирање</string>
-    <string name="remove_hide_path">Уклонити скривени фолдер\?</string>
+    <string name="remove_hide_path">Уклонити скривени фолдер?</string>
     <string name="obfuscate_text_file_description">Замагљивање заглавља фајлова нема ефекта на текстуалне фајлове. Омогућавање ове функције ће у потпуности сакрити текстуалне фајлове.</string>
     <string name="remove_hide_path_description">Уклонити фолдер „%s“ са листе скривеног?</string>
     <string name="switch_app_hider">Промени режим сакривања апликација</string>
@@ -158,17 +146,13 @@
     <string name="filehider_obfuscate_description">Замаглите имена фајлова и потписе фајлова. Није потребан root приступ. Може потрајати неко време због обраде.</string>
     <string name="filehider_nomedia">NoMedia режим</string>
     <string name="filehider_none">Онемогућено</string>
-    <string name="welcome_msg">Amarok је бесплатан и слободан алат за сакривање приватних фајлова и апликација.
-\n
-\nИмајте на уму да Amarok није софтвер за шифровање, већ алат за сакривање ствари. Изричито саветујемо да не користите Amarok за заштиту поверљивих фајлова и апликација.
-\n
-\n<u>Одрицање одговорности: Amarok се испоручује без икаквих гаранција или услова. Корисник је у потпуности одговоран за било какву штету или последице које могу настати коришћењем Amarok-а.</u></string>
+    <string name="welcome_msg">Amarok је бесплатан и слободан алат за сакривање приватних фајлова и апликација. \n \nИмајте на уму да Amarok није софтвер за шифровање, већ алат за сакривање ствари. Изричито саветујемо да не користите Amarok за заштиту поверљивих фајлова и апликација. \n \n<u>Одрицање одговорности: Amarok се испоручује без икаквих гаранција или услова. Корисник је у потпуности одговоран за било какву штету или последице које могу настати коришћењем Amarok-а.</u></string>
     <string name="welcome_title">Добро дошли</string>
     <string name="filehider_obfuscate">Режим замагљивања</string>
     <string name="filehider_not_ava_title">Сакривање фајла недоступно</string>
     <string name="filehider_chmod">Chmod режим</string>
     <string name="warning">УПОЗОРЕЊЕ</string>
-    <string name="chmod_samsung_warning"><b><font fgcolor="#ff0000">Неки корисници Samsung уређаја су пријавили да је коришћење режима „ChmodFileHider“ довело до неуспешног покретања њихових уређаја.</font> Погледајте GitHub издање #105 за више информација. Користите на властиту одговорност.</b></string>
+    <string name="chmod_samsung_warning">&lt;b&gt;&lt;font fgcolor=\"#ff0000\"&gt;Неки корисници Samsung уређаја су пријавили да је коришћење режима „ChmodFileHider“ довело до неуспешног покретања њихових уређаја.&lt;/Погледајте GitHub издање #105 за више информација. Користите на властиту одговорност.</string>
     <string name="appearance">Изглед</string>
     <string name="auto_hide">Аутоматски сакриј</string>
     <string name="auto_hide_description">Аутоматско сакривање након што се екран искључи.</string>
@@ -195,4 +179,24 @@
     <string name="disable_only_with_xhide_description">Онемогућите само апликације и дозволите XHide-у да се искључиво бави сакривањем. Може смањити кашњење током сакривања.</string>
     <string name="hide_amarok_icon">Сакриј иконицу</string>
     <string name="hide_amarok_icon_description">Сакријте Amarok из покретача. Позовите *#*#262765#*#* да бисте отворили Amarok.</string>
+    <string name="hide_amarok_icon_dialog_message">Ова опција ће сакрити Amarok из покретача апликација. Можеш да укуцаш *#*#262765#*#* (262765 је исто што и реч \"Amarok\" на Т9 тастатури) да приступиш апликацији Amarok поново.</string>
+    <string name="panic_button_color">Боја паничног дугмета</string>
+    <string name="panic_button_color_description">Прилагоди боју паничног дугмета.</string>
+    <string name="dark_theme_dark">Тамно</string>
+    <string name="view_on_github">Прикажи на GitHub</string>
+    <string name="update_available_message">"Верзија %s  је сада доступна за ажурирање."</string>
+    <string name="update_check_failed">Провера ажурирања је неуспешна</string>
+    <string name="dark_theme_light">Светло</string>
+    <string name="dark_theme_follow_system">Прати подешавања система</string>
+    <string name="update_channel">Канал за ажурирања</string>
+    <string name="hide_from_recents">Сакриј из Недавно коришћених апликација</string>
+    <string name="update_channel_beta">Бета предверзија</string>
+    <string name="dark_theme_description">Одабери стил апликације</string>
+    <string name="update_channel_release">Стабилна верзија</string>
+    <string name="hide_amarok_icon_dialog_title">Сакриј иконицу апликације Amarok</string>
+    <string name="dark_theme">Тамни стил</string>
+    <string name="checking_update">Проверава ажурирања је у току…</string>
+    <string name="confirm_with_countdown">Потврди (%1$ds)</string>
+    <string name="hide_from_recents_description">Сакриј Amarok са екрана недавно коришћених апликација.</string>
+    <string name="update_available_title">Доступно је ажурирање</string>
 </resources>
