@@ -33,7 +33,7 @@
     <string name="confirm">Conferma</string>
     <string name="debug_info_description">Mostra informazioni che aiutano a risolvere i problemi.</string>
     <string name="add_hide_files">Aggiungi una cartella nascosta</string>
-    <string name="remove_hide_path">Rimuovere la cartella nascosta\?</string>
+    <string name="remove_hide_path">Rimuovere la cartella nascosta?</string>
     <string name="remove_hide_path_description">Rimuovere la cartella \'%s\' dalla lista nascoste?</string>
     <string name="not_local_storage">Directory non supportata</string>
     <string name="update_ava">Nuova versione disponibile</string>
@@ -47,11 +47,7 @@
     <string name="not_local_storage_description">Assicurarsi che si tratti di un file locale e non virtuale.</string>
     <string name="help">Aiuto</string>
     <string name="path_duplicated">Cartella nascosta in loop</string>
-    <string name="path_duplicated_description"><u>\'%1$s\'</u>
-\n
-\ncontiene
-\n
-\n<u>\'%2$s\'</u></string>
+    <string name="path_duplicated_description"><u>\'%1$s\'</u> \n \ncontiene \n \n<u>\'%2$s\'</u></string>
     <string name="no_apphider">Per favore selezionare la modalità di nascondimento dell\'app in \"Altre impostazioni\".</string>
     <string name="check_update_on_start">Aggiornamenti automatico</string>
     <string name="check_update_on_start_description">Verificare nuovi updates all\'avvio dell\'app.</string>
@@ -99,9 +95,7 @@
     <string name="apphider_dhizuku">Modalità Dhizuku</string>
     <string name="force_unhide">Rimuovi modalità nascosta</string>
     <string name="force_unhide_description">Prova a ripristinare tutto. Utilizzare questa opzione solo in caso di problemi.</string>
-    <string name="force_unhide_confirm_msg">Provare a ripristinare tutto\?
-\n
-\n<b>ATTENZIONE: </b>Questa opzione può danneggiare i file. Utilizzatela solo in caso di problemi e se non potete eseguire normalmente la funzione di \"Scoprire\".</string>
+    <string name="force_unhide_confirm_msg">Provare a ripristinare tutto? \n \n<b>ATTENZIONE: </b>Questa opzione può danneggiare i file. Utilizzatela solo in caso di problemi e se non potete eseguire normalmente la funzione di \"Scoprire\".</string>
     <string name="unlock">Sbloccare</string>
     <string name="password_mismatch_error">Le password non corrispondono.</string>
     <string name="unlock_required">Sblocco richiesto</string>
@@ -115,12 +109,9 @@
     <string name="apphider_dhizuku_description">[Sperimentale] Nascondere le app con Dhizuku. \nUna soluzione moderna e migliorata per nascondere le app su dispositivi non-rootati. Sono necessarie l\'installazione e l\'attivazione dell\'applicazione Dhizuku.</string>
     <string name="apphider_none">Disabilitato</string>
     <string name="apphider_root">Modalità root</string>
-    <string name="apphider_root_description">Nascondere le app con accesso root.
-\nConsigliato se il dispositivo è rootato, ma non dispone del framework Xposed. Sono necessari i permessi di root.</string>
+    <string name="apphider_root_description">Nascondere le app con accesso root. \nConsigliato se il dispositivo è rootato, ma non dispone del framework Xposed. Sono necessari i permessi di root.</string>
     <string name="apphider_none_description">Disattiva il nascondimento app.</string>
-    <string name="apphider_shizuku_description">Nascondere le app con Shizuku (o Sui).
-\nConsigliato se il dispositivo è dotato di Android 11 o del framework Xposed. È necessario che Shizuku o Sui siano installati e attivi.
-\n</string>
+    <string name="apphider_shizuku_description">Nascondere le app con Shizuku (o Sui). \nConsigliato se il dispositivo è dotato di Android 11 o del framework Xposed. È necessario che Shizuku o Sui siano installati e attivi. \n</string>
     <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/it-IT/hideapp.html</string>
     <string name="alert_permission_request_message">Il pulsante fluttuante ha bisogno di un permesso per le finestre pop-up. Cerca Amarok nel menu delle impostazioni e concedi il permesso.</string>
     <string name="panic_button_description">Mostra un pulsante fluttuante per nascondere rapidamente app e file in caso di emergenza. Questo pulsante appare sopra tutte le altre app quando Amarok non è nascosto.</string>
@@ -147,11 +138,7 @@
     <string name="quick_hide_notification_content">La tua privacy non è protetta. Clicca per nascondere.</string>
     <string name="filehider_none">Disabilitato</string>
     <string name="spotlight_do_not_show_again">NON MOSTRARE PIU\'</string>
-    <string name="welcome_msg">Amarok è uno strumento gratuito e libero per nascondere file e app private.
-\n
-\nAmarok non è un software di crittografia, ma uno strumento per nascondere le cose. Si sconsiglia vivamente di utilizzare Amarok per proteggere file confidenziali.
-\n
-\n<u>Disclaimer: Amarok viene fornito senza alcuna garanzia o condizione. L\'utente è pienamente responsabile di qualsiasi danno o conseguenza che possa derivare dall\'uso di Amarok.</u></string>
+    <string name="welcome_msg">Amarok è uno strumento gratuito e libero per nascondere file e app private. \n \nAmarok non è un software di crittografia, ma uno strumento per nascondere le cose. Si sconsiglia vivamente di utilizzare Amarok per proteggere file confidenziali. \n \n<u>Disclaimer: Amarok viene fornito senza alcuna garanzia o condizione. L\'utente è pienamente responsabile di qualsiasi danno o conseguenza che possa derivare dall\'uso di Amarok.</u></string>
     <string name="welcome_title">Benvenuto</string>
     <string name="chmod_samsung_warning"><b><font fgcolor="#ff0000">Alcuni utenti Samsung hanno segnalato che l\'utilizzo di ChmodFileHider ha causato il mancato avvio dei loro dispositivi.</font> Per ulteriori informazioni consultare il bug #105 su GitHub. L\'uso dell\'app è a proprio rischio.</b></string>
     <string name="filehider_obfuscate">Modalità di offuscamento</string>
