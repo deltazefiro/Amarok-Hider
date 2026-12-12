@@ -2,11 +2,7 @@
 <resources>
     <string name="usage_description">Abrir centro de ayuda.</string>
     <string name="add_hide_files">Añadir carpeta oculta</string>
-    <string name="path_duplicated_description"><u>\'%1$s\'</u>
-\n
-\ncontiene
-\n
-\n<u>\'%2$s\'</u></string>
+    <string name="path_duplicated_description"><u>\'%1$s\'</u> \n \ncontiene \n \n<u>\'%2$s\'</u></string>
     <string name="manually_set_path_description">Atención: Asegúrese de que lo que selecciona manualmente existe realmente, ya que no se valida.</string>
     <string name="show_about">Mostrar acerca de</string>
     <string name="switch_app_hider">Cambiar el modo de ocultar aplicaciones</string>
@@ -68,11 +64,8 @@
     <string name="show_debug_info">Información de depuración</string>
     <string name="debug_info_description">Muestra información para ayudar a solucionar problemas.</string>
     <string name="hidden_toast">Oculto</string>
-    <string name="folder_selector_hints">Consejos para el selector de carpetas:
-\n\t 1. Haga clic en \"Usar esta carpeta\" para seleccionar la carpeta
-\n\t 2. Seleccione siempre un archivo del dispositivo
-\n\t(Deslice desde la derecha de la pantalla para abrir archivos locales)</string>
-    <string name="remove_hide_path">¿Quitar carpeta oculta\?</string>
+    <string name="folder_selector_hints">Consejos para el selector de carpetas: \n\t 1. Haga clic en \"Usar esta carpeta\" para seleccionar la carpeta \n\t 2. Seleccione siempre un archivo del dispositivo \n\t(Deslice desde la derecha de la pantalla para abrir archivos locales)</string>
+    <string name="remove_hide_path">¿Quitar carpeta oculta?</string>
     <string name="remove_hide_path_description">¿Quitar la carpeta \'%s\' de la lista oculta?</string>
     <string name="not_local_storage">Directorio no soportado</string>
     <string name="confirm">Confirmar</string>
@@ -94,17 +87,14 @@
     <string name="shizuku_permission_denied">Shizuku: Permiso denegado</string>
     <string name="apphider_not_ava_title">Servicio no disponible</string>
     <string name="shizuku_not_working">Shizuku: Servicio no disponible. ¿Has instalado Shizuku/Sui en tu dispositivo?</string>
-    <string name="apphider_root_description">Ocultar aplicaciones con acceso root.
-\nRecomendado si su dispositivo tiene acceso root, pero carece del marco Xposed. Se requiere permiso root.</string>
+    <string name="apphider_root_description">Ocultar aplicaciones con acceso root. \nRecomendado si su dispositivo tiene acceso root, pero carece del marco Xposed. Se requiere permiso root.</string>
     <string name="shizuku_hidden_api_error">No se ha podido ocultar la aplicación: No se ha podido acceder a la API IPackageManager.</string>
     <string name="shizuku_service_not_running">Shizuku: El servicio no funciona.</string>
     <string name="apphider_none">Desactivado</string>
     <string name="apphider_none_description">Desactiva la opción de ocultar aplicaciones.</string>
     <string name="apphider_root">Modo root</string>
     <string name="apphider_shizuku">Modo Shizuku (Sui)</string>
-    <string name="apphider_shizuku_description">Ocultar aplicaciones con Shizuku (o Sui).
-\nRecomendado si su dispositivo ejecuta Android 11+ o tiene el framework Xposed. Se requiere Shizuku o Sui instalado y activo.
-\n</string>
+    <string name="apphider_shizuku_description">Ocultar aplicaciones con Shizuku (o Sui). \nRecomendado si su dispositivo ejecuta Android 11+ o tiene el framework Xposed. Se requiere Shizuku o Sui instalado y activo. \n</string>
     <string name="learn_more">Tutorial de configuración</string>
     <string name="option_unava_when_hidden">Las opciones estarán disponibles hasta que se no estén ocultos.</string>
     <string name="obfuscate_filename_description">Hace que el nombre del archivo sea ilegible. Función básica de ocultación de archivos que no se puede desactivar.</string>
@@ -131,9 +121,7 @@
     <string name="dhizuku_not_init">Dhizuku: Servicio no disponible. Por favor, asegúrate de haber instalado y activado Dhizuku.</string>
     <string name="apphider_dhizuku">Modo Dhizuku</string>
     <string name="apphider_dhizuku_description">Ocultar las aplicaciones con Dhizuku. \nUna solución moderna y mejorada para ocultar aplicaciones en dispositivos no rooteados. Se requiere la instalación y activación de la aplicación Dhizuku.</string>
-    <string name="force_unhide_confirm_msg">¿Intentar restaurar todo\?.
-\n
-\n<b>ADVERTENCIA:</b> Esta opción puede corromper tus archivos. Úsala solamente cuando encuentres problemas y no puedas realizar la función \"mostrar\" de manera normal.</string>
+    <string name="force_unhide_confirm_msg">¿Intentar restaurar todo?. \n \n<b>ADVERTENCIA: </b>Esta opción puede corromper tus archivos. Úsala solamente cuando encuentres problemas y no puedas realizar la función \"mostrar\" de manera normal.</string>
     <string name="force_unhide_description">Intenta restaurar todo. Usa esta opción solo cuando tengas problemas.</string>
     <string name="force_unhide">Forzar desocultar</string>
     <string name="filter">Filtrar</string>
@@ -158,11 +146,7 @@
     <string name="filehider_obfuscate_description">Ofusca los nombres y las firmas de los archivos. No se requiere acceso root. Puede tardar algún tiempo en procesarse.</string>
     <string name="filehider_nomedia">Modo NoMedia</string>
     <string name="filehider_none">Desactivado</string>
-    <string name="welcome_msg">Amarok es una herramienta gratuita y libre para ocultar los archivos privados &amp; aplicaciones.
-\n
-\nPor favor, ten en cuenta que Amarok no es un software de encriptación, sino una herramienta para ocultar las cosas. Desaconsejamos encarecidamente el uso de Amarok para proteger los archivos y las aplicaciones confidenciales.
-\n
-\n<u>Disclaimers: Amarok se provee sin garantías ni condiciones. El usuario es completamente responsable de cualquier daño o consecuencia que pueda surgir del uso de Amarok.</u></string>
+    <string name="welcome_msg">Amarok es una herramienta gratuita y libre para ocultar los archivos privados &amp; aplicaciones. \n \nPor favor, ten en cuenta que Amarok no es un software de encriptación, sino una herramienta para ocultar las cosas. Desaconsejamos encarecidamente el uso de Amarok para proteger los archivos y las aplicaciones confidenciales. \n \n<u>Disclaimers: Amarok se provee sin garantías ni condiciones. El usuario es completamente responsable de cualquier daño o consecuencia que pueda surgir del uso de Amarok.</u></string>
     <string name="welcome_title">Bienvenido</string>
     <string name="filehider_obfuscate">Modo ofuscación</string>
     <string name="filehider_not_ava_title">Ocultar archivos no disponible</string>
@@ -208,4 +192,11 @@
     <string name="hide_from_recents_description">Ocultar Amarok desde la pantalla reciente de apps.</string>
     <string name="hide_amarok_icon_dialog_title">Ocultar Icono de Amarok</string>
     <string name="hide_amarok_icon_dialog_message">Esta opción ocultará Amarok desde el lanzador. Puedes marcar *#*#262765#*#* (262765 olas \"amarok\" en teclado numérico T9) para acceder otra vez a Amarok.</string>
+    <string name="panic_button_color">Color del botón de pánico</string>
+    <string name="panic_button_color_description">Personalizar el color del botón de pánico.</string>
+    <string name="dark_theme_dark">Oscuro</string>
+    <string name="dark_theme_light">Claro</string>
+    <string name="dark_theme_follow_system">Sigue el sistema</string>
+    <string name="dark_theme_description">Seleccionar tema de app</string>
+    <string name="dark_theme">Tema oscuro</string>
 </resources>
