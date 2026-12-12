@@ -29,11 +29,7 @@
     <string name="not_local_storage">디렉토리 지원하지 않음</string>
     <string name="not_local_storage_description">파일이 존재하는지 확인해 주세요.</string>
     <string name="help">도움말</string>
-    <string name="path_duplicated_description"><u>\'%1$s\'</u>
-\n
-\n는 다음을 포함하고 있습니다:
-\n
-\n<u>\'%2$s\'</u></string>
+    <string name="path_duplicated_description"><u>\'%1$s\'</u> \n \n는 다음을 포함하고 있습니다: \n \n<u>\'%2$s\'</u></string>
     <string name="root_not_ava">루트 엑세스 없음.</string>
     <string name="check_update_on_start">자동 업데이트</string>
     <string name="update_description">Amarok %s (%d) 버전으로 다운로드 및 업데이트 가능</string>
