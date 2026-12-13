@@ -11,7 +11,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme =
-  darkColorScheme(primary = AmarokPurple, secondary = AmarokPurpleVariant, tertiary = AmarokOrange)
+  darkColorScheme(
+    primaryContainer = AmarokPurple,
+    secondaryContainer = AmarokPurpleVariant,
+    tertiary = AmarokOrange,
+  )
 
 private val LightColorScheme =
   lightColorScheme(primary = AmarokPurple, secondary = AmarokPurpleLight, tertiary = AmarokOrange)

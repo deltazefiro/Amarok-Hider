@@ -93,7 +93,7 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 
 ## Settings and Persistence
 
-- The two password sheets share `PasswordSheet` for padding and the themed lock heading. Compose hosts (`MainActivity`, `SetPasswordFragment`, and `PasswordAuthFragment`) observe settings and pass `dynamicColor` to `AmarokTheme`. Changes update Compose immediately: enabled uses wallpaper colours on Android 12+, while disabled or unsupported uses Amarok's palette. View-based activity colours are applied at startup and still require a restart.
+- The two password sheets share `PasswordSheet` for padding and the themed lock heading. Compose hosts (`MainActivity`, `CalendarActivity`, `SetPasswordFragment`, and `PasswordAuthFragment`) observe settings and pass `dynamicColor` to `AmarokTheme`. Changes update Compose immediately: enabled uses wallpaper colours on Android 12+, while disabled or unsupported uses Amarok's palette. View-based activity colours are applied at startup and still require a restart.
 - UI is implemented under `app/src/main/java/deltazero/amarok/ui/settings/`.
 - `SettingsRoute.kt` wires the screen to `SettingsViewModel`, platform callbacks, and update checks.
 - `SettingsScreen.kt` owns the scaffold and section ordering. In `SettingsComponents.kt`, switches and external-link indicators share a centered trailing slot. Dropdowns anchor to the row’s end, independent of tap position.
@@ -130,6 +130,14 @@ cold start is always locked/disguised. `unlock()` / `dismissDisguise()` clear th
 
 `SecurityUtil.onTrigger(trigger, settingsRepo)` calls `lockAndDisguise()` only when the trigger
 matches the configured `lockTrigger`. UI is the "Lock Amarok" dropdown in `PrivacySection`.
+
+### Calendar
+
+`CalendarActivity` applies screenshot and Recents settings even on reminder launches. See [calendar privacy](user/faq.md#who-can-see-my-calendar-events).
+
+- `CalendarRepository` stores events and pending occurrences in DataStore under `noBackupFilesDir`, without Android calendar access or sync.
+- Timed events use local wall time and end the same day. Changes affect the whole series. Monthly and yearly repeats skip nonexistent dates.
+- One inexact alarm covers the next reminder, relative to event start (09:00 for all-day events). Saving schedules only future reminders. After downtime, each series can deliver its latest pending reminder if less than a day overdue. Notifications skipped for lack of permission aren’t replayed.
 
 ### Hiding the launcher icon
 
