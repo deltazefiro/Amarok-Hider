@@ -6,14 +6,6 @@ Enter `*#*#262765#*#*` in the Phone app. Amarok should open when you type the la
 
 If the icon is still visible but opens Android’s **App info** instead, the launcher may not have refreshed. Restarting your phone usually removes the leftover icon.
 
-## Who can see my calendar events?
-
-Anyone who can open the calendar can view and change events **without unlocking Amarok**. Reminders show the title, date and time in Android notifications. Blocking screenshots or hiding Amarok from Recents doesn’t hide notification content.
-
-Events stay on this device. Amarok doesn’t access other calendars, sync events or back them up. Clearing app data or uninstalling Amarok deletes them.
-
-Tap the month and year to jump to another month. Hold the year to return to Amarok. Back closes the calendar and exits the app.
-
 ## Why do hiding and unhiding apps cause their icons to reorder on the launcher?
 
 Amarok implements hiding by disabling apps. From the perspective of the launcher, it appears as if the hidden app has been uninstalled. Unless we hack the launcher, there is not much we can do about it.
@@ -22,8 +14,7 @@ Hooking the launcher would be a significant undertaking, as there are hundreds o
 
 ## Why I can still see hidden files or images in some apps?
 
-That may be due to the file cache of that app.\
-Restarting the app or your phone should do the trick.
+With [NoMedia](hidefile.md#choose-a-method), files remain visible in file managers. A gallery may also show cached images. Try restarting the gallery or your phone.
 
 ## How can I recover hidden items?
 

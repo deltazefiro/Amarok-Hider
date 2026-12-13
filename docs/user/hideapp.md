@@ -1,18 +1,14 @@
-# AppHider Setup Tutorial
+# Hide apps
 
-In `Settings > App hiding method`, choose Shizuku, Dhizuku, or Root.
+Open **Settings → App hiding method**. Set up one method, then [select the apps to hide](#select-apps).
 
 ## Which mode should I use?
 
-:::tip TL;DR
-
-- **Non-Rooted** Devices: Use **Dhizuku mode**.
-- **Rooted** Devices: Use **Root mode**.
-:::
-
-- **`Root` (Rooted)**: Easiest setup; requires a rooted device.
-- **`Dhizuku` (Non-Rooted)**: Complex setup; survives reboots.
-- **`Shizuku` (Non-Rooted)**: Easy setup; requires reactivation after every reboot.
+| Method | When to choose it | After a restart |
+| --- | --- | --- |
+| [Root](#root-mode) | Your device is rooted. | No reactivation needed. |
+| [Dhizuku](#dhizuku-mode) | You can set up a device owner without root. | Stays active. |
+| [Shizuku](#shizuku-mode) | You want a simpler setup without root. | Start Shizuku again. |
 
 ## Root mode
 
@@ -41,27 +37,34 @@ In `Settings > App hiding method`, choose Shizuku, Dhizuku, or Root.
 4. When prompted, authorize Amarok to use Shizuku permissions.
 5. After every device restart, you need to reactivate Shizuku.
 
+## Select apps
+
+:::warning
+Hiding system apps may prevent your device from starting. Hiding a root manager can cut off root access.
+:::
+
+1. Open **Apps** and tap the pencil icon.
+2. Select the apps you want to manage and return to **Apps**.
+3. Tap **Hide** and check your launcher. Tap **Reveal** to bring the apps back.
+
+If an app doesn’t return, check the [recovery steps](faq.md#apps) before reinstalling Amarok.
+
 ## Common errors
 
 ### Root mode
 
-- "Unable to get root access"
-  - Please check whether your device is rooted / whether Amarok privileges are granted in Root Manager.
+If Amarok can’t get root access, check its permissions in your root manager.
 
 ### Shizuku mode
 
-- "Shizuku version is too low"
-  - Please upgrade your Shizuku to `v11` or above.
-- "Shizuku: Permission request denied"
-  - Please allow Amarok to use Shizuku permissions.
-- "Shizuku service is invalid"
-  - Please install Shizuku or Sui on your device.
-- "Failed to hide application: Unable to get IPackageManager interface"
-  - Your device may have been tampered with by the manufacturer, please submit an issue on [Github](https://github.com/deltazefiro/Amarok-Hider/issues) to inform the developer for adaptation.
-- "Shizuku service is not running"
-  - Please make sure your Shizuku is running properly. It is possible that Shizuku was not reactivated after the device was rebooted.
+- **Can’t connect:** Check that Shizuku or Sui is running. Restart Shizuku after rebooting your device.
+- **Version too old:** Update Shizuku to version 11 or later.
+- **Permission denied:** Allow Amarok to use Shizuku.
+- **Can’t access IPackageManager:** [Report the problem](https://github.com/deltazefiro/Amarok-Hider/issues) with your device model and Android version.
 
 ### Dhizuku mode
 
-- Amarok occasionally crashes on startup
-  - Please upgrade Amarok to v0.10.0-beta1 or above.
+- **Can’t connect:** Check that Dhizuku is installed and active. Use version 5 or later.
+- **Permission denied:** Allow Amarok to use Dhizuku.
+- **Package access failed (DELEGATION_PACKAGE_ACCESS):** Try activating Dhizuku again.
+- **Amarok crashes on startup:** If you’re using a version older than v0.10.0-beta1, [update Amarok](download.md).

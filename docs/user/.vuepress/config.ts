@@ -3,21 +3,33 @@ import { defaultTheme, defineUserConfig } from 'vuepress'
 const base = '/Amarok-Hider/'
 
 const english = [
-  { text: 'Introduction', link: '/intro.html' },
+  { text: 'Get started', link: '/intro.html' },
   { text: 'Download', link: '/download.html' },
-  { text: 'AppHider Setup', link: '/hideapp.html' },
+  {
+    text: 'Guides',
+    children: [
+      { text: 'Hide files', link: '/hidefile.html' },
+      { text: 'Hide apps', link: '/hideapp.html' },
+      { text: 'Intent API', link: '/api.html' },
+    ],
+  },
   { text: 'FAQ', link: '/faq.html' },
-  { text: 'API', link: '/api.html' },
   { text: 'Privacy Policy', link: '/privacy_policy.html' },
 ]
 
 const chinese = [
-  { text: '介绍', link: '/zh-CN/intro.html' },
+  { text: '快速上手', link: '/zh-CN/intro.html' },
   { text: '下载', link: '/zh-CN/download.html' },
-  { text: '应用隐藏指南', link: '/zh-CN/hideapp.html' },
+  {
+    text: '使用指南',
+    children: [
+      { text: '隐藏文件', link: '/zh-CN/hidefile.html' },
+      { text: '隐藏应用', link: '/zh-CN/hideapp.html' },
+      { text: 'Intent API', link: '/zh-CN/api.html' },
+    ],
+  },
   { text: '常见问题', link: '/zh-CN/faq.html' },
-  { text: 'API', link: '/zh-CN/api.html' },
-  { text: '隐私政策', link: '/zh-CN/privacy_policy.html' },
+  { text: '隐私政策（英文）', link: '/zh-CN/privacy_policy.html' },
 ]
 
 export default defineUserConfig({
@@ -42,15 +54,15 @@ export default defineUserConfig({
     locales: {
       '/': {
         selectLanguageName: 'English',
-        navbar: [{ text: 'Home', link: '/' }, ...english],
-        sidebar: english.map(({ link }) => link),
+        navbar: english,
+        sidebar: english,
       },
       '/zh-CN/': {
         selectLanguageName: '简体中文',
         selectLanguageText: '语言',
         editLinkText: '编辑此页',
-        navbar: [{ text: '主页', link: '/zh-CN/' }, ...chinese],
-        sidebar: chinese.map(({ link }) => link),
+        navbar: chinese,
+        sidebar: chinese,
       },
     },
   }),
