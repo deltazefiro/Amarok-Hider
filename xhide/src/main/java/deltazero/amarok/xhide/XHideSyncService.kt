@@ -16,7 +16,7 @@ class XHideSyncService : Service() {
               .getOrNull()
               ?.firstOrNull { it.packageName == XHideContract.SENTINEL_PACKAGE }
           putBoolean(XHideContract.KEY_HOOKS_LIVE, sentinel != null)
-          putInt(XHideContract.KEY_HOOK_COUNT, sentinel?.longVersionCode?.toInt() ?: 0)
+          @Suppress("DEPRECATION") putInt(XHideContract.KEY_HOOK_COUNT, sentinel?.versionCode ?: 0)
           putString(XHideContract.KEY_HOOK_ERROR, sentinel?.versionName ?: "")
         }
       }

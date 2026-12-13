@@ -226,6 +226,7 @@
     <string name="automation">自动化</string>
     <string name="intent_api">Intent API</string>
     <string name="intent_api_docs">API 文档</string>
+    <string name="intent_api_no_browser">没有可用的浏览器，无法打开 API 文档。</string>
     <string name="intent_api_description">让其他应用通过广播控制 Amarok 隐藏或取消隐藏项目。</string>
     <string name="intent_api_commands">ADB 命令</string>
     <string name="intent_api_toggle">切换</string>

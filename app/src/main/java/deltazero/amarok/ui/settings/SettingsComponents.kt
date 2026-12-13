@@ -148,7 +148,7 @@ fun SliderPreferenceItem(
   valueRange: ClosedFloatingPointRange<Float>,
   steps: Int = 0,
   enabled: Boolean = true,
-  valueLabel: (Float) -> String = { it.toInt().toString() },
+  valueLabel: @Composable (Float) -> String = { it.toInt().toString() },
   onValueChange: (Float) -> Unit,
 ) {
   Column(

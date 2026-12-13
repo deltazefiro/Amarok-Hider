@@ -29,7 +29,7 @@ const chinese = [
     ],
   },
   { text: '常见问题', link: '/zh-CN/faq.html' },
-  { text: '隐私政策（英文）', link: '/zh-CN/privacy_policy.html' },
+  { text: '隐私政策', link: '/zh-CN/privacy_policy.html' },
 ]
 
 export default defineUserConfig({

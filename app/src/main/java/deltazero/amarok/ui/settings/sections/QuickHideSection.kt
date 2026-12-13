@@ -105,7 +105,7 @@ internal fun QuickHideSection(state: QuickHideSettingsState, actions: QuickHideA
     valueRange = 0f..30f,
     steps = 29,
     enabled = state.quickHideService && state.autoHide,
-    valueLabel = { delay -> context.getString(R.string.auto_hide_delay_minutes, delay.toInt()) },
+    valueLabel = { delay -> stringResource(R.string.auto_hide_delay_minutes, delay.toInt()) },
     onValueChange = actions.setAutoHideDelay,
   )
 }

@@ -67,7 +67,6 @@ object FilterUtils {
       versionName = XHideHookStatus.errorMessage
       @Suppress("DEPRECATION")
       versionCode = XHideHookStatus.hookCount
-      longVersionCode = XHideHookStatus.hookCount.toLong()
     }
 
   private fun logFilter(method: Method, filteredCount: Int, callerUid: Int, log: (String) -> Unit) {

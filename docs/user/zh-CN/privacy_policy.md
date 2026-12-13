@@ -1,64 +1,39 @@
 # 隐私政策
 
-Amarok developers built the Amarok app as an Open Source app. This SERVICE is provided by Amarok developers at no cost and is intended for use as is.
+Amarok 是一款免费、开源的 Android 应用。[您安装的版本](download.md)决定了应用包含哪些数据报告功能。**所有版本（包括 FOSS 版）默认都会通过 GitHub 检查更新。**
 
-This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.
+我们使用个人信息来提供和改进 Amarok，不会在本政策说明的范围之外使用或分享这些信息。任何存储或传输方式都无法保证绝对安全。
 
-If you choose to use our Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that we collect is used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.
+## 设备上的数据
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which are accessible at Amarok unless otherwise defined in this Privacy Policy.
+Amarok 会读取已安装的应用列表，并访问您选择的文件夹，以便隐藏或取消隐藏相关项目。您选择的应用和文件夹、记录的隐藏状态、操作历史和设置都保存在设备上。隐藏文件并不等于加密文件。
 
-**Information Collection and Use**
+如果您安装了配套的 XHide 应用，Amarok 会在同一台设备上向它发送已隐藏应用的包名、XHide 的开关状态，以及 Amarok 的包名和版本信息。即使关闭 XHide 开关，Amarok 仍会发送这份列表。
 
-For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained by us and used as described in this privacy policy.
+日历事件和提醒仅保存在本机，不会写入 Android 系统日历，也不纳入系统备份。任何能打开伪装日历的人都可以在解锁 Amarok 之前查看日历事件。Android 可能会根据设备设置备份其他应用数据。
 
-The app does use third-party services that may collect information used to identify you.
+## 各版本的数据报告功能
 
-Link to the privacy policy of third-party service providers used by the app
+| 版本 | Amarok 启动的 Microsoft App Center 组件 | 您可以如何控制 |
+| --- | --- | --- |
+| FOSS 版（`-foss.apk`） | 无 | 不通过 App Center 收集数据。 |
+| Play 商店版（`-playstore.apk`） | 仅崩溃报告 | 此版本的报告开关不可用。 |
+| App Center 版（APK 文件名无版本类型后缀） | 使用情况分析、崩溃报告和更新分发 | 关闭**设置 → 关于 → 使用数据和崩溃报告**并重启 Amarok，即可停用这两类报告。更新检查由另一个开关控制。 |
 
-*   [Microsoft Appcenter](https://learn.microsoft.com/en-us/appcenter/gdpr/faq)
+这些组件可能向微软发送会话时间、应用和 Android 版本、设备型号、安装标识符，以及堆栈跟踪等崩溃详情。开发者使用这些报告了解应用使用情况并排查故障。上表说明应用包含哪些组件，并不代表微软目前仍在接收报告。详情请参阅[微软隐私声明](https://privacy.microsoft.com/zh-cn/privacystatement)。
 
-**Log Data**
+## 检查更新和外部链接
 
-We want to inform you that whenever you use our Service, in a case of an error in the app we collect data and information (through third-party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol (“IP”) address, device name, operating system version, the configuration of the app when utilizing our Service, the time and date of your use of the Service, and other statistics.
+在启动时自动检查或手动点击**检查更新**时，Amarok 会向 GitHub 请求公开的版本列表，并在本机比较版本。请求中不包含您的文件或已隐藏应用列表。GitHub 会收到您的 IP 地址和常规请求头。详情请参阅 [GitHub 隐私声明](https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement)。
 
-**Cookies**
+关闭**设置 → 更新 → 自动检查**即可停止启动时的自动检查。您仍可手动检查更新。App Center 版还会在启动时根据此设置配置微软的更新组件。
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory.
+外部链接会在其他应用中打开。您访问的网站有各自的隐私政策和 Cookie 政策。
 
-This Service does not use these “cookies” explicitly. However, the app may use third-party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+## 儿童隐私
 
-**Service Providers**
+Amarok 不面向未满 13 周岁的儿童。我们不会在知情的情况下收集其个人信息。如果得知未满 13 周岁的儿童向我们提供了个人信息，我们会立即从服务器中删除相关信息。如您认为发生了这种情况，请联系我们。
 
-We may employ third-party companies and individuals due to the following reasons:
+## 政策变更和联系方式
 
-*   To facilitate our Service;
-*   To provide the Service on our behalf;
-*   To perform Service-related services; or
-*   To assist us in analyzing how our Service is used.
-
-We want to inform users of this Service that these third parties have access to their Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
-
-**Security**
-
-We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.
-
-**Links to Other Sites**
-
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
-
-**Children’s Privacy**
-
-These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13 years of age. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us so that we will be able to do the necessary actions.
-
-**Changes to This Privacy Policy**
-
-We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
-
-This policy is effective as of 2023-07-16
-
-**Contact Us**
-
-If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at deltazefiro@gmail.com.
-
-> This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net)
+本政策自 2023 年 7 月 16 日起生效。我们会在此页面公布政策变更。如有隐私方面的问题或请求，请联系 [deltazefiro@gmail.com](mailto:deltazefiro@gmail.com)。

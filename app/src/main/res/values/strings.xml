@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">Amarok</string>
     <string name="unhide">Reveal</string>
     <string name="hide">Hide</string>
@@ -282,6 +282,7 @@
     <string name="automation">Automation</string>
     <string name="intent_api">Intent API</string>
     <string name="intent_api_docs">API docs</string>
+    <string name="intent_api_no_browser" tools:ignore="MissingTranslation">No browser is available to open the API docs.</string>
     <string name="intent_api_description">Let other apps hide or reveal items in Amarok using broadcasts.</string>
     <string name="intent_api_commands">ADB commands</string>
     <string name="intent_api_toggle">Toggle</string>

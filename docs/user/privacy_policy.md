@@ -1,64 +1,39 @@
 # Privacy Policy
 
-Amarok developers built the Amarok app as an Open Source app. This SERVICE is provided by Amarok developers at no cost and is intended for use as is.
+Amarok is a free, open-source Android app. The [build you install](download.md) determines which reporting services it includes. **All builds check GitHub for updates by default**, including FOSS.
 
-This page is used to inform visitors regarding our policies with the collection, use, and disclosure of Personal Information if anyone decided to use our Service.
+We use personal information to provide and improve Amarok. We do not use or share it except as described in this policy. No method of storage or transmission is completely secure.
 
-If you choose to use our Service, then you agree to the collection and use of information in relation to this policy. The Personal Information that we collect is used for providing and improving the Service. We will not use or share your information with anyone except as described in this Privacy Policy.
+## Data on your device
 
-The terms used in this Privacy Policy have the same meanings as in our Terms and Conditions, which are accessible at Amarok unless otherwise defined in this Privacy Policy.
+Amarok reads the installed app list and accesses the folders you select to hide and reveal items. It stores your selections, their recorded visibility, activity history and settings on your device. Hiding files does not encrypt them.
 
-**Information Collection and Use**
+If you install the optional XHide companion, Amarok shares the package names of hidden apps, the XHide setting and Amarok’s package and version information with it on the same device. The list is sent even when the setting is off.
 
-For a better experience, while using our Service, we may require you to provide us with certain personally identifiable information. The information that we request will be retained by us and used as described in this privacy policy.
+Calendar events and reminders are stored locally, outside Android’s calendar and backups. Anyone who can open the calendar disguise can see the events before unlocking Amarok. Android may back up other app data depending on your device settings.
 
-The app does use third-party services that may collect information used to identify you.
+## Reporting by build
 
-Link to the privacy policy of third-party service providers used by the app
+| Build | Microsoft App Center components started by Amarok | Your controls |
+| --- | --- | --- |
+| FOSS (`-foss.apk`) | None | No App Center data collection. |
+| Play Store (`-playstore.apk`) | Crash reporting only | The reporting switch is unavailable in this build. |
+| App Center (APK without a build suffix) | Usage analytics, crash reporting and update distribution | Turn off **Settings → About → Usage data and crash reports** and restart Amarok to disable both types of reporting. Update checks are separate. |
 
-*   [Microsoft Appcenter](https://learn.microsoft.com/en-us/appcenter/gdpr/faq)
+These components may send session times, app and Android versions, device model, installation identifiers and crash details such as stack traces to Microsoft. The developers use reports to understand usage and diagnose failures. The table describes the software included in the app, not whether Microsoft still accepts reports. See the [Microsoft Privacy Statement](https://privacy.microsoft.com/en-us/privacystatement).
 
-**Log Data**
+## Update checks and links
 
-We want to inform you that whenever you use our Service, in a case of an error in the app we collect data and information (through third-party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol (“IP”) address, device name, operating system version, the configuration of the app when utilizing our Service, the time and date of your use of the Service, and other statistics.
+When automatic checks are on or you select **Check for updates**, Amarok requests the public release list from GitHub and compares versions on your device. The request does not include your files or list of hidden apps. GitHub receives your IP address and standard request headers. See the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-**Cookies**
+Turn off **Settings → Update → Check automatically** to stop startup checks. You can still check manually. The App Center build also configures Microsoft’s update component according to this setting at startup.
 
-Cookies are files with a small amount of data that are commonly used as anonymous unique identifiers. These are sent to your browser from the websites that you visit and are stored on your device's internal memory.
+External links open in another app. The sites you visit have their own privacy and cookie policies.
 
-This Service does not use these “cookies” explicitly. However, the app may use third-party code and libraries that use “cookies” to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device. If you choose to refuse our cookies, you may not be able to use some portions of this Service.
+## Children’s privacy
 
-**Service Providers**
+Amarok is not directed at children under 13. We do not knowingly collect their personal information. If we learn that a child under 13 has provided us with personal information, we will promptly delete it from our servers. Please contact us if you believe this has happened.
 
-We may employ third-party companies and individuals due to the following reasons:
+## Changes and contact
 
-*   To facilitate our Service;
-*   To provide the Service on our behalf;
-*   To perform Service-related services; or
-*   To assist us in analyzing how our Service is used.
-
-We want to inform users of this Service that these third parties have access to their Personal Information. The reason is to perform the tasks assigned to them on our behalf. However, they are obligated not to disclose or use the information for any other purpose.
-
-**Security**
-
-We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.
-
-**Links to Other Sites**
-
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
-
-**Children’s Privacy**
-
-These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13 years of age. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us so that we will be able to do the necessary actions.
-
-**Changes to This Privacy Policy**
-
-We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
-
-This policy is effective as of 2023-07-16
-
-**Contact Us**
-
-If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us at deltazefiro@gmail.com.
-
-> This privacy policy page was created at [privacypolicytemplate.net](https://privacypolicytemplate.net)
+This policy took effect on 16 July 2023. We publish changes on this page. For privacy questions or requests, contact [deltazefiro@gmail.com](mailto:deltazefiro@gmail.com).

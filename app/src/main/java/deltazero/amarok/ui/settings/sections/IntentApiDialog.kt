@@ -1,5 +1,6 @@
 package deltazero.amarok.ui.settings.sections
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.Intent
@@ -92,7 +93,13 @@ internal fun IntentApiDialog(
     confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },
     dismissButton = {
       TextButton(
-        onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(docsUrl))) }
+        onClick = {
+          try {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(docsUrl)))
+          } catch (_: ActivityNotFoundException) {
+            Toast.makeText(context, R.string.intent_api_no_browser, Toast.LENGTH_SHORT).show()
+          }
+        }
       ) {
         Text(stringResource(R.string.intent_api_docs))
         Spacer(Modifier.width(6.dp))
