@@ -66,32 +66,30 @@ private val ButtonSpacing = 4.dp
 internal val HideRevealBarClearance = 128.dp
 
 @Composable
-internal fun rememberProcessingVisible(busy: Boolean, scopeKey: Any? = null): Boolean {
-  var visible by remember(scopeKey) { mutableStateOf(busy) }
-  LaunchedEffect(scopeKey, busy) {
-    if (busy && !visible) delay(PROCESSING_SHOW_DELAY_MS)
-    visible = busy
+internal fun rememberProcessingVisible(
+  busy: Boolean,
+  action: Hider.Action?,
+  scope: Hider.Scope? = null,
+): Boolean {
+  if (!busy) return false
+  var visible by remember(scope, action) { mutableStateOf(false) }
+  LaunchedEffect(scope, action) {
+    delay(PROCESSING_SHOW_DELAY_MS)
+    visible = true
   }
-  return busy && visible
+  return visible
 }
 
 @Composable
 internal fun HideRevealBar(
   counts: VisibilityCounts,
   scope: Hider.Scope,
-  isProcessing: Boolean,
+  processing: Hider.Action?,
   enabled: Boolean,
   onAction: (Hider.Action) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val processing =
-    when {
-      !isProcessing -> null
-      !counts.canHide -> Hider.Action.HIDE
-      !counts.canReveal -> Hider.Action.UNHIDE
-      else -> null
-    }
-  val showSpinner = rememberProcessingVisible(processing != null, scope)
+  val showSpinner = rememberProcessingVisible(processing != null, processing, scope)
   Surface(
     modifier = modifier,
     shape = CircleShape,
@@ -250,10 +248,10 @@ private fun HideRevealBarStatesPreview() {
         verticalAlignment = Alignment.CenterVertically,
       ) {
         for (hidden in 0..2) {
-          HideRevealBar(VisibilityCounts(2, hidden), Hider.Scope.ALL, false, true, {})
+          HideRevealBar(VisibilityCounts(2, hidden), Hider.Scope.ALL, null, true, {})
         }
-        HideRevealBar(VisibilityCounts(2, 2), Hider.Scope.ALL, true, true, {})
-        HideRevealBar(VisibilityCounts(2, 0), Hider.Scope.ALL, true, true, {})
+        HideRevealBar(VisibilityCounts(2, 2), Hider.Scope.ALL, Hider.Action.HIDE, true, {})
+        HideRevealBar(VisibilityCounts(2, 0), Hider.Scope.ALL, Hider.Action.UNHIDE, true, {})
       }
     }
   }

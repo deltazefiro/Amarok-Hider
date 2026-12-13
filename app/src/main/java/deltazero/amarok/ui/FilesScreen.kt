@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
 import deltazero.amarok.core.Hider
+import deltazero.amarok.filehider.FileProgress
 import deltazero.amarok.ui.theme.AmarokTheme
 import deltazero.amarok.utils.SDCardUtil
 import java.io.File
@@ -87,7 +88,7 @@ fun FilesScreen(viewModel: FilesViewModel = hiltViewModel()) {
 fun FilesScreen(
   folderStates: Map<String, Hider.State>,
   hiddenFolders: Set<String>,
-  folderProgress: Map<String, Int> = emptyMap(),
+  folderProgress: Map<String, FileProgress> = emptyMap(),
   onAddFolder: () -> Unit,
   onToggleFolder: (String) -> Unit,
   onRemoveFolder: (String) -> Unit,
@@ -198,7 +199,7 @@ fun FilesScreen(
               displayPath = formatFolderPath(path, storageRoot),
               isHidden = isHidden,
               isProcessing = state == Hider.State.PROCESSING,
-              progress = folderProgress[path],
+              progress = folderProgress[path]?.percent,
               onToggle = { onToggleFolder(path) },
             )
           }
@@ -346,7 +347,8 @@ private fun FilesScreenPopulatedPreview() {
           "/storage/emulated/0/Download/Sensitive" to Hider.State.PROCESSING,
         ),
       hiddenFolders = setOf("/storage/emulated/0/DCIM"),
-      folderProgress = mapOf("/storage/emulated/0/Download/Sensitive" to 64),
+      folderProgress =
+        mapOf("/storage/emulated/0/Download/Sensitive" to FileProgress(Hider.Action.HIDE, 64, 100)),
       onAddFolder = {},
       onToggleFolder = {},
       onRemoveFolder = {},

@@ -9,7 +9,5 @@ class NoneFileHider : FileHider {
 
   override suspend fun activate() = ActivationResult(success = true, msgResId = 0)
 
-  override suspend fun process(targetDirs: Set<String>, action: Hider.Action) {
-    // No-op
-  }
+  override suspend fun process(targetDirs: Set<String>, action: Hider.Action) = targetDirs
 }

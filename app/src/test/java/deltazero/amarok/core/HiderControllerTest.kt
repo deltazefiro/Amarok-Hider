@@ -40,21 +40,21 @@ class HiderControllerTest {
   fun aggregateStateUsesPerItemProcessingWithoutGlobalFlag() {
     assertEquals(
       Hider.State.PROCESSING,
-      HiderController.computeStateForTest(
+      HiderController.computeState(
         folderStates = mapOf("/folder" to Hider.State.PROCESSING),
         appStates = mapOf("app" to Hider.State.HIDDEN),
       ),
     )
     assertEquals(
       Hider.State.HIDDEN,
-      HiderController.computeStateForTest(
+      HiderController.computeState(
         folderStates = mapOf("/folder" to Hider.State.HIDDEN),
         appStates = mapOf("app" to Hider.State.HIDDEN),
       ),
     )
     assertEquals(
       Hider.State.VISIBLE,
-      HiderController.computeStateForTest(
+      HiderController.computeState(
         folderStates = mapOf("/folder" to Hider.State.VISIBLE),
         appStates = mapOf("app" to Hider.State.HIDDEN),
       ),

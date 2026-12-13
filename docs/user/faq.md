@@ -16,7 +16,7 @@ Restarting the app or your phone should do the trick.
 Before uninstalling Amarok or clearing its data, reveal everything and check that you can open the files and apps. If Reveal fails, check that the original hiding method is active and has the permissions it needs.
 
 :::warning
-**Settings → About → Force reveal** interrupts the current operation and can corrupt files. Back up your files first. This is not a recovery tool for a fresh installation.
+**Settings → About → Force reveal** reverses active hides and tries to reveal every managed item, even those not recorded as hidden. It can corrupt files, so back them up first. It cannot restore records lost during a reinstall.
 :::
 
 [Reinstalling Amarok](download.md) and adding the same items again does not restore its record of what was hidden. Reveal may skip those items.

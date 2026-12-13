@@ -90,3 +90,5 @@ The tile and widget ignore taps during processing and check the lock before reve
 `ScreenStatusReceiver` calls `SecurityUtil.onTrigger(SCREEN_OFF, …)` and schedules auto-hide
 when enabled and not already Hidden. `AutoHideUtil` replaces the unique WorkManager request
 with a delay of `autoHideDelay` minutes. Screen-on cancels the request unless already running.
+Unlike tile and widget taps, the worker calls `Hider.processAll` without a processing guard,
+so it can reverse an active reveal.

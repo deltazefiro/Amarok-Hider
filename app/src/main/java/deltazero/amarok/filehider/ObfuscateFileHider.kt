@@ -23,7 +23,7 @@ import kotlinx.coroutines.ensureActive
 class ObfuscateFileHider(
   private val context: Context,
   settings: SettingsSnapshot,
-  private val onProgress: (String, FileProgress) -> Unit,
+  private val onProgress: (Map<String, FileProgress>) -> Unit,
 ) : FileHider {
   override val mode = FileHiderMode.OBFUSCATE
   override val name = "Obfuscate"
@@ -34,14 +34,14 @@ class ObfuscateFileHider(
 
   override suspend fun activate() = ActivationResult(success = true, msgResId = 0)
 
-  override suspend fun process(targetDirs: Set<String>, action: Hider.Action) {
+  override suspend fun process(targetDirs: Set<String>, action: Hider.Action): Set<String> {
     val hide = action == Hider.Action.HIDE
-    val totals = targetDirs.associateWith { countFiles(Paths.get(it), hide) }
-    totals.forEach { (dir, total) -> onProgress(dir, FileProgress(action, 0, total)) }
+    val totals = targetDirs.associateWith { countFiles(it, hide) }
+    onProgress(totals.mapValues { FileProgress(action, 0, it.value) })
     for ((dir, total) in totals) {
       try {
         processTree(dir, action, total)
-        onProgress(dir, FileProgress(action, total, total))
+        onProgress(mapOf(dir to FileProgress(action, total, total)))
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
@@ -49,6 +49,7 @@ class ObfuscateFileHider(
       }
     }
     MediaStoreHelper.scan(context, targetDirs)
+    return targetDirs
   }
 
   private suspend fun processTree(dir: String, action: Hider.Action, total: Long) {
@@ -58,25 +59,30 @@ class ObfuscateFileHider(
     var processed = 0L
     var lastPercent = 0
 
-    walkFiles(targetDir, hide, onDirectory = { processFilename(it, hide, FILENAME_NO_PROCESS_MARK) }) {
-      path ->
+    walkFiles(
+      targetDir,
+      hide,
+      onDirectory = { processFilename(it, hide, FILENAME_NO_PROCESS_MARK) },
+    ) { path ->
       processFile(path, hide)
       if (total > 0) {
         processed++
         val percent = (processed * 100 / total).toInt()
         if (percent != lastPercent && percent < 100) {
           lastPercent = percent
-          onProgress(dir, FileProgress(action, processed, total))
+          onProgress(mapOf(dir to FileProgress(action, processed, total)))
         }
       }
     }
   }
 
-  private suspend fun countFiles(targetDir: Path, hide: Boolean): Long {
+  private suspend fun countFiles(targetDir: String, hide: Boolean): Long {
     var count = 0L
     try {
-      walkFiles(targetDir, hide) { count++ }
-    } catch (e: IOException) {
+      walkFiles(Paths.get(targetDir), hide) { count++ }
+    } catch (e: CancellationException) {
+      throw e
+    } catch (e: Exception) {
       Log.w(TAG, "Unable to estimate file count: $targetDir", e)
       return 0L
     }
@@ -108,7 +114,9 @@ class ObfuscateFileHider(
         override fun postVisitDirectory(dir: Path, e: IOException?): FileVisitResult {
           if (onDirectory == null) return super.postVisitDirectory(dir, e)
           jobContext.ensureActive()
-          if (dir != root) onDirectory(dir)
+          if (dir != root && FileHiderUtil.checkIsMarkInFilename(dir.fileName.toString()) != hide) {
+            onDirectory(dir)
+          }
           return FileVisitResult.CONTINUE
         }
       },
@@ -135,22 +143,13 @@ class ObfuscateFileHider(
 
   private fun processFilename(path: Path, hide: Boolean, extraEndingMark: String): Path? {
     val filename = path.fileName.toString()
-    val hasEncoded = FileHiderUtil.checkIsMarkInFilename(filename)
 
     val newFilename: String =
       if (hide) {
-        if (hasEncoded) {
-          Log.d(TAG, "Found encoded name: $filename, skip...")
-          return null
-        }
         "." +
           Base64.encodeToString(filename.toByteArray(Charsets.UTF_8), BASE64_TAG) +
           extraEndingMark
       } else {
-        if (!hasEncoded) {
-          Log.w(TAG, "Found not coded name: $filename, skip...")
-          return null
-        }
         try {
           String(
             Base64.decode(FileHiderUtil.stripFilenameExtras(filename), BASE64_TAG),

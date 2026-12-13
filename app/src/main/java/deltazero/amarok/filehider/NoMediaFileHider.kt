@@ -15,7 +15,7 @@ class NoMediaFileHider(private val context: Context) : FileHider {
 
   override suspend fun activate() = ActivationResult(success = true, msgResId = 0)
 
-  override suspend fun process(targetDirs: Set<String>, action: Hider.Action) {
+  override suspend fun process(targetDirs: Set<String>, action: Hider.Action): Set<String> {
     val hide = action == Hider.Action.HIDE
     for (dir in targetDirs) {
       coroutineContext.ensureActive()
@@ -39,6 +39,7 @@ class NoMediaFileHider(private val context: Context) : FileHider {
       }
     }
     MediaStoreHelper.scan(context, targetDirs)
+    return targetDirs
   }
 
   companion object {

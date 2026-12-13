@@ -19,12 +19,16 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavBackStackEntry
 import deltazero.amarok.core.Hider
 import deltazero.amarok.core.HiderStateRepository
+import kotlinx.coroutines.flow.StateFlow
 
 private data class BarState(
   val scope: Hider.Scope,
   val counts: VisibilityCounts,
-  val isProcessing: Boolean,
-)
+  val running: Set<Hider.Action>,
+) {
+  operator fun plus(other: BarState) =
+    BarState(Hider.Scope.ALL, counts + other.counts, running + other.running)
+}
 
 @Composable
 internal fun MainHideRevealBar(
@@ -34,25 +38,12 @@ internal fun MainHideRevealBar(
 ) {
   val state =
     when (entry?.destination?.route) {
-      AmarokRoute.DASHBOARD.route -> {
-        val apps by Hider.appActions.collectAsState()
-        val folders by Hider.folderActions.collectAsState()
-        BarState(
-          Hider.Scope.ALL,
-          repository.appCounts(apps) + repository.folderCounts(folders),
-          apps.isNotEmpty() || folders.isNotEmpty(),
-        )
-      }
+      AmarokRoute.DASHBOARD.route -> repository.appBarState() + repository.folderBarState()
       AmarokRoute.APPS.route -> {
         val apps by hiltViewModel<AppsViewModel>(entry).managedApps.collectAsState()
-        val actions by Hider.appActions.collectAsState()
-        if (apps?.isEmpty() == true) null
-        else BarState(Hider.Scope.APPS, repository.appCounts(actions), actions.isNotEmpty())
+        if (apps?.isEmpty() == true) null else repository.appBarState()
       }
-      AmarokRoute.FILES.route -> {
-        val actions by Hider.folderActions.collectAsState()
-        BarState(Hider.Scope.FILES, repository.folderCounts(actions), actions.isNotEmpty())
-      }
+      AmarokRoute.FILES.route -> repository.folderBarState()
       else -> null
     }?.takeIf { it.scope == Hider.Scope.ALL || it.counts.total > 0 }
 
@@ -78,7 +69,7 @@ internal fun MainHideRevealBar(
     HideRevealBar(
       counts = display.counts,
       scope = display.scope,
-      isProcessing = display.isProcessing,
+      processing = display.running.singleOrNull(),
       enabled = state != null,
       onAction = { action -> if (state != null) onProcessAll(action, state.scope) },
     )
@@ -86,26 +77,34 @@ internal fun MainHideRevealBar(
 }
 
 @Composable
-private fun HiderStateRepository.appCounts(actions: Map<String, Hider.Action>) =
-  projectedCounts(managedApps.collectAsState().value, hiddenApps.collectAsState().value, actions)
+private fun HiderStateRepository.appBarState() =
+  barState(Hider.Scope.APPS, managedApps, hiddenApps, Hider.appActions)
 
 @Composable
-private fun HiderStateRepository.folderCounts(actions: Map<String, Hider.Action>) =
-  projectedCounts(managedFolders.collectAsState().value, hiddenFolders.collectAsState().value, actions)
+private fun HiderStateRepository.folderBarState() =
+  barState(Hider.Scope.FILES, managedFolders, hiddenFolders, Hider.folderActions)
 
-// Count in-flight items by their destination, so the inverse is available immediately.
-private fun projectedCounts(
-  managed: Set<String>,
-  hidden: Set<String>,
-  actions: Map<String, Hider.Action>,
-): VisibilityCounts {
-  val hiddenCount =
-    managed.count { key ->
-      when (actions[key]) {
-        Hider.Action.HIDE -> true
-        Hider.Action.UNHIDE -> false
-        null -> key in hidden
+@Composable
+private fun barState(
+  scope: Hider.Scope,
+  managed: StateFlow<Set<String>>,
+  hidden: StateFlow<Set<String>>,
+  actions: StateFlow<Map<String, Hider.Action>>,
+): BarState {
+  val items by managed.collectAsState()
+  val persisted by hidden.collectAsState()
+  val active by actions.collectAsState()
+  return remember(items, persisted, active) {
+    // Project only changes not yet reflected in the persisted count.
+    var count = persisted.size
+    val running = mutableSetOf<Hider.Action>()
+    for ((key, action) in active) {
+      running += action
+      when (action) {
+        Hider.Action.HIDE -> if (key !in persisted) count++
+        Hider.Action.UNHIDE -> if (key in persisted) count--
       }
     }
-  return VisibilityCounts(managed.size, hiddenCount)
+    BarState(scope, VisibilityCounts(items.size, count), running)
+  }
 }

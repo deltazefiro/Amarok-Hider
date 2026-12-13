@@ -8,6 +8,20 @@ import deltazero.amarok.core.SettingsSnapshot
 data class FileProgress(val action: Hider.Action?, val completed: Long, val total: Long) {
   val percent: Int
     get() = if (total == 0L) 0 else (completed * 100 / total).coerceIn(0, 100).toInt()
+
+  companion object {
+    fun aggregate(folders: Collection<FileProgress>): FileProgress? {
+      var action = folders.firstOrNull()?.action
+      var completed = 0L
+      var total = 0L
+      for (folder in folders) {
+        if (action != folder.action) action = null
+        completed += folder.completed
+        total += folder.total
+      }
+      return if (total == 0L) null else FileProgress(action, completed, total)
+    }
+  }
 }
 
 sealed interface FileHider {
@@ -16,7 +30,8 @@ sealed interface FileHider {
 
   suspend fun activate(): ActivationResult
 
-  suspend fun process(targetDirs: Set<String>, action: Hider.Action)
+  // Return the managed paths whose new state the controller should record.
+  suspend fun process(targetDirs: Set<String>, action: Hider.Action): Set<String>
 
   companion object {
     @JvmStatic
@@ -24,7 +39,7 @@ sealed interface FileHider {
       context: Context,
       mode: FileHiderMode,
       settings: SettingsSnapshot,
-      onProgress: (path: String, progress: FileProgress) -> Unit = { _, _ -> },
+      onProgress: (Map<String, FileProgress>) -> Unit = {},
     ): FileHider =
       when (mode) {
         FileHiderMode.NONE -> NoneFileHider()

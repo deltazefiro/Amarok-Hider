@@ -191,7 +191,7 @@
     <string name="apphider_dhizuku_description">Hide apps without root access. Install and activate Dhizuku first.</string>
     <string name="force_unhide">Force reveal</string>
     <string name="force_unhide_description">Try to reveal all items if Reveal doesn’t work.</string>
-    <string name="force_unhide_confirm_msg"><b>This can corrupt your files.</b> Use this only if Reveal didn’t work.\n\nStop the current operation and try to reveal all items?</string>
+    <string name="force_unhide_confirm_msg"><b>This can corrupt your files.</b> Use this only if Reveal didn’t work.\n\nReverse any hides in progress and try to reveal all managed items?</string>
     <string name="performing_force_unhide">Trying to reveal all items…</string>
     <string name="filter">Filter</string>
     <string name="display_system_apps">Show system apps</string>

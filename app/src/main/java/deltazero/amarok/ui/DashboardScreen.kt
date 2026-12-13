@@ -235,7 +235,7 @@ private fun HeroStatusCard(
       animationSpec = tween(260),
       label = "wolf-alpha",
     )
-  val showProgress = rememberProcessingVisible(fileProgress != null)
+  val showProgress = rememberProcessingVisible(fileProgress != null, fileProgress?.action)
   val live = fileProgress?.takeIf { showProgress }
   val progress by
     animateFloatAsState(

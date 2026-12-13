@@ -3,6 +3,7 @@ package deltazero.amarok.filehider
 import android.content.Context
 import android.util.Log
 import com.topjohnwu.superuser.Shell
+import com.topjohnwu.superuser.ShellUtils
 import deltazero.amarok.R
 import deltazero.amarok.core.ActivationResult
 import deltazero.amarok.core.Hider
@@ -25,23 +26,22 @@ class ChmodFileHider(private val context: Context) : FileHider {
     }
   }
 
-  override suspend fun process(targetDirs: Set<String>, action: Hider.Action) {
-    val hide = action == Hider.Action.HIDE
-    val processDirs = mutableSetOf<String>()
-    for (d in targetDirs) {
-      if (d.startsWith("/storage/emulated/")) {
-        processDirs.add(d.replace("/storage/emulated/", "/data/media/"))
-      } else {
-        Log.w("ChmodFileHider", "Unsupported path: $d")
-      }
-    }
-
-    val perm = if (hide) "0" else "2770"
+  override suspend fun process(targetDirs: Set<String>, action: Hider.Action): Set<String> {
+    val perm = if (action == Hider.Action.HIDE) "0" else "2770"
     val shell = Shell.getShell()
-    for (d in processDirs) {
+    val completed = mutableSetOf<String>()
+    for (dir in targetDirs) {
       coroutineContext.ensureActive()
-      shell.newJob().add("chmod -R $perm $d").await()
+      if (!dir.startsWith("/storage/emulated/")) {
+        Log.w("ChmodFileHider", "Unsupported path: $dir")
+        continue
+      }
+      val path = "/data/media/" + dir.removePrefix("/storage/emulated/")
+      val result = shell.newJob().add("chmod -R $perm ${ShellUtils.escapedString(path)}").await()
+      if (result.isSuccess) completed += dir
+      else Log.w("ChmodFileHider", "chmod failed for $dir: ${result.code}")
     }
-    MediaStoreHelper.scan(context, processDirs)
+    if (completed.isNotEmpty()) MediaStoreHelper.scan(context, completed)
+    return completed
   }
 }

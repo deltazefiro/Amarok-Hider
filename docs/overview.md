@@ -13,17 +13,17 @@ only `docs/user/.vuepress/dist/`.
 
 ## Hiding Management
 
-**Files:** `app/src/main/java/deltazero/amarok/core/Hider.kt`, `HiderController.kt`, `HiderStateRepository.kt`, `SettingsRepository.kt`, `ActivityRepository.kt`
+**Files:** `app/src/main/java/deltazero/amarok/core/Hider.kt`, `HiderController.kt`, `HiderOperations.kt`, `HiderStateRepository.kt`, `SettingsRepository.kt`, `ActivityRepository.kt`
 
 DataStore holds settings (`SettingsRepository`), managed and hidden sets (`HiderStateRepository`), and dashboard activity (`ActivityRepository`). The Hilt singleton `HiderController` owns active strategies, errors, and transient processing state. `Hider` is its static facade.
 
-- **Recorded outcomes:** Managed sets are user selections. Hidden sets and History record controller outcomes, not verified success for every target. Obfuscate can log a folder failure and continue. [Automation commands](quick-hide.md#shell-commands) skip actions without a recorded visibility change.
+- **Recorded outcomes:** Managed sets are user selections. Hidden sets and History record controller outcomes, not verified success for every target. Obfuscate can log a folder failure and continue. Requests with no targets skip History. A reversal or Force reveal can record activity even if persisted membership stays the same. [Automation commands](quick-hide.md#shell-commands) require a recorded visibility change.
 - **History:** `ActivityRepository` keeps `lastHiddenAt`, `lastRevealedAt`, and distinct `revealDays` over 371 days. Timestamp-only writes do not reparse the dates. `MainViewModel` computes the weekly rate as distinct reveal days in the last 30 days × 7/30, formatted locally with at most one decimal.
-- **State:** `Hider.state: StateFlow<State>` — derived from repository-backed app/folder state plus transient per-item processing sets. Aggregate state stays `PROCESSING` until all active targets finish. The Dashboard pill uses this state; the hero reads persisted counts instead.
-- **Unified process:** `Hider.processAll` targets all items, apps, or files. Each scope has a `HiderOperations` queue. Bulk actions join work in the same direction or reverse it, waiting for cancelled writers before processing replacements. Blocking I/O runs on `Dispatchers.IO`.
-- **Targeted operations:** `Hider.processApps()` and `Hider.processFolders()` handle explicit app/folder sets. They ignore keys already processing, but no longer block different keys.
+- **State:** `Hider.appActions` and `Hider.folderActions` map in-flight keys to their destinations. Per-item states combine these maps with managed and hidden membership. Aggregate `Hider.state` stays `PROCESSING` until both scopes are idle.
+- **Bulk actions:** `Hider.processAll(context, action, target, external)` requests a final state for apps, files, or both (default). Each category has its own `HiderOperations`. Matching batches continue; opposite batches are cancelled and their keys retargeted even if the hidden set hasn't changed. Replacements wait for all overlapping writers, including those draining after earlier reversals. Submitted shell commands finish before the next writer starts. A completed batch stays reserved until the hidden-state flow reflects its writes.
+- **Force reveal:** Settings requests a reveal for every managed item regardless of recorded state. Active reveals continue; conflicting hides are reversed.
+- **Targeted actions:** `processApps()` and `processFolders()` skip busy keys. Disjoint batches can run concurrently. Blocking I/O runs on `Dispatchers.IO`.
 - **Removal:** The picker and Files request removal through `HiderController`. It reserves the key against targeted and bulk actions until the managed set reflects the write. DataStore checks hidden membership inside the edit so a completed hide cannot be lost to a stale UI snapshot.
-- **Per-item state:** `Hider.appStates` and `Hider.folderStates` are `StateFlow<Map<String, Hider.State>>`, derived from managed sets, hidden sets, and transient processing sets.
 - **Strategy ownership:** `Hider.init(context)` builds and activates the configured strategies. Mode switches persist settings; the controller observes changes and rebuilds the affected strategy. ViewModels read modes from `SettingsRepository.settings`.
 - **State observation:** `Hider.stateLiveData` / `Hider.appStatesLiveData` expose LiveData bridges for UI observers.
 
@@ -31,13 +31,13 @@ DataStore holds settings (`SettingsRepository`), managed and hidden sets (`Hider
 
 **Directory:** `app/src/main/java/deltazero/amarok/filehider/`
 
-- **Interface:** `FileHider` (sealed interface) with `suspend fun activate()` and `suspend fun process(targetDirs, Hider.Action)`.
+- **Interface:** `FileHider` (sealed interface) with `suspend fun activate()` and `suspend fun process(targetDirs, Hider.Action): Set<String>`. The returned paths are the outcomes to record.
 - **Mode enum:** `FileHiderMode` — `NONE`, `OBFUSCATE`, `NOMEDIA`, `CHMOD` with string keys.
 - **Implementations (all implement `FileHider`):**
     - `NoneFileHider.kt` — no-op
-    - `ObfuscateFileHider.kt` — Base64 filename encoding + optional content obfuscation. The Files screen shows a spinner while a folder is queued or being counted. `Hider.folderProgress` reports a per-path percentage of files visited, not time or success. Both passes skip `.nomedia` and check cancellation between entries. The controller clears progress when processing ends.
+    - `ObfuscateFileHider.kt` — Base64 filename encoding + optional content obfuscation. Both passes skip `.nomedia` and files already in the requested state. Cancellation is checked between entries, never between a file's rename and content changes. Files shows a spinner while queued, counting or without a positive total. Progress from a draining writer stays suppressed even if a second reversal restores its direction. The batch publishes all folder totals together, then reports eligible files visited, not verified successes. The controller clears progress when the batch ends.
     - `NoMediaFileHider.kt` — creates/removes .nomedia files
-    - `ChmodFileHider.kt` — changes file permissions via root
+    - `ChmodFileHider.kt` — changes file permissions via root, recording only folders whose command succeeded.
 - **Factory:** `FileHider.build(context, mode, settings, onProgress)` creates instances from enum values.
 
 ## App Hiding Implementations
@@ -74,18 +74,18 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 
 **Navigation setup:** `AmarokNavigation.kt` defines routes and the bottom nav bar; `MainActivity.kt` hosts the `NavHost`. Tab transitions follow bottom-bar order using layout-relative start/end slides, including RTL layouts. Non-tab routes use fade-through transitions. The host consumes its scaffold padding's window insets so tab scaffolds do not add system-bar spacing twice.
 
-**Bulk actions:** The scaffold’s `HideRevealBar` targets everything on Dashboard, apps on Apps, and folders on Files. It disappears on empty app or file lists, Settings, and the picker. It counts in-flight items by destination so the opposite action is available immediately. Automation uses committed outcomes, not those projected counts.
+**Bulk actions:** The fixed-size `HideRevealBar` targets everything on Dashboard, apps on Apps, and folders on Files. It disappears on empty category lists, Settings, and the picker. It counts active items by destination so the inverse is immediately available. A single direction shows a spinner in its slot after 200 ms; mixed directions leave both actions available. Changing direction restarts the delay for both the spinner and Dashboard percentage. Automation uses committed outcomes, not those projected counts.
 
 **ViewModels:**
 - `MainViewModel.kt` — managed and hidden counts, hider mode names, and activity labels for `DashboardScreen`.
-- `AppsViewModel.kt` — resolved managed apps, hidden membership, and per-app actions. The grid refreshes metadata on resume and tracks selections while the picker is open. It shows placeholders based on the managed count during initial loading or when a new selection has no matches in the cached package list. The pill reads processing from `Hider.appStates`.
+- `AppsViewModel.kt` — resolved managed apps, hidden membership, and per-app actions. The grid refreshes metadata on resume and tracks selections while the picker is open. It shows placeholders based on the managed count during initial loading or when a new selection has no matches in the cached package list.
 - `FilesViewModel.kt` — managed folders list, per-folder hidden/processing state, add/remove/hide/unhide actions
 - `settings/SettingsViewModel.kt` — settings state and action methods
 - `AppPickerViewModel.kt` — app picker for selecting which apps to hide (used by `AppPickerScreen`)
 
 **Files:** Only visible, idle folders allow swipe removal. Starting a hide dismisses an open confirmation. Once confirmed, the removal reservation excludes that folder from new hide/reveal actions.
 
-**Dashboard:** The hero shows Hidden, Partial, or Visible from persisted counts. Apps and folders can commit separately, so Partial can appear while the pill is busy. The hero reserves space for the partial-progress bar. Folder previews keep the first name, ellipsized alongside the overflow count when space allows. The History header reserves space for the weekly rate and ellipsizes its title. The heatmap caches locale-aligned calendar dates and keeps each month label in its week column.
+**Dashboard:** The hero shows Partial during any operation, otherwise Hidden, Partial, or Visible from persisted counts. The count and the Partial bar use persisted membership. After 200 ms of Obfuscate progress, the timestamp gives way to the percentage of eligible files visited across reporting folders. The label follows their direction, or says Processing when they differ. Apps and folders still counting do not affect that percentage or label. Folder previews keep the first name, ellipsized alongside the overflow count when space allows. The History header reserves space for the weekly rate and ellipsizes its title. The heatmap caches locale-aligned calendar dates and keeps each month label in its week column.
 
 **App picker:** `AppPickerScreen.kt` — navigated to from `AppsScreen`'s edit button via NavHost route `app_picker`. The picker and Files share `GroupedListItem` and allow removal only when the controller reports `VISIBLE`.
 
@@ -138,12 +138,6 @@ Optional companion app + libxposed module for PackageManager query filtering.
 - Module app: AIDL service; writes snapshots to remote prefs and relays hook status.
 - system_server hooks: filter PackageManager results and inject the status sentinel.
 
-## Quick Hide (`docs/quick-hide.md`)
+## Quick Hide
 
-Multiple triggers for instant hide/unhide, all funneling into `Hider.processAll`:
-
-- **Quick Hide Service / panic button:** `core/QuickHideController.kt` (single reactive authority over the service lifecycle) + `QuickHideService.kt` (dumb foreground overlay host)
-- **Quick Settings Tile:** `QSTileService.kt`
-- **Widget:** `ToggleWidget.kt`
-- **Intent API:** `receivers/ActionReceiver.kt`
-- **Auto Hide on Screen Off:** `receivers/ScreenStatusReceiver.kt` + `utils/AutoHideUtil.kt`
+[Quick Hide triggers](quick-hide.md) share `Hider.processAll`. The delayed screen-off worker can reverse an active reveal.

@@ -108,15 +108,11 @@ constructor(
     combine(coreFlow, activityFlow, previewsFlow) { core, activity, previews ->
         buildUiState(core, activity, previews)
       }
-      .combine(Hider.state) { state, hider -> state.copy(processing = hider == Hider.State.PROCESSING) }
+      .combine(Hider.state) { state, hider ->
+        state.copy(processing = hider == Hider.State.PROCESSING)
+      }
       .combine(Hider.folderProgress) { state, folders ->
-        val progress = folders.values
-        val total = progress.sumOf { it.total }
-        if (total == 0L) state
-        else {
-          val action = progress.map { it.action }.distinct().singleOrNull()
-          state.copy(fileProgress = FileProgress(action, progress.sumOf { it.completed }, total))
-        }
+        state.copy(fileProgress = FileProgress.aggregate(folders.values))
       }
       .stateIn(
         viewModelScope,
