@@ -4,28 +4,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.unit.dp
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import dagger.hilt.android.AndroidEntryPoint
 import deltazero.amarok.R
@@ -86,32 +73,19 @@ private fun PasswordAuthSheet(
   var password by remember { mutableStateOf("") }
   var showError by remember { mutableStateOf(false) }
 
-  PasswordSheet(stringResource(R.string.unlock_required)) {
-    OutlinedTextField(
+  PasswordSheet(
+    title = stringResource(R.string.unlock_required),
+    confirmLabel = stringResource(R.string.unlock),
+    onConfirm = { if (isCorrect(password)) onVerified() else showError = true },
+    onCancel = onCancel,
+  ) {
+    PasswordField(
+      label = stringResource(R.string.password),
       value = password,
-      onValueChange = {
-        password = it
-        showError = false
-      },
-      modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
-      label = { Text(stringResource(R.string.password)) },
-      singleLine = true,
-      isError = showError,
-      supportingText =
-        if (showError) {
-          { Text(stringResource(R.string.password_incorrect)) }
-        } else null,
-      visualTransformation = PasswordVisualTransformation(),
-      keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-    )
-    Row(
-      modifier = Modifier.fillMaxWidth().padding(top = 15.dp),
-      horizontalArrangement = Arrangement.End,
+      error = if (showError) stringResource(R.string.password_incorrect) else null,
     ) {
-      TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
-      Button(onClick = { if (isCorrect(password)) onVerified() else showError = true }) {
-        Text(stringResource(R.string.unlock))
-      }
+      password = it
+      showError = false
     }
   }
 }

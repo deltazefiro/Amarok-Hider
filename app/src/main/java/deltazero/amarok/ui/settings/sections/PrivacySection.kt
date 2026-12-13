@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import deltazero.amarok.R
 import deltazero.amarok.core.LockTrigger
 import deltazero.amarok.receivers.DialerReceiver
+import deltazero.amarok.ui.CountdownConfirmDialog
 import deltazero.amarok.ui.settings.DropdownPreferenceItem
 import deltazero.amarok.ui.settings.PreferenceGroupHeader
 import deltazero.amarok.ui.settings.PrivacyActions
@@ -63,7 +64,18 @@ internal fun PrivacySection(state: PrivacySettingsState, actions: PrivacyActions
     icon = prefIcon(Icons.Outlined.CalendarMonth),
     checked = state.disguise,
     enabled = !state.hideIcon,
-    onCheckedChange = actions.setDisguise,
+    onCheckedChange = { checked ->
+      if (checked) {
+        CountdownConfirmDialog.Builder(context)
+          .setTitle(R.string.disguise)
+          .setContentLayout(R.layout.dialog_calendar_disguise)
+          .setCountdownSeconds(10)
+          .setOnConfirmAction { actions.setDisguise(true) }
+          .show()
+      } else {
+        actions.setDisguise(false)
+      }
+    },
   )
   DropdownPreferenceItem(
     title = stringResource(R.string.lock_when),

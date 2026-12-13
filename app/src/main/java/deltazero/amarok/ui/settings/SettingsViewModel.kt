@@ -11,6 +11,7 @@ import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.core.Hider
 import deltazero.amarok.core.LockTrigger
 import deltazero.amarok.core.SettingsRepository
+import deltazero.amarok.core.SettingsSnapshot
 import deltazero.amarok.core.ShellCommand
 import deltazero.amarok.filehider.FileHider
 import deltazero.amarok.filehider.FileHiderMode
@@ -19,6 +20,7 @@ import deltazero.amarok.utils.LauncherIconController
 import deltazero.amarok.utils.SecurityUtil
 import deltazero.amarok.utils.UpdateUtil
 import deltazero.amarok.utils.XHideModuleBridge
+import deltazero.amarok.utils.XHideStatus
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -44,48 +46,61 @@ constructor(
 
   private val appVersionName = packageVersionName(application)
 
-  // The workmode section also depends on Hider flows for names and errors.
-  private val workmodeFlow =
-    combine(
-      settingsRepo.settings.map { it.appHiderMode },
-      settingsRepo.settings.map { it.fileHiderMode },
-      Hider.appHiderError,
-      Hider.fileHiderError,
-      settingsRepo.settings.map { it.obfuscateLevel },
-    ) { appMode, fileMode, appErr, fileErr, obfuscateLevel ->
-      WorkmodeSettingsState(
-        appHiderMode = appMode,
-        fileHiderMode = fileMode,
-        appHiderName = AppHider.build(application, appMode).name,
-        fileHiderName = FileHider.build(application, fileMode, settingsRepo.settings.value).name,
-        appHiderErrorResId = appErr,
-        fileHiderErrorResId = fileErr,
-        obfuscateLevel = obfuscateLevel,
-      )
-    }
+  private fun buildUiState(
+    settings: SettingsSnapshot,
+    appError: Int,
+    fileError: Int,
+    xHideStatus: XHideStatus,
+  ) =
+    SettingsUiState(
+      workmode =
+        WorkmodeSettingsState(
+          appHiderMode = settings.appHiderMode,
+          fileHiderMode = settings.fileHiderMode,
+          appHiderName = AppHider.build(application, settings.appHiderMode).name,
+          fileHiderName = FileHider.build(application, settings.fileHiderMode, settings).name,
+          appHiderErrorResId = appError,
+          fileHiderErrorResId = fileError,
+          obfuscateLevel = settings.obfuscateLevel,
+        ),
+      xHide = XHideSettingsState(settings, xHideStatus),
+      privacy = PrivacySettingsState(settings),
+      quickHide = QuickHideSettingsState(settings),
+      automation = AutomationSettingsState(settings),
+      appearance = AppearanceSettingsState(settings),
+      updates = UpdateSettingsState(settings, appVersionName),
+    )
 
   val uiState: StateFlow<SettingsUiState> =
-    combine(settingsRepo.settings, workmodeFlow, XHideModuleBridge.status) {
-        settings,
-        workmode,
-        xHideStatus ->
-        SettingsUiState(
-          workmode = workmode,
-          xHide = XHideSettingsState(settings, xHideStatus),
-          privacy = PrivacySettingsState(settings),
-          quickHide = QuickHideSettingsState(settings),
-          automation = AutomationSettingsState(settings),
-          appearance = AppearanceSettingsState(settings),
-          updates = UpdateSettingsState(settings, appVersionName),
-          about = AboutSettingsState(),
-        )
-      }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsUiState())
+    combine(
+        settingsRepo.settings,
+        Hider.appHiderError,
+        Hider.fileHiderError,
+        XHideModuleBridge.status,
+        ::buildUiState,
+      )
+      .stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        buildUiState(
+          settingsRepo.settings.value,
+          Hider.appHiderError.value,
+          Hider.fileHiderError.value,
+          XHideModuleBridge.status.value,
+        ),
+      )
+
+  private fun hasHiddenFiles(states: Map<String, Hider.State>) =
+    states.values.any { it != Hider.State.VISIBLE }
 
   val hasHiddenFiles: StateFlow<Boolean> =
     Hider.folderStates
-      .map { states -> states.values.any { it != Hider.State.VISIBLE } }
-      .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+      .map(::hasHiddenFiles)
+      .stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        hasHiddenFiles(Hider.folderStates.value),
+      )
 
   fun setAppHiderMode(mode: AppHiderMode) {
     viewModelScope.launch { Hider.switchAppHider(mode) }

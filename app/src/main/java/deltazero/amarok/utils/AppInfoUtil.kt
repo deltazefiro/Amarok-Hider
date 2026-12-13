@@ -5,6 +5,8 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager.GET_META_DATA
 import android.content.pm.PackageManager.MATCH_DISABLED_COMPONENTS
 import android.content.pm.PackageManager.MATCH_UNINSTALLED_PACKAGES
+import android.content.pm.PackageManager.NameNotFoundException
+import android.content.res.Resources
 import deltazero.amarok.R
 import deltazero.amarok.core.HiderStateRepository
 import java.util.Locale
@@ -26,31 +28,42 @@ class AppInfoUtil(context: Context, private val hiderStateRepo: HiderStateReposi
     return appInfo.flags and ApplicationInfo.FLAG_SYSTEM == ApplicationInfo.FLAG_SYSTEM
   }
 
+  private fun ApplicationInfo.toAppInfo(iconRefreshKey: Long) =
+    AppInfo(
+      packageName,
+      pkgMgr.getApplicationLabel(this).toString(),
+      isSystemApp(this),
+      isRootApp(this),
+      iconRefreshKey,
+    )
+
+  fun resolveManagedApps(packages: Set<String>): List<AppInfo> {
+    val iconRefreshKey = refreshSequence.incrementAndGet()
+    return packages
+      .mapNotNull { name ->
+        if (name.contains("deltazero.amarok")) return@mapNotNull null
+        try {
+          pkgMgr.getApplicationInfo(name, APP_FLAGS).toAppInfo(iconRefreshKey)
+        } catch (_: NameNotFoundException) {
+          null
+        } catch (_: Resources.NotFoundException) {
+          null
+        } catch (_: SecurityException) {
+          null
+        }
+      }
+      .sortedBy { it.label() }
+  }
+
   fun refresh() {
     val hiddenApps = hiderStateRepo.managedApps.value
 
-    // Get applications info
-    val installedApplications =
-      pkgMgr.getInstalledApplications(
-        GET_META_DATA or MATCH_DISABLED_COMPONENTS or MATCH_UNINSTALLED_PACKAGES
-      )
-
+    val installedApplications = pkgMgr.getInstalledApplications(APP_FLAGS)
     val iconRefreshKey = refreshSequence.incrementAndGet()
     val newList = ArrayList<AppInfo>()
     for (applicationInfo in installedApplications) {
-      // Filter out Amarok itself
       if (applicationInfo.packageName.contains("deltazero.amarok")) continue
-
-      val appInfo =
-        AppInfo(
-          applicationInfo.packageName,
-          pkgMgr.getApplicationLabel(applicationInfo).toString(),
-          isSystemApp(applicationInfo),
-          isRootApp(applicationInfo),
-          iconRefreshKey,
-        )
-
-      newList.add(appInfo)
+      newList.add(applicationInfo.toAppInfo(iconRefreshKey))
     }
 
     // Sort with app name, with the hidden apps always on the top
@@ -127,6 +140,9 @@ class AppInfoUtil(context: Context, private val hiderStateRepo: HiderStateReposi
   }
 
   companion object {
+    private const val APP_FLAGS =
+      GET_META_DATA or MATCH_DISABLED_COMPONENTS or MATCH_UNINSTALLED_PACKAGES
+
     @JvmStatic
     private fun containsIgnoreCase(str: String?, searchStr: String?): Boolean {
       if (str == null || searchStr == null) return false

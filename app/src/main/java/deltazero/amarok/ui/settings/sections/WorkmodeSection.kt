@@ -20,7 +20,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +38,7 @@ import deltazero.amarok.R
 import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.filehider.FileHiderMode
 import deltazero.amarok.ui.settings.PreferenceGroupHeader
+import deltazero.amarok.ui.settings.SettingsCardSegment
 import deltazero.amarok.ui.settings.SettingsSectionPreview
 import deltazero.amarok.ui.settings.WorkmodeActions
 import deltazero.amarok.ui.settings.WorkmodeSettingsState
@@ -213,8 +213,9 @@ private fun FileHiderCard(
     fileHiderModes.find { it.mode == state.fileHiderMode }?.descResId
       ?: R.string.filehider_none_description
   val fileCardAlpha = if (isHidden) 0.38f else 1f
+  val showOptions = state.fileHiderMode == FileHiderMode.OBFUSCATE
 
-  Card(
+  Column(
     modifier =
       Modifier.fillMaxWidth()
         .padding(horizontal = 16.dp, vertical = 4.dp)
@@ -225,63 +226,66 @@ private fun FileHiderCard(
             }
           else Modifier
         ),
-    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
   ) {
-    Column(modifier = Modifier.padding(16.dp).alpha(fileCardAlpha)) {
-      Text(
-        text = stringResource(R.string.switch_file_hider),
-        style = MaterialTheme.typography.titleSmall,
-      )
-      Spacer(Modifier.height(8.dp))
-      FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        fileHiderModes.forEach { option ->
-          val isSelected = state.fileHiderMode == option.mode
-          val isFailed = isSelected && state.fileHiderErrorResId != 0
-          FilterChip(
-            selected = isSelected,
-            enabled = !isHidden,
-            onClick = { setFileHiderMode(if (isSelected) FileHiderMode.NONE else option.mode) },
-            label = { Text(stringResource(option.nameResId)) },
-            colors =
-              if (isFailed)
-                FilterChipDefaults.filterChipColors(
-                  selectedContainerColor = MaterialTheme.colorScheme.errorContainer,
-                  selectedLabelColor = MaterialTheme.colorScheme.onErrorContainer,
-                )
-              else FilterChipDefaults.filterChipColors(),
-            border =
-              if (isFailed)
-                FilterChipDefaults.filterChipBorder(
-                  enabled = true,
-                  selected = true,
-                  borderColor = MaterialTheme.colorScheme.error,
-                  selectedBorderColor = MaterialTheme.colorScheme.error,
-                  selectedBorderWidth = 1.dp,
-                )
-              else FilterChipDefaults.filterChipBorder(enabled = true, selected = false),
+    SettingsCardSegment(index = 0, count = if (showOptions) 2 else 1) {
+      Column(modifier = Modifier.padding(16.dp).alpha(fileCardAlpha)) {
+        Text(
+          text = stringResource(R.string.switch_file_hider),
+          style = MaterialTheme.typography.titleSmall,
+        )
+        Spacer(Modifier.height(8.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          fileHiderModes.forEach { option ->
+            val isSelected = state.fileHiderMode == option.mode
+            val isFailed = isSelected && state.fileHiderErrorResId != 0
+            FilterChip(
+              selected = isSelected,
+              enabled = !isHidden,
+              onClick = { setFileHiderMode(if (isSelected) FileHiderMode.NONE else option.mode) },
+              label = { Text(stringResource(option.nameResId)) },
+              colors =
+                if (isFailed)
+                  FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.errorContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onErrorContainer,
+                  )
+                else FilterChipDefaults.filterChipColors(),
+              border =
+                if (isFailed)
+                  FilterChipDefaults.filterChipBorder(
+                    enabled = true,
+                    selected = true,
+                    borderColor = MaterialTheme.colorScheme.error,
+                    selectedBorderColor = MaterialTheme.colorScheme.error,
+                    selectedBorderWidth = 1.dp,
+                  )
+                else FilterChipDefaults.filterChipBorder(enabled = true, selected = false),
+            )
+          }
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+          text = stringResource(selectedFileDesc),
+          style = MaterialTheme.typography.bodySmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (state.fileHiderErrorResId != 0) {
+          Text(
+            text = stringResource(state.fileHiderErrorResId),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.padding(top = 4.dp),
           )
         }
       }
-      Spacer(Modifier.height(4.dp))
-      Text(
-        text = stringResource(selectedFileDesc),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-      )
-      if (state.fileHiderErrorResId != 0) {
-        Text(
-          text = stringResource(state.fileHiderErrorResId),
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.error,
-          modifier = Modifier.padding(top = 4.dp),
-        )
-      }
-
-      AnimatedVisibility(visible = state.fileHiderMode == FileHiderMode.OBFUSCATE) {
+    }
+    AnimatedVisibility(visible = showOptions) {
+      SettingsCardSegment(index = 1, count = 2) {
         ObfuscationOptions(
           obfuscateLevel = state.obfuscateLevel,
           isHidden = isHidden,
           setObfuscateLevel = setObfuscateLevel,
+          modifier = Modifier.padding(16.dp).alpha(fileCardAlpha),
         )
       }
     }
@@ -293,13 +297,11 @@ private fun ObfuscationOptions(
   obfuscateLevel: Int,
   isHidden: Boolean,
   setObfuscateLevel: (Int) -> Unit,
+  modifier: Modifier,
 ) {
   val level = obfuscateLevels.firstOrNull { it.level == obfuscateLevel } ?: obfuscateLevels.first()
 
-  Column {
-    Spacer(Modifier.height(16.dp))
-    HorizontalDivider()
-    Spacer(Modifier.height(16.dp))
+  Column(modifier) {
     Text(
       text = stringResource(R.string.obfuscation_options),
       style = MaterialTheme.typography.titleSmall,

@@ -75,6 +75,8 @@
     <string name="quick_hide_notification_title">快速隱藏</string>
     <string name="invalid_action">不明的動作：%s</string>
     <string name="password">密碼</string>
+    <string name="show_password">顯示密碼</string>
+    <string name="hide_password">隱藏密碼</string>
     <string name="unlock_required">需要解鎖</string>
     <string name="app_lock">應用鎖</string>
     <string name="app_lock_description">打開 Amarok 時需輸入密碼解鎖。</string>
@@ -157,6 +159,7 @@
     <string name="force_unhide_confirm_msg"><b>這項操作可能會損毀檔案。</b>請僅在「取消隱藏」無效時使用。\n\n要復原進行中的隱藏操作，並嘗試取消隱藏所有由 Amarok 管理的項目嗎？</string>
     <string name="participate_translation">協助翻譯 Amarok</string>
     <string name="disguise_description">將 Amarok 偽裝成日曆應用程式。</string>
+    <string name="disguise_dialog_message">主畫面上的 Amarok 圖示將變成日曆圖示。點選後，你會看到一個偽裝的日曆。\n\n<b>長按日曆頂端的年份</b>即可開啟 Amarok。</string>
     <string name="close_disguise_spotlight_tip">長按年份即可開啟 Amarok。</string>
     <string name="filehider_obfuscate_description">變更檔名來偽裝檔案，也可以一併變更檔案內容。無須 Root 權限。</string>
     <string name="filehider_nomedia_description">新增 .nomedia 檔案，讓相簿應用程式略過這個資料夾。檔案仍可在檔案管理員中看到。無須 Root 權限。</string>

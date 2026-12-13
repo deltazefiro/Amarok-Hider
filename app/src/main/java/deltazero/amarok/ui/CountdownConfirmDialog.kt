@@ -3,6 +3,7 @@ package deltazero.amarok.ui
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import deltazero.amarok.R
@@ -11,6 +12,7 @@ class CountdownConfirmDialog private constructor(builder: Builder) {
   private val context: Context = builder.context
   private val title: String = builder.title
   private val message: String = builder.message
+  private val contentLayout = builder.contentLayout
   private val countdownSeconds: Int = builder.countdownSeconds
   private val onConfirmAction: Runnable? = builder.onConfirmAction
   private val onCancelAction: Runnable? = builder.onCancelAction
@@ -18,7 +20,8 @@ class CountdownConfirmDialog private constructor(builder: Builder) {
   fun show() {
     val dialogBuilder = MaterialAlertDialogBuilder(context)
     dialogBuilder.setTitle(title)
-    dialogBuilder.setMessage(message)
+    if (contentLayout != null) dialogBuilder.setView(contentLayout)
+    else dialogBuilder.setMessage(message)
 
     // Positive button (initially disabled)
     dialogBuilder.setPositiveButton(android.R.string.ok) { _, _ -> onConfirmAction?.run() }
@@ -68,6 +71,7 @@ class CountdownConfirmDialog private constructor(builder: Builder) {
   class Builder internal constructor(internal val context: Context) {
     internal var title: String = ""
     internal var message: String = ""
+    @LayoutRes internal var contentLayout: Int? = null
     internal var countdownSeconds: Int = 5
     internal var onConfirmAction: Runnable? = null
     internal var onCancelAction: Runnable? = null
@@ -89,6 +93,11 @@ class CountdownConfirmDialog private constructor(builder: Builder) {
 
     fun setMessage(messageResId: Int): Builder {
       message = context.getString(messageResId)
+      return this
+    }
+
+    fun setContentLayout(@LayoutRes layout: Int): Builder {
+      contentLayout = layout
       return this
     }
 

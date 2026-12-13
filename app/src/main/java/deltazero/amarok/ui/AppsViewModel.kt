@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
@@ -35,20 +36,18 @@ constructor(
     combine(packages, hiderStateRepo.managedApps) { snapshot, managed ->
         if (snapshot == null) return@combine null
         val matches = snapshot.apps.filter { it.packageName() in managed }
-        // The picker can select a newly installed app missing from the last package query.
+        // Show placeholders rather than an empty grid while resolving a new selection.
         if (matches.isEmpty() && !snapshot.managed.containsAll(managed)) null else matches
       }
       .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
   val appStates = Hider.appStates
 
-  suspend fun loadManagedApps() {
-    val apps =
-      withContext(Dispatchers.IO) {
-        appInfoUtil.refresh()
-        appInfoUtil.getFilteredApps(null, true, true)
-      }
-    packages.value = PackageSnapshot(apps, hiderStateRepo.managedApps.value)
+  suspend fun observeManagedApps() {
+    hiderStateRepo.managedApps.collectLatest { managed ->
+      val apps = withContext(Dispatchers.IO) { appInfoUtil.resolveManagedApps(managed) }
+      packages.value = PackageSnapshot(apps, managed)
+    }
   }
 
   fun hideApp(pkgName: String) {

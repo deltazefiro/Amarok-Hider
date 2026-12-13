@@ -169,6 +169,8 @@
     <string name="quick_hide_notification_content">Tap to hide all items.</string>
     <string name="invalid_action">Unknown action: %s</string>
     <string name="password">Password</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
     <string name="unlock">Unlock</string>
     <string name="unlock_required">Unlock required</string>
     <string name="password_incorrect">Incorrect password. Try again.</string>
@@ -212,6 +214,7 @@
     <string name="app_name_calendar">Calendar</string>
     <string name="disguise">Calendar disguise</string>
     <string name="disguise_description">Disguise Amarok as a calendar app.</string>
+    <string name="disguise_dialog_message">A calendar icon will replace Amarok’s icon in your launcher. Tapping it opens a fake calendar.\n\nTo open Amarok, <b>touch and hold the year</b> at the top of the calendar.</string>
     <string name="hide_amarok_icon">Hide Amarok’s icon</string>
     <string name="hide_amarok_icon_description">Remove Amarok from the launcher. Dial %1$s to open it.</string>
     <string name="disable_security_when_unhidden">Skip lock when items are visible</string>

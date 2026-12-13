@@ -2,6 +2,7 @@ package deltazero.amarok.ui.settings
 
 import android.content.res.Configuration
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -20,6 +21,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import deltazero.amarok.ui.clipGroupedItem
 
 internal fun prefIcon(@DrawableRes id: Int): @Composable () -> Unit =
   @Composable {
@@ -28,6 +30,18 @@ internal fun prefIcon(@DrawableRes id: Int): @Composable () -> Unit =
 
 internal fun prefIcon(imageVector: ImageVector): @Composable () -> Unit =
   @Composable { Icon(imageVector, contentDescription = null, modifier = Modifier.fillMaxSize()) }
+
+@Composable
+internal fun SettingsCardSegment(index: Int, count: Int, content: @Composable () -> Unit) {
+  Column(
+    Modifier.fillMaxWidth()
+      .padding(top = if (index == 0) 0.dp else 2.dp)
+      .clipGroupedItem(index, count)
+      .background(MaterialTheme.colorScheme.surfaceContainer)
+  ) {
+    content()
+  }
+}
 
 // Category section header
 @Composable

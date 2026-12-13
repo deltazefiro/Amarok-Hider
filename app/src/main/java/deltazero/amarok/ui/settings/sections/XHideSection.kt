@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -14,10 +15,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -36,6 +34,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import deltazero.amarok.R
 import deltazero.amarok.ui.settings.PreferenceGroupHeader
+import deltazero.amarok.ui.settings.SettingsCardSegment
 import deltazero.amarok.ui.settings.SettingsSectionPreview
 import deltazero.amarok.ui.settings.XHideActions
 import deltazero.amarok.ui.settings.XHideSettingsState
@@ -52,15 +51,13 @@ internal fun XHideSection(state: XHideSettingsState, actions: XHideActions) {
     color = MaterialTheme.colorScheme.onSurfaceVariant,
     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
   )
-  Card(
-    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-  ) {
-    Column {
+  val active = state.status is XHideStatus.Active
+  Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+    SettingsCardSegment(index = 0, count = if (active) 2 else 1) {
       ModuleStatusTile(status = state.status, modifier = Modifier.padding(16.dp))
-
-      if (state.status is XHideStatus.Active) {
-        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+    }
+    if (active) {
+      SettingsCardSegment(index = 1, count = 2) {
         XHideSwitchRow(
           title = stringResource(R.string.enable_x_hide),
           summary = stringResource(R.string.enable_x_hide_summary),
@@ -75,6 +72,7 @@ internal fun XHideSection(state: XHideSettingsState, actions: XHideActions) {
           enabled = state.enabled,
           onCheckedChange = actions.setDisableOnlyWithXHide,
         )
+        Spacer(Modifier.height(8.dp))
       }
     }
   }
