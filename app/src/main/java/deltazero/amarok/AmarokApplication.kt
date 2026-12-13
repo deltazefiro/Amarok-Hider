@@ -55,15 +55,15 @@ class AmarokApplication : Application() {
       EntryPointAccessors.fromApplication(this, RepositoryEntryPoint::class.java)
     settingsRepo = repositoryEntryPoint.settingsRepository()
     hiderStateRepo = repositoryEntryPoint.hiderStateRepository()
-    Hider.install(repositoryEntryPoint.hiderController())
 
     // Block until DataStore has loaded from disk, so that all synchronous .value reads below
     // return actual persisted data rather than defaults.
     runBlocking(Dispatchers.IO) {
-      settingsRepo.awaitLoaded()
-      hiderStateRepo.awaitLoaded()
+      launch { settingsRepo.load() }
+      hiderStateRepo.load()
     }
 
+    Hider.install(repositoryEntryPoint.hiderController())
     Hider.init(this)
     repositoryEntryPoint.quickHideController().init()
     QSTileService.init(applicationContext)

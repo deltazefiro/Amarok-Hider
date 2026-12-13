@@ -83,11 +83,9 @@ data class QuickHideSettingsState(
 
 data class AutomationSettingsState(
   val shellCommands: List<ShellCommand> = emptyList(),
-  val intentApi: IntentApiSettings = IntentApiSettings(),
+  val intentApi: IntentApiSettings = IntentApiSettings(enabled = false),
 ) {
-  constructor(
-    settings: SettingsSnapshot
-  ) : this(settings.shellCommands, settings.intentApi ?: IntentApiSettings())
+  constructor(settings: SettingsSnapshot) : this(settings.shellCommands, settings.intentApi)
 }
 
 data class AppearanceSettingsState(

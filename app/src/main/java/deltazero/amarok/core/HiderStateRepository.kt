@@ -12,7 +12,6 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -31,35 +30,31 @@ class HiderStateRepository @Inject constructor(@ApplicationContext context: Cont
   private val dataStore = context.applicationContext.hiderStateDataStore
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-  val managedApps: StateFlow<Set<String>> =
-    dataStore.data
-      .map { prefs -> prefs[Keys.MANAGED_APPS] ?: emptySet() }
-      .stateIn(scope, SharingStarted.Eagerly, emptySet())
+  lateinit var managedApps: StateFlow<Set<String>>
+    private set
 
-  val managedFolders: StateFlow<Set<String>> =
-    dataStore.data
-      .map { prefs -> prefs[Keys.MANAGED_FOLDERS] ?: emptySet() }
-      .stateIn(scope, SharingStarted.Eagerly, emptySet())
+  lateinit var managedFolders: StateFlow<Set<String>>
+    private set
 
-  val hiddenApps: StateFlow<Set<String>> =
-    dataStore.data
-      .map { prefs ->
-        val managed = prefs[Keys.MANAGED_APPS] ?: emptySet()
-        (prefs[Keys.HIDDEN_APPS] ?: emptySet()).intersect(managed)
-      }
-      .stateIn(scope, SharingStarted.Eagerly, emptySet())
+  lateinit var hiddenApps: StateFlow<Set<String>>
+    private set
 
-  val hiddenFolders: StateFlow<Set<String>> =
-    dataStore.data
-      .map { prefs ->
-        val managed = prefs[Keys.MANAGED_FOLDERS] ?: emptySet()
-        (prefs[Keys.HIDDEN_FOLDERS] ?: emptySet()).intersect(managed)
-      }
-      .stateIn(scope, SharingStarted.Eagerly, emptySet())
+  lateinit var hiddenFolders: StateFlow<Set<String>>
+    private set
 
-  // Called once at startup to ensure disk data is loaded before synchronous callers use .value.
-  suspend fun awaitLoaded() {
-    dataStore.data.first()
+  // Hider reads all four values synchronously when deciding how to handle a cold-start toggle.
+  suspend fun load() {
+    val prefs = dataStore.data.stateIn(scope)
+    managedApps = prefs.map { it[Keys.MANAGED_APPS].orEmpty() }.stateIn(scope)
+    managedFolders = prefs.map { it[Keys.MANAGED_FOLDERS].orEmpty() }.stateIn(scope)
+    hiddenApps =
+      prefs
+        .map { it[Keys.HIDDEN_APPS].orEmpty().intersect(it[Keys.MANAGED_APPS].orEmpty()) }
+        .stateIn(scope)
+    hiddenFolders =
+      prefs
+        .map { it[Keys.HIDDEN_FOLDERS].orEmpty().intersect(it[Keys.MANAGED_FOLDERS].orEmpty()) }
+        .stateIn(scope)
   }
 
   // Setters

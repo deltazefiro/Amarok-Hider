@@ -13,7 +13,7 @@ Amarok provides a quick hide API. You can trigger Amarok by sending Intent Broad
 :::
 
 :::warning
-The Amarok API cannot be triggered by an Implicit Intent. Please use an Explicit Intent broadcast, which means you must specify Amarok as the receiver of this broadcast. For more details, see [Android Developer Documentation](https://developer.android.com/guide/components/intents-filters#ExampleExplicit).
+Target the installed Amarok package (`-p` in copied ADB commands) or the `ActionReceiver` component (`-n` in the examples below). Untargeted broadcasts are not supported.
 :::
 
 You can use ADB or automation tools like MacroDroid to broadcast intents to trigger hidings. Here are some examples.
@@ -26,7 +26,9 @@ With **Require API key** off, any app can send requests. Turn it on to generate 
 
 **Reset key** invalidates the old key. Update your automations afterwards. Turning the API off preserves the key; turning off the key requirement removes it.
 
-Actions apply to all managed items. Amarok ignores requests during processing. Toggle hides everything if any item is visible and reveals everything otherwise. Revealing still requires unlocking when Amarok is locked. Shell commands only run for external requests if you allow them on the individual command.
+Actions apply to all managed items. Amarok ignores requests during processing. Toggle hides everything if any item is visible and reveals everything otherwise. Shell commands only run for external requests if you allow them on the individual command.
+
+Reveal follows Amarok’s app lock settings. With **Skip lock when items are visible** on, Reveal can show hidden items without an unlock prompt if any managed item is already visible.
 
 ## Shell (ADB)
 
@@ -40,8 +42,6 @@ adb shell am broadcast -a deltazero.amarok.HIDE -n ${APP_ID}/deltazero.amarok.re
 # Unhide
 adb shell am broadcast -a deltazero.amarok.UNHIDE -n ${APP_ID}/deltazero.amarok.receivers.ActionReceiver
 ```
-
-Revealing apps and files may require unlocking Amarok.
 
 ## MacroDroid
 

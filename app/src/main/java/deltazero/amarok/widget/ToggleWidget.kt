@@ -28,7 +28,12 @@ class ToggleWidget : AppWidgetProvider() {
   override fun onReceive(context: Context, intent: Intent) {
     super.onReceive(context, intent)
     if (ACTION_TOGGLE == intent.action) {
-      ActionReceiver.dispatch(context, ActionReceiver.ACTION_TOGGLE, externalIntent = intent)
+      ActionReceiver.dispatch(
+        context,
+        intent,
+        external = true,
+        action = ActionReceiver.ACTION_TOGGLE,
+      )
     }
   }
 

@@ -14,23 +14,10 @@ See [Hiding Management](overview.md#hiding-management) for how targets are selec
 
 ## ActionReceiver (Intent API)
 
-In **Settings → Automation → Intent API**, copy the ADB example for the installed build.
-The API defaults to enabled. Disabling it blocks external actions, including direct widget
-broadcasts, but not local taps. With **Require API key** enabled, send a string extra named
-`api_key`. Copied commands include the key; add `--es api_key YOUR_KEY` to the examples below.
-
-These examples target the FOSS alpha build. Other builds use the same actions but different
-package names after `-p`.
-
-```sh
-adb shell am broadcast -a deltazero.amarok.HIDE -p deltazero.amarok.alpha.foss
-adb shell am broadcast -a deltazero.amarok.UNHIDE -p deltazero.amarok.alpha.foss
-adb shell am broadcast -a deltazero.amarok.TOGGLE -p deltazero.amarok.alpha.foss
-```
-
-Toggle hides if anything is visible and reveals otherwise. Amarok ignores broadcasts while
-processing. Reveal (including via Toggle) goes through the normal unlock check. Broadcast
-delivery does not confirm that processing has finished.
+See the [Intent API guide](user/api.md) for setup and ADB examples. External requests must pass
+the API access check before they can trigger an action. Shell commands also require per-command
+opt-in for external requests. Local widget and notification taps bypass the API check.
+Broadcast delivery does not confirm completion.
 
 ## Shell commands
 
@@ -43,11 +30,15 @@ Multiple commands can share a trigger. Tap a command to edit it.
 - **State:** once when processing settles in a different state: Hidden (all), Partial (some),
   or Visible (none). Editing the managed list alone does not fire commands.
 
-Any app can send broadcasts. Only allow external broadcasts for commands you trust other apps
-to trigger. Commands run in the background with Amarok’s normal permissions. On rooted devices,
-you can use `su -c` subject to root manager approval.
+Enable external broadcasts only if you trust every app with API access to trigger the command.
+Commands run in the background with Amarok’s normal permissions. On rooted devices, you can
+use `su -c` subject to root manager approval.
 
 ## Dispatch and execution
+
+On cold start, `AmarokApplication` waits for settings and the managed and hidden sets for both
+apps and folders before initializing `Hider`. This lets the first broadcast use persisted values
+for the API check, Toggle direction and unlock check.
 
 The exported `ActionReceiver` and direct broadcasts to `ToggleWidget` are always external.
 Widget and notification taps use immutable PendingIntents to the nonexported

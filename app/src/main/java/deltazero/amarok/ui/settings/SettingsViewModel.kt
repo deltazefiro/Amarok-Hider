@@ -186,6 +186,8 @@ constructor(
   fun setIntentApiKeyRequired(required: Boolean) =
     viewModelScope.launch { settingsRepo.setIntentApiKeyRequired(required) }
 
+  fun resetIntentApiKey() = viewModelScope.launch { settingsRepo.resetIntentApiKey() }
+
   fun saveShellCommand(command: ShellCommand) =
     viewModelScope.launch { settingsRepo.saveShellCommand(command) }
 

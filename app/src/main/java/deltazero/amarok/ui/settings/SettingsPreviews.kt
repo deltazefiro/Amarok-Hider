@@ -90,6 +90,7 @@ internal val previewAutomationActions =
   AutomationActions(
     setIntentApiEnabled = {},
     setIntentApiKeyRequired = {},
+    resetIntentApiKey = {},
     saveShellCommand = {},
     deleteShellCommand = {},
   )

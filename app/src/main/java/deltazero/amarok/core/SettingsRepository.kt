@@ -20,13 +20,11 @@ import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-data class IntentApiSettings(val enabled: Boolean = false, val key: String? = null) {
+data class IntentApiSettings(val enabled: Boolean, val key: String? = null) {
   fun accepts(providedKey: String?): Boolean =
     enabled && (key == null || (key.isNotBlank() && key == providedKey))
 
@@ -67,7 +65,7 @@ data class SettingsSnapshot(
   val panicButtonLeftEdge: Boolean = false,
   val autoHide: Boolean = false,
   val autoHideDelay: Int = 0,
-  val intentApi: IntentApiSettings? = null,
+  val intentApi: IntentApiSettings = IntentApiSettings(enabled = true),
   val shellCommands: List<ShellCommand> = emptyList(),
   val dynamicColor: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
   val darkTheme: Int = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
@@ -91,16 +89,12 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
   private val dataStore = context.applicationContext.settingsDataStore
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-  val settings: StateFlow<SettingsSnapshot> =
-    dataStore.data
-      .map { prefs -> prefs.toSnapshot() }
-      .stateIn(scope, SharingStarted.Eagerly, SettingsSnapshot())
+  lateinit var settings: StateFlow<SettingsSnapshot>
+    private set
 
-  // Called once at startup to ensure disk data is loaded before synchronous callers use
-  // settings.value. Without this, callers would briefly see defaults.
-  suspend fun awaitLoaded() {
-    dataStore.data.first()
-    settings.first { it.intentApi != null }
+  // The suspending stateIn waits for the first persisted snapshot, never a placeholder.
+  suspend fun load() {
+    settings = dataStore.data.map { it.toSnapshot() }.stateIn(scope)
   }
 
   // Setters
@@ -190,9 +184,15 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
     dataStore.edit { it[Keys.INTENT_API_ENABLED] = enabled }
 
   suspend fun setIntentApiKeyRequired(required: Boolean) =
-    dataStore.edit {
-      if (required) it[Keys.INTENT_API_KEY] = UUID.randomUUID().toString()
-      else it.remove(Keys.INTENT_API_KEY)
+    dataStore.edit { prefs ->
+      if (!required) prefs.remove(Keys.INTENT_API_KEY)
+      else if (Keys.INTENT_API_KEY !in prefs)
+        prefs[Keys.INTENT_API_KEY] = UUID.randomUUID().toString()
+    }
+
+  suspend fun resetIntentApiKey() =
+    dataStore.edit { prefs ->
+      if (Keys.INTENT_API_KEY in prefs) prefs[Keys.INTENT_API_KEY] = UUID.randomUUID().toString()
     }
 
   suspend fun saveShellCommand(command: ShellCommand) {

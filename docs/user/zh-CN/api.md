@@ -13,7 +13,7 @@ Amarok 提供隐藏控制 API。您可以采用意图广播 (Intent Broadcast) �
 :::
 
 :::warning
-Amarok API 无法通过隐式意图（Implicit Intent）触发。请使用显式意图 (Explicit Intent) 广播，即您必须指定 Amarok 为此广播的接受者。详见 [Android 开发者文档](https://developer.android.com/guide/components/intents-filters#ExampleExplicit)。
+请指定已安装的 Amarok 包名（应用内复制的 ADB 命令使用 `-p`）或 `ActionReceiver` 组件（下方示例使用 `-n`）。不支持未指定目标的广播。
 :::
 
 您可以使用 ADB 或如 MacroDroid 之类的自动化工具广播意图以触发隐藏。下面是一些示例。
@@ -26,7 +26,9 @@ Amarok API 无法通过隐式意图（Implicit Intent）触发。请使用显式
 
 **重置密钥**后，旧密钥立即失效，请更新自动化任务。关闭 Intent API 会保留密钥，关闭密钥验证则会删除密钥。
 
-广播作用于所有受管理的项目。操作进行中，Amarok 会忽略新请求。切换时，只要有项目可见就会全部隐藏，否则会全部取消隐藏。若 Amarok 已锁定，取消隐藏前仍需解锁。外部请求只能触发单独允许外部广播的 Shell 命令。
+广播作用于所有受管理的项目。操作进行中，Amarok 会忽略新请求。切换时，只要有项目可见就会全部隐藏，否则会全部取消隐藏。外部请求只能触发单独允许外部广播的 Shell 命令。
+
+取消隐藏时，Amarok 会遵循应用锁设置。若已开启**非隐藏时停用安全措施**，只要有一个受管理的项目可见，就能在无需解锁的情况下取消隐藏其他项目。
 
 ## Shell (ADB)
 
@@ -40,8 +42,6 @@ adb shell am broadcast -a deltazero.amarok.HIDE -n ${APP_ID}/deltazero.amarok.re
 # 取消隐藏
 adb shell am broadcast -a deltazero.amarok.UNHIDE -n ${APP_ID}/deltazero.amarok.receivers.ActionReceiver
 ```
-
-取消隐藏时可能需要解锁 Amarok。
 
 ## MacroDroid
 

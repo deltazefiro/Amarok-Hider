@@ -15,7 +15,7 @@ import deltazero.amarok.utils.SecurityUtil
 
 class ActionReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
-    dispatch(context, intent.action, externalIntent = intent)
+    dispatch(context, intent, external = true)
   }
 
   companion object {
@@ -24,19 +24,26 @@ class ActionReceiver : BroadcastReceiver() {
     const val ACTION_TOGGLE = "deltazero.amarok.TOGGLE"
 
     const val EXTRA_API_KEY = "api_key"
+    private val actions = setOf(ACTION_HIDE, ACTION_UNHIDE, ACTION_TOGGLE)
 
-    internal fun dispatch(context: Context, action: String?, externalIntent: Intent?) {
-      if (action !in setOf(ACTION_HIDE, ACTION_UNHIDE, ACTION_TOGGLE)) {
+    internal fun dispatch(
+      context: Context,
+      intent: Intent,
+      external: Boolean,
+      action: String? = intent.action,
+    ) {
+      if (action !in actions) {
         Log.w("ActionReceiver", "Invalid action: $action")
         val message = context.getString(R.string.invalid_action, action)
         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         return
       }
 
-      val external = externalIntent != null
-      if (externalIntent != null) {
-        val api = settingsRepo(context).settings.value.intentApi ?: return
-        if (!api.accepts(externalIntent.getStringExtra(EXTRA_API_KEY))) return
+      val repo = settingsRepo(context)
+      if (
+        external && !repo.settings.value.intentApi.accepts(intent.getStringExtra(EXTRA_API_KEY))
+      ) {
+        return
       }
 
       val state = Hider.getState()
@@ -48,7 +55,7 @@ class ActionReceiver : BroadcastReceiver() {
       val hide = action == ACTION_HIDE || (action == ACTION_TOGGLE && state == Hider.State.VISIBLE)
       if (hide) {
         Hider.processAll(context, Hider.Action.HIDE, external = external)
-      } else if (SecurityUtil.isUnlockRequired(settingsRepo(context))) {
+      } else if (SecurityUtil.isUnlockRequired(repo)) {
         SecurityAuthForQSActivity.start(context, external)
       } else {
         Hider.processAll(context, Hider.Action.UNHIDE, external = external)
@@ -66,7 +73,7 @@ class ActionReceiver : BroadcastReceiver() {
 
 class LocalActionReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
-    ActionReceiver.dispatch(context, intent.action, externalIntent = null)
+    ActionReceiver.dispatch(context, intent, external = false)
   }
 
   companion object {

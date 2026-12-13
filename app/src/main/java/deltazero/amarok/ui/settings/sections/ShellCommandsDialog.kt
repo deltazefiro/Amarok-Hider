@@ -24,6 +24,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
@@ -53,6 +54,12 @@ import deltazero.amarok.core.ShellCommand
 import deltazero.amarok.ui.settings.AutomationActions
 import java.util.UUID
 
+private enum class CommandDialog {
+  ADD,
+  EDIT,
+  DELETE,
+}
+
 @Composable
 internal fun ShellCommandsDialog(
   commands: List<ShellCommand>,
@@ -60,47 +67,21 @@ internal fun ShellCommandsDialog(
   onDismiss: () -> Unit,
 ) {
   val listState = rememberLazyListState()
-  var adding by rememberSaveable { mutableStateOf(false) }
-  var editId by rememberSaveable { mutableStateOf<String?>(null) }
-  var deleteId by rememberSaveable { mutableStateOf<String?>(null) }
-  val editing = commands.find { it.id == editId }
-  val deleting = commands.find { it.id == deleteId }
+  var dialog by rememberSaveable { mutableStateOf<CommandDialog?>(null) }
+  var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
+  val selected = selectedId?.let { id -> commands.find { it.id == id } }
 
-  if (adding || editing != null) {
-    CommandEditorDialog(
-      existing = editing,
-      onSave = actions.saveShellCommand,
-      onDismiss = {
-        adding = false
-        editId = null
-      },
-    )
-    return
+  fun closeDialog() {
+    dialog = null
+    selectedId = null
   }
 
-  if (deleting != null) {
-    AlertDialog(
-      onDismissRequest = { deleteId = null },
-      title = { Text(stringResource(R.string.command_delete_confirm)) },
-      text = {
-        Column(Modifier.verticalScroll(rememberScrollState())) {
-          CommandSummary(deleting)
-        }
-      },
-      confirmButton = {
-        TextButton(
-          onClick = {
-            actions.deleteShellCommand(deleting.id)
-            deleteId = null
-          }
-        ) {
-          Text(stringResource(R.string.command_delete), color = MaterialTheme.colorScheme.error)
-        }
-      },
-      dismissButton = {
-        TextButton(onClick = { deleteId = null }) { Text(stringResource(R.string.cancel)) }
-      },
-    )
+  if (dialog == CommandDialog.ADD || (dialog == CommandDialog.EDIT && selected != null)) {
+    CommandEditorDialog(selected, actions.saveShellCommand, ::closeDialog)
+    return
+  }
+  if (dialog == CommandDialog.DELETE && selected != null) {
+    DeleteCommandDialog(selected, actions.deleteShellCommand, ::closeDialog)
     return
   }
 
@@ -110,57 +91,27 @@ internal fun ShellCommandsDialog(
     text = {
       LazyColumn(state = listState, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (commands.isEmpty()) {
-          item {
-            Column(
-              modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-              horizontalAlignment = Alignment.CenterHorizontally,
-              verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-              Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.primaryContainer,
-              ) {
-                Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
-                  Icon(Icons.Outlined.Terminal, contentDescription = null)
-                }
-              }
-              Text(
-                stringResource(R.string.shell_commands_empty),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-              )
-              Text(stringResource(R.string.shell_commands_description), textAlign = TextAlign.Center)
-            }
-          }
+          item { EmptyCommands() }
         } else {
           item { Text(stringResource(R.string.shell_commands_help)) }
           items(commands, key = { it.id }) { command ->
-            Surface(
-              onClick = { editId = command.id },
-              shape = MaterialTheme.shapes.medium,
-              color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            ) {
-              Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 2.dp),
-                verticalAlignment = Alignment.CenterVertically,
-              ) {
-                CommandSummary(command, Modifier.weight(1f).padding(vertical = 12.dp), maxLines = 2)
-                IconButton(onClick = { deleteId = command.id }) {
-                  Icon(
-                    Icons.Outlined.Delete,
-                    contentDescription = stringResource(R.string.command_delete),
-                    modifier = Modifier.size(18.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                  )
-                }
-              }
-            }
+            CommandCard(
+              command,
+              onEdit = {
+                selectedId = command.id
+                dialog = CommandDialog.EDIT
+              },
+              onDelete = {
+                selectedId = command.id
+                dialog = CommandDialog.DELETE
+              },
+            )
           }
         }
       }
     },
     confirmButton = {
-      Button(onClick = { adding = true }) {
+      Button(onClick = { dialog = CommandDialog.ADD }) {
         Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
         Text(stringResource(R.string.command_add))
@@ -173,7 +124,83 @@ internal fun ShellCommandsDialog(
 }
 
 @Composable
-private fun CommandSummary(command: ShellCommand, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
+private fun EmptyCommands() {
+  Column(
+    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(8.dp),
+  ) {
+    Surface(
+      shape = MaterialTheme.shapes.large,
+      color = MaterialTheme.colorScheme.primaryContainer,
+    ) {
+      Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
+        Icon(Icons.Outlined.Terminal, contentDescription = null)
+      }
+    }
+    Text(
+      stringResource(R.string.shell_commands_empty),
+      style = MaterialTheme.typography.titleMedium,
+      color = MaterialTheme.colorScheme.onSurface,
+    )
+    Text(stringResource(R.string.shell_commands_description), textAlign = TextAlign.Center)
+  }
+}
+
+@Composable
+private fun CommandCard(command: ShellCommand, onEdit: () -> Unit, onDelete: () -> Unit) {
+  Surface(
+    onClick = onEdit,
+    shape = MaterialTheme.shapes.medium,
+    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 2.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      CommandSummary(command, Modifier.weight(1f).padding(vertical = 12.dp), maxLines = 2)
+      IconButton(onClick = onDelete) {
+        Icon(
+          Icons.Outlined.Delete,
+          contentDescription = stringResource(R.string.command_delete),
+          modifier = Modifier.size(18.dp),
+          tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun DeleteCommandDialog(
+  command: ShellCommand,
+  onDelete: (String) -> Unit,
+  onDismiss: () -> Unit,
+) {
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(stringResource(R.string.command_delete_confirm)) },
+    text = { Column(Modifier.verticalScroll(rememberScrollState())) { CommandSummary(command) } },
+    confirmButton = {
+      TextButton(
+        onClick = {
+          onDelete(command.id)
+          onDismiss()
+        }
+      ) {
+        Text(stringResource(R.string.command_delete), color = MaterialTheme.colorScheme.error)
+      }
+    },
+    dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+  )
+}
+
+@Composable
+private fun CommandSummary(
+  command: ShellCommand,
+  modifier: Modifier = Modifier,
+  maxLines: Int = Int.MAX_VALUE,
+) {
   Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
     Text(
       stringResource(command.trigger.label()),
@@ -230,31 +257,11 @@ private fun CommandEditorDialog(
           minLines = 3,
           maxLines = 5,
         )
-        Text(stringResource(R.string.command_permissions), style = MaterialTheme.typography.bodySmall)
-        Surface(
-          shape = MaterialTheme.shapes.medium,
-          color = if (allowExternal) MaterialTheme.colorScheme.errorContainer
-            else MaterialTheme.colorScheme.surfaceContainerHigh,
-        ) {
-          Column(
-            Modifier.toggleable(allowExternal, role = Role.Switch) { allowExternal = it }
-              .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-          ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-              Text(
-                stringResource(R.string.command_allow_external),
-                modifier = Modifier.weight(1f).padding(end = 8.dp),
-                style = MaterialTheme.typography.titleSmall,
-              )
-              Switch(checked = allowExternal, onCheckedChange = null)
-            }
-            Text(
-              stringResource(R.string.command_external_warning),
-              style = MaterialTheme.typography.bodySmall,
-            )
-          }
-        }
+        Text(
+          stringResource(R.string.command_permissions),
+          style = MaterialTheme.typography.bodySmall,
+        )
+        ExternalBroadcastSwitch(allowExternal) { allowExternal = it }
       }
     },
     confirmButton = {
@@ -273,6 +280,35 @@ private fun CommandEditorDialog(
   )
 }
 
+@Composable
+private fun ExternalBroadcastSwitch(allowExternal: Boolean, onChange: (Boolean) -> Unit) {
+  Surface(
+    shape = MaterialTheme.shapes.medium,
+    color =
+      if (allowExternal) MaterialTheme.colorScheme.errorContainer
+      else MaterialTheme.colorScheme.surfaceContainerHigh,
+  ) {
+    Column(
+      Modifier.toggleable(allowExternal, role = Role.Switch, onValueChange = onChange)
+        .padding(12.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+          stringResource(R.string.command_allow_external),
+          modifier = Modifier.weight(1f).padding(end = 8.dp),
+          style = MaterialTheme.typography.titleSmall,
+        )
+        Switch(checked = allowExternal, onCheckedChange = null)
+      }
+      Text(
+        stringResource(R.string.command_external_warning),
+        style = MaterialTheme.typography.bodySmall,
+      )
+    }
+  }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TriggerPicker(trigger: CommandTrigger, onSelect: (CommandTrigger) -> Unit) {
@@ -282,7 +318,8 @@ private fun TriggerPicker(trigger: CommandTrigger, onSelect: (CommandTrigger) ->
       value = stringResource(trigger.label()),
       onValueChange = {},
       readOnly = true,
-      modifier = Modifier.fillMaxWidth().menuAnchor(androidx.compose.material3.ExposedDropdownMenuAnchorType.PrimaryNotEditable),
+      modifier =
+        Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
       label = { Text(stringResource(R.string.command_trigger)) },
       textStyle = MaterialTheme.typography.bodyMedium,
       shape = MaterialTheme.shapes.medium,
@@ -295,7 +332,8 @@ private fun TriggerPicker(trigger: CommandTrigger, onSelect: (CommandTrigger) ->
             Text(
               stringResource(option.label()),
               style = MaterialTheme.typography.bodyMedium,
-              color = if (option == trigger) MaterialTheme.colorScheme.primary
+              color =
+                if (option == trigger) MaterialTheme.colorScheme.primary
                 else MaterialTheme.colorScheme.onSurface,
             )
           },
