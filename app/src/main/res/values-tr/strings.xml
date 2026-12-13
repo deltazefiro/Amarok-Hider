@@ -174,7 +174,7 @@
     <string name="filehider_chmod">Chmod Modu</string>
     <string name="display_root_apps">Kök erişimi (Root) ile alakalı uygulamaları göster</string>
     <string name="hide_amarok_icon">ikonu gizle</string>
-    <string name="hide_amarok_icon_description">Amarok\'u başlatıcıdan gizle. Amarok\'u geri açmak için *#*#262765#*#* numarasını ara.</string>
+    <string name="hide_amarok_icon_description">Amarok\'u başlatıcıdan gizle. Amarok\'u geri açmak için %1$s numarasını ara.</string>
     <string name="disable_security_when_unhidden">Gizli değilken güvenliği devre dışı bırak</string>
     <string name="disable_security_when_unhidden_description">Gizli değilken uygulama kilidi ve saklanmayı devre dışı bırak</string>
     <string name="disable_only_with_xhide">Sadece uygulamaları devre dışı bırak</string>

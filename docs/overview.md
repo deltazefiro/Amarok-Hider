@@ -96,7 +96,8 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 - The two password sheets share `PasswordSheet` for padding and the themed lock heading. Compose hosts (`MainActivity`, `SetPasswordFragment`, and `PasswordAuthFragment`) observe settings and pass `dynamicColor` to `AmarokTheme`. Changes update Compose immediately: enabled uses wallpaper colours on Android 12+, while disabled or unsupported uses Amarok's palette. View-based activity colours are applied at startup and still require a restart.
 - UI is implemented under `app/src/main/java/deltazero/amarok/ui/settings/`.
 - `SettingsRoute.kt` wires the screen to `SettingsViewModel`, platform callbacks, and update checks.
-- `SettingsScreen.kt` owns the scaffold and section ordering.
+- `SettingsScreen.kt` owns the scaffold and section ordering. In `SettingsComponents.kt`, switches and external-link indicators share a centered trailing slot. Dropdowns anchor to the row’s end, independent of tap position.
+- `PanicButtonColorDialog.kt` keeps hue, saturation, brightness and opacity local to the dialog. Presets preserve opacity. Only OK saves the previewed color.
 - `settings/sections/*.kt` holds one composable file per preference category.
 - `SettingsState.kt` groups `SettingsUiState` into section-specific sub-states; `SettingsActions.kt` mirrors that with section action bundles.
 - Business logic for settings is in `SettingsViewModel.kt`, which derives `SettingsUiState` from repository and `Hider` flows. Actions persist settings through repositories.
@@ -129,6 +130,12 @@ cold start is always locked/disguised. `unlock()` / `dismissDisguise()` clear th
 
 `SecurityUtil.onTrigger(trigger, settingsRepo)` calls `lockAndDisguise()` only when the trigger
 matches the configured `lockTrigger`. UI is the "Lock Amarok" dropdown in `PrivacySection`.
+
+### Hiding the launcher icon
+
+The test closes Amarok with `finishAndRemoveTask()`. Only background dialer launches without an existing task qualify: Android can queue a blocked launch in an existing task. The first resume must match within five seconds and not come from history.
+
+`DialerLaunchState` survives rotation during authentication. After unlock, `MainActivity` records verification in `noBackupFilesDir` and offers Settings on first success if hiding is off. Hiding requires separate ten-second confirmation. `SettingsViewModel` rechecks verification, saves hiding and clears disguise atomically, then disables both aliases.
 
 ## XHide (`docs/xhide.md`)
 

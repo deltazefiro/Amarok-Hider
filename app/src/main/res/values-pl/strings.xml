@@ -147,7 +147,7 @@
     <string name="filehider_obfuscate">Tryb zmiany</string>
     <string name="disguise_description">Ukryj aplikację jako kalendarz.</string>
     <string name="hide_amarok_icon">Ukryj ikonę</string>
-    <string name="hide_amarok_icon_description">Ukryj aplikację z ekranu startowego. Aby otworzyć wpisz: *#*#262765#*#*.</string>
+    <string name="hide_amarok_icon_description">Ukryj aplikację z ekranu startowego. Aby otworzyć wpisz: %1$s.</string>
     <string name="disable_security_when_unhidden">Wyłącz zabezpieczenia gdy pliki i aplikacje są odkryte</string>
     <string name="disable_security_when_unhidden_description">Wyłącz ukrycie oraz blokadę aplikacji gdy pliki i aplikacje są odkryte.</string>
     <string name="calendar_about">Kalendarz | przez @koramA</string>
@@ -192,5 +192,5 @@
     <string name="hide_from_recents_description">Ukryj z listy ostatnio używanych aplikacji.</string>
     <string name="confirm_with_countdown">Potwierdź (%1$ds)</string>
     <string name="hide_amarok_icon_dialog_title">Ukryj ikonę aplikacji</string>
-    <string name="hide_amarok_icon_dialog_message">Ukrywa aplikację na ekranie głównym. Wpisz *#*#262765#*#* (262765 odpowiada słowu \"amarok\" wpisywanemu na klawiatueze T9) aby uruchomić.</string>
+    <string name="hide_amarok_icon_dialog_message">Ukrywa aplikację na ekranie głównym. Wpisz %1$s (262765 odpowiada słowu \"amarok\" wpisywanemu na klawiatueze T9) aby uruchomić.</string>
 </resources>

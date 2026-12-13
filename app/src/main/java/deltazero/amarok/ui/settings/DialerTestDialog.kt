@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import deltazero.amarok.R
+import deltazero.amarok.receivers.DialerReceiver
 
 @Composable
 internal fun DialerTestDialog(onDismiss: () -> Unit, onCloseAmarok: () -> Unit) {
@@ -36,7 +37,7 @@ internal fun DialerTestDialog(onDismiss: () -> Unit, onCloseAmarok: () -> Unit) 
         DialerStep(2) {
           Text(stringResource(R.string.dialer_test_enter))
           Text(
-            text = "*#*#262765#*#*",
+            text = DialerReceiver.DIAL_SEQUENCE,
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
           )
@@ -51,9 +52,7 @@ internal fun DialerTestDialog(onDismiss: () -> Unit, onCloseAmarok: () -> Unit) 
     confirmButton = {
       TextButton(onClick = onCloseAmarok) { Text(stringResource(R.string.close_amarok)) }
     },
-    dismissButton = {
-      TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
-    },
+    dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
   )
 }
 

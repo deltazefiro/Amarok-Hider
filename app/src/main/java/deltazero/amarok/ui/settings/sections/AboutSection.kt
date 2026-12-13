@@ -1,9 +1,7 @@
 package deltazero.amarok.ui.settings.sections
 
 import android.app.Activity
-import android.content.Intent
 import android.content.res.Configuration
-import android.net.Uri
 import android.widget.Toast
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
@@ -25,6 +23,7 @@ import deltazero.amarok.R
 import deltazero.amarok.ui.settings.AboutActions
 import deltazero.amarok.ui.settings.AboutSettingsState
 import deltazero.amarok.ui.settings.ClickPreferenceItem
+import deltazero.amarok.ui.settings.ExternalLinkPreferenceItem
 import deltazero.amarok.ui.settings.PreferenceGroupHeader
 import deltazero.amarok.ui.settings.SettingsSectionPreview
 import deltazero.amarok.ui.settings.SwitchPreferenceItem
@@ -79,36 +78,23 @@ internal fun AboutSection(state: AboutSettingsState, actions: AboutActions) {
     icon = prefIcon(Icons.Outlined.SettingsBackupRestore),
     onClick = { showForceUnhideDialog = true },
   )
-  ClickPreferenceItem(
+  ExternalLinkPreferenceItem(
     title = stringResource(R.string.view_github_repo),
     summary = stringResource(R.string.view_github_repo_description),
     icon = prefIcon(Icons.Outlined.Code),
-    externalLink = true,
-    onClick = {
-      context.startActivity(
-        Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/deltazefiro/Amarok-Hider"))
-      )
-    },
+    url = "https://github.com/deltazefiro/Amarok-Hider",
   )
-  ClickPreferenceItem(
+  ExternalLinkPreferenceItem(
     title = stringResource(R.string.join_developer_channel),
     summary = stringResource(R.string.developer_channel_telegram),
     icon = prefIcon(R.drawable.ic_telegram),
-    externalLink = true,
-    onClick = {
-      context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/amarok_dev")))
-    },
+    url = "https://t.me/amarok_dev",
   )
-  ClickPreferenceItem(
+  ExternalLinkPreferenceItem(
     title = stringResource(R.string.usage),
     summary = stringResource(R.string.usage_description),
     icon = prefIcon(Icons.AutoMirrored.Outlined.HelpOutline),
-    externalLink = true,
-    onClick = {
-      context.startActivity(
-        Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(R.string.doc_url)))
-      )
-    },
+    url = stringResource(R.string.doc_url),
   )
 }
 

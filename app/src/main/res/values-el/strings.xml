@@ -175,7 +175,7 @@
     <string name="disable_security_when_unhidden">Απενεργοποίηση ασφάλειας όταν δεν είναι κρυμμένη</string>
     <string name="disable_security_when_unhidden_description">Απενεργοποίηση μεταμφίεσης και κλειδώματος εφαρμογών όταν δεν είναι κρυμμένα.</string>
     <string name="hide_amarok_icon">Απόκρυψη εικονιδίου</string>
-    <string name="hide_amarok_icon_description">Απόκρυψη του Amarok από τον εκκινητή. Πληκτρολογήστε *#*#262765#*#* για να ανοίξετε το Amarok.</string>
+    <string name="hide_amarok_icon_description">Απόκρυψη του Amarok από τον εκκινητή. Πληκτρολογήστε %1$s για να ανοίξετε το Amarok.</string>
     <string name="confirm_with_countdown">Επιβεβαίωση (%1$ds)</string>
     <string name="update_channel">Ενημέρωση καναλιού</string>
     <string name="update_channel_release">Σταθερές εκδόσεις</string>
@@ -188,5 +188,5 @@
     <string name="hide_from_recents">Απόκρυψη από τα Πρόσφατα</string>
     <string name="hide_from_recents_description">Απόκρυψη του Amarok από την οθόνη πρόσφατων εφαρμογών.</string>
     <string name="hide_amarok_icon_dialog_title">Απόκρυψη Εικονιδίου Amarok</string>
-    <string name="hide_amarok_icon_dialog_message">Αυτή η επιλογή θα αποκρύψει το Amarok από τον εκκινητή. Μπορείτε να καλέσετε *#*#262765#*#* (το 262765 γράφει \"amarok\" στο πληκτρολόγιο T9) για να αποκτήσετε ξανά πρόσβαση στο Amarok.</string>
+    <string name="hide_amarok_icon_dialog_message">Αυτή η επιλογή θα αποκρύψει το Amarok από τον εκκινητή. Μπορείτε να καλέσετε %1$s (το 262765 γράφει \"amarok\" στο πληκτρολόγιο T9) για να αποκτήσετε ξανά πρόσβαση στο Amarok.</string>
 </resources>

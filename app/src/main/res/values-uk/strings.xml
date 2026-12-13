@@ -183,7 +183,7 @@
     <string name="disable_security_when_unhidden_description">Вимкнути маскування та блокування програми, коли вона не прихована.</string>
     <string name="disable_only_with_xhide_description">Вимикайте лише програми та дозвольте XHide виключно займатися приховуванням. Це може зменшити затримку під час приховування.</string>
     <string name="hide_amarok_icon">Приховати значок</string>
-    <string name="hide_amarok_icon_description">Приховати Amarok від панелі запуску. Наберіть *#*#262765#*#*, щоб відкрити Amarok.</string>
+    <string name="hide_amarok_icon_description">Приховати Amarok від панелі запуску. Наберіть %1$s, щоб відкрити Amarok.</string>
     <string name="hide_from_recents">Приховати від нещодавніх</string>
     <string name="hide_from_recents_description">Приховати Amarok на екрані останніх програм.</string>
     <string name="update_channel">Оновити канал</string>
@@ -196,5 +196,5 @@
     <string name="update_check_failed">Не вдалося перевірити наявність оновлень</string>
     <string name="confirm_with_countdown">Підтвердити (%1$ds)</string>
     <string name="hide_amarok_icon_dialog_title">Приховати значок Amarok</string>
-    <string name="hide_amarok_icon_dialog_message">Ця опція приховає Amarok від панелі запуску. Ви можете набрати *#*#262765#*#* (262765 означає «amarok» на клавіатурі T9), щоб знову отримати доступ до Amarok.</string>
+    <string name="hide_amarok_icon_dialog_message">Ця опція приховає Amarok від панелі запуску. Ви можете набрати %1$s (262765 означає «amarok» на клавіатурі T9), щоб знову отримати доступ до Amarok.</string>
 </resources>

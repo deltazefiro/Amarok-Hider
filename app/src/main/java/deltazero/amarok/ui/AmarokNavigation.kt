@@ -32,6 +32,15 @@ object AmarokRoutes {
   const val APP_PICKER = "app_picker"
 }
 
+internal fun NavController.navigateToTab(tab: AmarokRoute) {
+  if (currentDestination?.route == tab.route) return
+  navigate(tab.route) {
+    popUpTo(graph.startDestinationId) { saveState = true }
+    launchSingleTop = true
+    restoreState = true
+  }
+}
+
 @Composable
 fun AmarokNavigationBar(navController: NavController) {
   val backStackEntry by navController.currentBackStackEntryAsState()
@@ -44,15 +53,7 @@ fun AmarokNavigationBar(navController: NavController) {
         label = { Text(stringResource(screen.labelRes)) },
         alwaysShowLabel = false,
         selected = currentRoute == screen.route,
-        onClick = {
-          if (currentRoute != screen.route) {
-            navController.navigate(screen.route) {
-              popUpTo(navController.graph.startDestinationId) { saveState = true }
-              launchSingleTop = true
-              restoreState = true
-            }
-          }
-        },
+        onClick = { navController.navigateToTab(screen) },
       )
     }
   }

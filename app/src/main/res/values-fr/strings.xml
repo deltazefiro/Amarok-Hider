@@ -179,7 +179,7 @@
     <string name="apphider_not_activated_title">Masquage de l\'application inactive</string>
     <string name="display_root_apps">Afficher les applications liées à root</string>
     <string name="hide_amarok_icon">Masquer icône</string>
-    <string name="hide_amarok_icon_description">Masquer Amarok du lanceur. Composer *#*#262765#*#* pour ouvrir Amarok.</string>
+    <string name="hide_amarok_icon_description">Masquer Amarok du lanceur. Composer %1$s pour ouvrir Amarok.</string>
     <string name="disable_security_when_unhidden">Désactiver sécurité lorsque démasquée</string>
     <string name="disable_security_when_unhidden_description">Désactiver déguisement et verrouillage de l’app lorsque non caché.</string>
     <string name="disable_only_with_xhide">Désactiver uniquement apps</string>
@@ -202,5 +202,5 @@
     <string name="hide_from_recents">Masquer dans Récents</string>
     <string name="hide_from_recents_description">Masquer Amarok de l’écran des applications récentes.</string>
     <string name="hide_amarok_icon_dialog_title">Masquer l’icône d\'Amarok</string>
-    <string name="hide_amarok_icon_dialog_message">Cette option cachera Amarok du lanceur. Vous pouvez composer *#*#262765##* (262765 épelle \"amarok\" sur le clavier T9) pour accéder à nouveau à Amarok.</string>
+    <string name="hide_amarok_icon_dialog_message">Cette option cachera Amarok du lanceur. Vous pouvez composer %1$s (262765 épelle \"amarok\" sur le clavier T9) pour accéder à nouveau à Amarok.</string>
 </resources>

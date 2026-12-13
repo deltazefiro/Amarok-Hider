@@ -1,8 +1,6 @@
 package deltazero.amarok.ui.settings.sections
 
-import android.content.Intent
 import android.content.res.Configuration
-import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,7 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -119,7 +117,8 @@ private fun TileAccent.colors(): TileColors =
 
 @Composable
 private fun ModuleStatusTile(status: XHideStatus, modifier: Modifier = Modifier) {
-  val context = LocalContext.current
+  val uriHandler = LocalUriHandler.current
+  val url = stringResource(R.string.xhide_download_url)
   val accent =
     when (status) {
       XHideStatus.NotInstalled -> TileAccent.NEUTRAL
@@ -181,13 +180,7 @@ private fun ModuleStatusTile(status: XHideStatus, modifier: Modifier = Modifier)
     Spacer(Modifier.width(12.dp))
     when {
       showDownload ->
-        FilledIconButton(
-          onClick = {
-            context.startActivity(
-              Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(R.string.xhide_download_url)))
-            )
-          }
-        ) {
+        FilledIconButton(onClick = { uriHandler.openUri(url) }) {
           Icon(
             imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
             contentDescription = stringResource(R.string.xhide_download),

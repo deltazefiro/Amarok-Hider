@@ -1,8 +1,6 @@
 package deltazero.amarok.ui.settings.sections
 
-import android.content.Intent
 import android.content.res.Configuration
-import android.net.Uri
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -33,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -127,7 +126,8 @@ internal fun WorkmodeSection(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AppHiderCard(state: WorkmodeSettingsState, setAppHiderMode: (AppHiderMode) -> Unit) {
-  val context = LocalContext.current
+  val uriHandler = LocalUriHandler.current
+  val url = stringResource(R.string.hideapp_doc_url)
   val selectedAppDesc =
     appHiderModes.find { it.mode == state.appHiderMode }?.descResId
       ?: R.string.apphider_none_description
@@ -187,13 +187,7 @@ private fun AppHiderCard(state: WorkmodeSettingsState, setAppHiderMode: (AppHide
             color = MaterialTheme.colorScheme.error,
             modifier = Modifier.weight(1f),
           )
-          IconButton(
-            onClick = {
-              context.startActivity(
-                Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(R.string.hideapp_doc_url)))
-              )
-            }
-          ) {
+          IconButton(onClick = { uriHandler.openUri(url) }) {
             Icon(
               imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
               contentDescription = stringResource(R.string.help),

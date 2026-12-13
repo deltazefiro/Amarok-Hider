@@ -47,11 +47,15 @@ open class AmarokActivity : AppCompatActivity() {
   }
 
   override fun onResume() {
-    if (SecurityUtil.isDisguiseNeeded(settingsRepo))
-      startActivity(Intent(this, CalendarActivity::class.java))
-    else if (SecurityUtil.isUnlockRequired(settingsRepo)) {
-      startActivity(Intent(this, SecurityAuthActivity::class.java))
-    }
     super.onResume()
+    when {
+      SecurityUtil.isDisguiseNeeded(settingsRepo) ->
+        startActivity(Intent(this, CalendarActivity::class.java))
+      SecurityUtil.isUnlockRequired(settingsRepo) ->
+        startActivity(Intent(this, SecurityAuthActivity::class.java))
+      else -> onUnlockedResume()
+    }
   }
+
+  protected open fun onUnlockedResume() {}
 }

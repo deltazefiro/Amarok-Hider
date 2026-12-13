@@ -1,8 +1,6 @@
 package deltazero.amarok.ui.settings.sections
 
-import android.content.Intent
 import android.content.res.Configuration
-import android.net.Uri
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.material.icons.Icons
@@ -20,8 +18,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import deltazero.amarok.R
 import deltazero.amarok.ui.settings.AppearanceActions
 import deltazero.amarok.ui.settings.AppearanceSettingsState
-import deltazero.amarok.ui.settings.ClickPreferenceItem
 import deltazero.amarok.ui.settings.DropdownPreferenceItem
+import deltazero.amarok.ui.settings.ExternalLinkPreferenceItem
 import deltazero.amarok.ui.settings.PreferenceGroupHeader
 import deltazero.amarok.ui.settings.SettingsSectionPreview
 import deltazero.amarok.ui.settings.SwitchPreferenceItem
@@ -67,16 +65,11 @@ internal fun AppearanceSection(state: AppearanceSettingsState, actions: Appearan
     showSelectedValue = false,
     onValueChange = { SwitchLocaleUtil.applyLocale(it) },
   )
-  ClickPreferenceItem(
+  ExternalLinkPreferenceItem(
     title = stringResource(R.string.participate_translation),
     summary = stringResource(R.string.participate_translation_description),
     icon = prefIcon(Icons.Outlined.Translate),
-    externalLink = true,
-    onClick = {
-      context.startActivity(
-        Intent(Intent.ACTION_VIEW, Uri.parse("https://hosted.weblate.org/engage/amarok-hider/"))
-      )
-    },
+    url = "https://hosted.weblate.org/engage/amarok-hider/",
   )
   SwitchPreferenceItem(
     title = stringResource(R.string.invert_tile_color),

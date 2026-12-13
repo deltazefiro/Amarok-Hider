@@ -45,11 +45,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import deltazero.amarok.R
+import deltazero.amarok.core.DEFAULT_PANIC_BUTTON_COLOR
 import kotlin.math.roundToInt
 
 private val presets =
   listOf(
-    Color(0xFFD1D1D1) to R.string.panic_color_default,
+    Color(DEFAULT_PANIC_BUTTON_COLOR) to R.string.panic_color_default,
     Color(0xFFEF6C65) to R.string.panic_color_coral,
     Color(0xFFF5B73B) to R.string.panic_color_amber,
     Color(0xFF41B99A) to R.string.panic_color_mint,
@@ -73,74 +74,98 @@ internal fun PanicButtonColorDialog(
   var brightness by rememberSaveable { mutableFloatStateOf(initial[2]) }
   var opacity by rememberSaveable { mutableFloatStateOf(Color(initialColor).alpha) }
   val color = Color.hsv(hue, saturation, brightness)
+  val previewColor = color.copy(alpha = opacity)
 
   AlertDialog(
     onDismissRequest = onDismiss,
     title = { Text(stringResource(R.string.panic_button_color)) },
     text = {
-      Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        PawPreview(color.copy(alpha = opacity))
-        Row(Modifier.fillMaxWidth()) {
-          presets.forEach { (preset, label) ->
-            val name = stringResource(label)
-            IconButton(
-              modifier = Modifier.weight(1f).semantics { contentDescription = name },
-              onClick = {
-                val values = hsv(preset.toArgb())
-                hue = values[0]
-                saturation = values[1]
-                brightness = values[2]
-              },
-            ) {
-              Box(Modifier.size(32.dp).background(preset, CircleShape), contentAlignment = Alignment.Center) {
-                if (color.toArgb() == preset.toArgb()) {
-                  Icon(
-                    Icons.Rounded.Check,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                    tint = if (preset.luminance() > 0.4f) Color.Black else Color.White,
-                  )
-                }
-              }
-            }
-          }
+      Column(
+        Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        PawPreview(previewColor)
+        ColorPresets(color) { preset ->
+          val (h, s, v) = hsv(preset.toArgb())
+          hue = h
+          saturation = s
+          brightness = v
         }
-        ColorSlider(stringResource(R.string.panic_color_hue), hue / 360f, spectrum, "${hue.roundToInt()}°") {
+        ColorSlider(
+          stringResource(R.string.panic_color_hue),
+          hue / 360f,
+          spectrum,
+          "${hue.roundToInt()}°",
+        ) {
           hue = it * 360f
         }
         ColorSlider(
           stringResource(R.string.panic_color_saturation),
           saturation,
           listOf(Color.hsv(hue, 0f, brightness), Color.hsv(hue, 1f, brightness)),
-        ) { saturation = it }
+        ) {
+          saturation = it
+        }
         ColorSlider(
           stringResource(R.string.panic_color_brightness),
           brightness,
           listOf(Color.Black, Color.hsv(hue, saturation, 1f)),
-        ) { brightness = it }
+        ) {
+          brightness = it
+        }
         ColorSlider(
           stringResource(R.string.panic_color_opacity),
           opacity,
           listOf(color.copy(alpha = 0f), color),
-        ) { opacity = it }
+        ) {
+          opacity = it
+        }
       }
     },
     confirmButton = {
-      TextButton(onClick = { onConfirm(color.copy(alpha = opacity).toArgb()) }) {
+      TextButton(onClick = { onConfirm(previewColor.toArgb()) }) {
         Text(stringResource(R.string.ok))
       }
     },
-    dismissButton = {
-      TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
-    },
+    dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
   )
+}
+
+@Composable
+private fun ColorPresets(selected: Color, onSelect: (Color) -> Unit) {
+  Row(Modifier.fillMaxWidth()) {
+    presets.forEach { (preset, label) ->
+      val name = stringResource(label)
+      IconButton(
+        modifier = Modifier.weight(1f).semantics { contentDescription = name },
+        onClick = { onSelect(preset) },
+      ) {
+        Box(
+          Modifier.size(32.dp).background(preset, CircleShape),
+          contentAlignment = Alignment.Center,
+        ) {
+          if (selected == preset) {
+            Icon(
+              Icons.Rounded.Check,
+              contentDescription = null,
+              modifier = Modifier.size(20.dp),
+              tint = if (preset.luminance() > 0.4f) Color.Black else Color.White,
+            )
+          }
+        }
+      }
+    }
+  }
 }
 
 @Composable
 private fun PawPreview(color: Color) {
   Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)) {
     for (background in listOf(Color(0xFFFAF9FC), Color(0xFF242329))) {
-      Box(Modifier.weight(1f).height(72.dp).background(background), contentAlignment = Alignment.Center) {
+      Box(
+        Modifier.weight(1f).height(72.dp).background(background),
+        contentAlignment = Alignment.Center,
+      ) {
         Icon(
           painterResource(R.drawable.ic_paw),
           contentDescription = null,
@@ -164,7 +189,11 @@ private fun ColorSlider(
   Column {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
       Text(label, style = MaterialTheme.typography.labelLarge)
-      Text(display, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+      Text(
+        display,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+      )
     }
     Slider(
       value = value,
@@ -174,11 +203,19 @@ private fun ColorSlider(
         Box(Modifier.size(24.dp).shadow(2.dp, CircleShape).border(3.dp, Color.White, CircleShape))
       },
       track = {
-        val stops = if (LocalLayoutDirection.current == LayoutDirection.Rtl) colors.reversed() else colors
+        val direction = LocalLayoutDirection.current
+        val gradient =
+          remember(colors, direction) {
+            Brush.horizontalGradient(
+              if (direction == LayoutDirection.Rtl) colors.reversed() else colors
+            )
+          }
         Box(
-          Modifier.fillMaxWidth().height(16.dp).clip(CircleShape)
+          Modifier.fillMaxWidth()
+            .height(16.dp)
+            .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-            .background(Brush.horizontalGradient(stops))
+            .background(gradient)
         )
       },
     )

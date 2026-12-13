@@ -1,6 +1,5 @@
 package deltazero.amarok.ui.settings
 
-import android.app.Activity
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.lifecycle.ViewModel
@@ -122,35 +121,29 @@ constructor(
   fun setLockTrigger(trigger: LockTrigger) =
     viewModelScope.launch { settingsRepo.setLockTrigger(trigger) }
 
-  fun setDisguise(enabled: Boolean, activity: Activity?) {
-    viewModelScope.launch {
-      settingsRepo.setDisguise(enabled)
-      settingsRepo.setDoShowQuitDisguiseInstruct(true)
-    }
+  fun setDisguise(enabled: Boolean) {
+    viewModelScope.launch { settingsRepo.setDisguise(enabled) }
     if (enabled) SecurityUtil.lockAndDisguise()
-    activity?.let {
-      LauncherIconController.setIconState(
-        it,
-        if (enabled) LauncherIconController.IconState.DISGUISED
-        else LauncherIconController.IconState.VISIBLE,
-      )
-    }
+    LauncherIconController.setIconState(
+      application,
+      if (enabled) LauncherIconController.IconState.DISGUISED
+      else LauncherIconController.IconState.VISIBLE,
+    )
   }
 
-  fun confirmHideIcon(activity: Activity) {
+  suspend fun isDialerVerified() = LauncherIconController.isDialerVerified(application)
+
+  fun confirmHideIcon() {
     viewModelScope.launch {
-      if (!LauncherIconController.isDialerVerified(application)) return@launch
-      settingsRepo.setDisguise(false)
+      if (!isDialerVerified()) return@launch
       settingsRepo.setHideAmarokIcon(true)
-      LauncherIconController.setIconState(activity, LauncherIconController.IconState.HIDDEN)
+      LauncherIconController.setIconState(application, LauncherIconController.IconState.HIDDEN)
     }
   }
 
-  fun unhideIcon(activity: Activity?) {
+  fun unhideIcon() {
     viewModelScope.launch { settingsRepo.setHideAmarokIcon(false) }
-    activity?.let {
-      LauncherIconController.setIconState(it, LauncherIconController.IconState.VISIBLE)
-    }
+    LauncherIconController.setIconState(application, LauncherIconController.IconState.VISIBLE)
   }
 
   fun setHideFromRecents(enabled: Boolean) =

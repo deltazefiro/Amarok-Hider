@@ -1,6 +1,5 @@
 package deltazero.amarok.utils
 
-import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
@@ -36,8 +35,8 @@ object LauncherIconController {
     }
 
   @JvmStatic
-  fun setIconState(activity: Activity, state: IconState) {
-    val pm = activity.packageManager
+  fun setIconState(context: Context, state: IconState) {
+    val pm = context.packageManager
 
     when (state) {
       IconState.VISIBLE -> {

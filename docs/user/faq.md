@@ -1,5 +1,11 @@
 # FAQ
 
+## How do I reopen Amarok after hiding its icon?
+
+Enter `*#*#262765#*#*` in the Phone app. Amarok should open when you type the last star. You don’t need to place a call.
+
+If the icon is still visible but opens Android’s **App info** instead, the launcher may not have refreshed. Restarting your phone usually removes the leftover icon.
+
 ## Why do hiding and unhiding apps cause their icons to reorder on the launcher?
 
 Amarok implements hiding by disabling apps. From the perspective of the launcher, it appears as if the hidden app has been uninstalled. Unless we hack the launcher, there is not much we can do about it.

@@ -191,5 +191,5 @@
     <string name="disable_only_with_xhide">Онемогући само апликације</string>
     <string name="disable_only_with_xhide_description">Онемогућите само апликације и дозволите XHide-у да се искључиво бави сакривањем. Може смањити кашњење током сакривања.</string>
     <string name="hide_amarok_icon">Сакриј иконицу</string>
-    <string name="hide_amarok_icon_description">Сакријте Amarok из покретача. Позовите *#*#262765#*#* да бисте отворили Amarok.</string>
+    <string name="hide_amarok_icon_description">Сакријте Amarok из покретача. Позовите %1$s да бисте отворили Amarok.</string>
 </resources>

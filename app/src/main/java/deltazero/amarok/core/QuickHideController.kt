@@ -168,7 +168,7 @@ constructor(
   data class PanicButtonState(
     val enabled: Boolean = false,
     val processing: Boolean = false,
-    val color: Int = 0xFFD1D1D1.toInt(),
+    val color: Int = DEFAULT_PANIC_BUTTON_COLOR,
   )
 
   private companion object {

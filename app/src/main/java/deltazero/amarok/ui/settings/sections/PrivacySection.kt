@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import deltazero.amarok.R
 import deltazero.amarok.core.LockTrigger
+import deltazero.amarok.receivers.DialerReceiver
 import deltazero.amarok.ui.settings.DropdownPreferenceItem
 import deltazero.amarok.ui.settings.PreferenceGroupHeader
 import deltazero.amarok.ui.settings.PrivacyActions
@@ -85,7 +86,7 @@ internal fun PrivacySection(state: PrivacySettingsState, actions: PrivacyActions
   )
   SwitchPreferenceItem(
     title = stringResource(R.string.hide_amarok_icon),
-    summary = stringResource(R.string.hide_amarok_icon_description),
+    summary = stringResource(R.string.hide_amarok_icon_description, DialerReceiver.DIAL_SEQUENCE),
     icon = prefIcon(Icons.Outlined.HideSource),
     checked = state.hideIcon,
     onCheckedChange = { checked ->

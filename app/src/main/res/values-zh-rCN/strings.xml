@@ -239,7 +239,7 @@
     <string name="disable_security_when_unhidden_description">非隐藏时停用伪装和应用锁。</string>
     <string name="disable_security_when_unhidden">非隐藏时停用安全措施</string>
     <string name="hide_amarok_icon">隐藏图标</string>
-    <string name="hide_amarok_icon_description">在启动器中不显示 Amarok 。输入 *#*#262765#*#* 打开 Amarok。</string>
+    <string name="hide_amarok_icon_description">在启动器中不显示 Amarok 。输入 %1$s 打开 Amarok。</string>
     <string name="hide_from_recents">不出现在最近使用的应用中</string>
     <string name="hide_from_recents_description">最近用过的应用屏幕中看不到 Amarok。</string>
     <string name="confirm_with_countdown">确认（%1$d 秒）</string>
@@ -253,5 +253,5 @@
     <string name="dialer_test_success_title">拨号码测试成功</string>
     <string name="dialer_test_success_message">图标仍然可见。现在可以在设置中隐藏图标，以后无需再次测试。</string>
     <string name="hide_amarok_icon_dialog_title">隐藏 Amarok 图标</string>
-    <string name="hide_amarok_icon_dialog_message">隐藏图标后，在拨号盘输入 *#*#262765#*#* 即可打开 Amarok。\n\n部分手机的启动器不会立即刷新应用列表。如果图标仍然可见，点击它可能会打开系统设置中 Amarok 的「应用信息」页面。重启手机后，残留的图标通常就会消失。</string>
+    <string name="hide_amarok_icon_dialog_message">隐藏图标后，在拨号盘输入 %1$s 即可打开 Amarok。\n\n部分手机的启动器不会立即刷新应用列表。如果图标仍然可见，点击它可能会打开系统设置中 Amarok 的「应用信息」页面。重启手机后，残留的图标通常就会消失。</string>
 </resources>

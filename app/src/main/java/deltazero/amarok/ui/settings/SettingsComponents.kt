@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -39,14 +40,13 @@ fun PreferenceGroupHeader(title: String) {
   )
 }
 
-// Clickable preference item (no toggle)
 @Composable
 fun ClickPreferenceItem(
   title: String,
   summary: String? = null,
   icon: (@Composable () -> Unit)? = null,
   enabled: Boolean = true,
-  externalLink: Boolean = false,
+  trailing: (@Composable () -> Unit)? = null,
   onClick: () -> Unit,
 ) {
   Row(
@@ -71,19 +71,37 @@ fun ClickPreferenceItem(
         )
       }
     }
-    if (externalLink) {
+    if (trailing != null) {
       Spacer(Modifier.width(16.dp))
-      Icon(
-        imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
-        contentDescription = null,
-        modifier = Modifier.width(52.dp).wrapContentWidth().size(20.dp),
-        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-      )
+      Box(Modifier.width(52.dp), contentAlignment = Alignment.Center) { trailing() }
     }
   }
 }
 
-// Switch preference with icon (replaces MaterialSwitchPreference)
+@Composable
+internal fun ExternalLinkPreferenceItem(
+  title: String,
+  summary: String,
+  icon: @Composable () -> Unit,
+  url: String,
+) {
+  val uriHandler = LocalUriHandler.current
+  ClickPreferenceItem(
+    title = title,
+    summary = summary,
+    icon = icon,
+    onClick = { uriHandler.openUri(url) },
+    trailing = {
+      Icon(
+        imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+        contentDescription = null,
+        modifier = Modifier.size(20.dp),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+    },
+  )
+}
+
 @Composable
 fun SwitchPreferenceItem(
   title: String,
@@ -93,34 +111,17 @@ fun SwitchPreferenceItem(
   enabled: Boolean = true,
   onCheckedChange: (Boolean) -> Unit,
 ) {
-  Row(
-    modifier =
-      Modifier.fillMaxWidth()
-        .clickable(enabled = enabled) { onCheckedChange(!checked) }
-        .padding(horizontal = 16.dp, vertical = 16.dp)
-        .alpha(if (enabled) 1f else 0.38f),
-    verticalAlignment = Alignment.CenterVertically,
-  ) {
-    if (icon != null) {
-      Box(modifier = Modifier.size(20.dp)) { icon() }
-      Spacer(Modifier.width(16.dp))
-    }
-    Column(modifier = Modifier.weight(1f)) {
-      Text(text = title, style = MaterialTheme.typography.bodyMedium)
-      if (summary != null) {
-        Text(
-          text = summary,
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-      }
-    }
-    Spacer(Modifier.width(16.dp))
-    // Always pass a non-null onCheckedChange so the Switch keeps its
-    // minimumInteractiveComponentSize reservation; `enabled = false` blocks the
-    // interaction. Passing null collapses the switch height and shifts rows.
-    Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
-  }
+  ClickPreferenceItem(
+    title = title,
+    summary = summary,
+    icon = icon,
+    enabled = enabled,
+    onClick = { onCheckedChange(!checked) },
+    trailing = {
+      // A non-null callback keeps the switch's minimum interactive height even when disabled.
+      Switch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
+    },
+  )
 }
 
 // Slider preference (replaces SeekBarPreference)

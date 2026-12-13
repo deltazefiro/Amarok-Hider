@@ -184,7 +184,7 @@
     <string name="update_check_failed">Falha ao verificar se há atualizações</string>
     <string name="display_root_apps">Exibir aplicativos relacionados ao root</string>
     <string name="hide_amarok_icon">Ocultar ícone</string>
-    <string name="hide_amarok_icon_description">Oculte o Amarok do iniciador. Disque *#*#262765#*#* para abrir o Amarok.</string>
+    <string name="hide_amarok_icon_description">Oculte o Amarok do iniciador. Disque %1$s para abrir o Amarok.</string>
     <string name="disable_security_when_unhidden">Desative a segurança quando não estiver oculta</string>
     <string name="disable_security_when_unhidden_description">Desative o disfarce e o bloqueio de aplicativos quando o aplicativo não estiver oculto.</string>
     <string name="xposed_desc">Ative a opção Amarok para ocultar aplicativos dos menus do sistema.</string>
@@ -204,5 +204,5 @@
     <string name="hide_from_recents">Ocultar dos recentes</string>
     <string name="hide_from_recents_description">Oculte o Amarok da tela de aplicativos recentes.</string>
     <string name="hide_amarok_icon_dialog_title">Ocultar ícone do Amarok</string>
-    <string name="hide_amarok_icon_dialog_message">Esta opção ocultará o Amarok do iniciador. Você pode discar *#*#262765#*#* (262765 soletra \"amarok\" no teclado T9) para acessar o Amarok novamente.</string>
+    <string name="hide_amarok_icon_dialog_message">Esta opção ocultará o Amarok do iniciador. Você pode discar %1$s (262765 soletra \"amarok\" no teclado T9) para acessar o Amarok novamente.</string>
 </resources>

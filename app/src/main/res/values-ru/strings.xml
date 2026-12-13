@@ -187,5 +187,5 @@
     <string name="disable_only_with_xhide">Отключать только приложения</string>
     <string name="disable_only_with_xhide_description">Отключать только приложения и позволить XHide обрабатывать скрытие исключительно. Может уменьшить задержку во время скрытия.</string>
     <string name="hide_amarok_icon">Скрыть иконку</string>
-    <string name="hide_amarok_icon_description">Скройте Amarok из пусковой установки. Наберите *#*#262765#*#*, чтобы открыть Amarok.</string>
+    <string name="hide_amarok_icon_description">Скройте Amarok из пусковой установки. Наберите %1$s, чтобы открыть Amarok.</string>
 </resources>

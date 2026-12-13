@@ -1,6 +1,7 @@
 package deltazero.amarok.ui.settings
 
 import deltazero.amarok.apphider.AppHiderMode
+import deltazero.amarok.core.DEFAULT_PANIC_BUTTON_COLOR
 import deltazero.amarok.core.IntentApiSettings
 import deltazero.amarok.core.LockTrigger
 import deltazero.amarok.core.SettingsSnapshot
@@ -65,7 +66,7 @@ data class PrivacySettingsState(
 data class QuickHideSettingsState(
   val quickHideService: Boolean = false,
   val panicButton: Boolean = false,
-  val panicButtonColor: Int = SettingsSnapshot().panicButtonColor,
+  val panicButtonColor: Int = DEFAULT_PANIC_BUTTON_COLOR,
   val autoHide: Boolean = false,
   val autoHideDelay: Float = 0f,
 ) {
@@ -84,8 +85,9 @@ data class AutomationSettingsState(
   val shellCommands: List<ShellCommand> = emptyList(),
   val intentApi: IntentApiSettings = IntentApiSettings(),
 ) {
-  constructor(settings: SettingsSnapshot) :
-    this(settings.shellCommands, settings.intentApi ?: IntentApiSettings())
+  constructor(
+    settings: SettingsSnapshot
+  ) : this(settings.shellCommands, settings.intentApi ?: IntentApiSettings())
 }
 
 data class AppearanceSettingsState(

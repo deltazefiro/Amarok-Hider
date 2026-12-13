@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
@@ -43,11 +44,14 @@ import deltazero.amarok.ui.settings.SettingsViewModel
 import deltazero.amarok.ui.theme.AmarokTheme
 import deltazero.amarok.utils.LauncherIconController
 import deltazero.amarok.utils.PermissionUtil
-import deltazero.amarok.utils.SecurityUtil
 import deltazero.amarok.utils.UpdateUtil
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+
+internal class DialerLaunchState : ViewModel() {
+  var awaitingUnlock = false
+}
 
 @AndroidEntryPoint
 class MainActivity : AmarokActivity() {
@@ -55,7 +59,7 @@ class MainActivity : AmarokActivity() {
   @Inject lateinit var hiderStateRepo: HiderStateRepository
   private val settingsViewModel: SettingsViewModel by viewModels()
   private lateinit var navController: NavHostController
-  private var openedByDialer = false
+  private val dialerLaunch by viewModels<DialerLaunchState>()
   private var showDialerTest by mutableStateOf(false)
 
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -177,20 +181,19 @@ class MainActivity : AmarokActivity() {
 
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
+    dialerLaunch.awaitingUnlock = false
     setIntent(intent)
   }
 
   override fun onResume() {
+    // Check freshness now; returning from the calendar or app lock can take longer.
+    if (DialerReceiver.consumeLaunch(intent)) dialerLaunch.awaitingUnlock = true
     super.onResume()
-    if (DialerReceiver.consumeLaunch(intent)) openedByDialer = true
-    if (
-      !openedByDialer ||
-        SecurityUtil.isDisguiseNeeded(settingsRepo) ||
-        SecurityUtil.isUnlockRequired(settingsRepo)
-    )
-      return
+  }
 
-    openedByDialer = false
+  override fun onUnlockedResume() {
+    if (!dialerLaunch.awaitingUnlock) return
+    dialerLaunch.awaitingUnlock = false
     lifecycleScope.launch {
       if (
         LauncherIconController.recordDialerLaunch(this@MainActivity) &&
@@ -199,7 +202,9 @@ class MainActivity : AmarokActivity() {
         MaterialAlertDialogBuilder(this@MainActivity)
           .setTitle(R.string.dialer_test_success_title)
           .setMessage(R.string.dialer_test_success_message)
-          .setPositiveButton(R.string.more_settings) { _, _ -> navigateToSettings() }
+          .setPositiveButton(R.string.more_settings) { _, _ ->
+            navController.navigateToTab(AmarokRoute.SETTINGS)
+          }
           .setNegativeButton(R.string.ok, null)
           .show()
       }
@@ -208,16 +213,18 @@ class MainActivity : AmarokActivity() {
 
   private fun requestHideIcon() {
     lifecycleScope.launch {
-      if (!LauncherIconController.isDialerVerified(this@MainActivity)) {
+      if (!settingsViewModel.isDialerVerified()) {
         showDialerTest = true
         return@launch
       }
 
       CountdownConfirmDialog.Builder(this@MainActivity)
         .setTitle(R.string.hide_amarok_icon_dialog_title)
-        .setMessage(R.string.hide_amarok_icon_dialog_message)
+        .setMessage(
+          getString(R.string.hide_amarok_icon_dialog_message, DialerReceiver.DIAL_SEQUENCE)
+        )
         .setCountdownSeconds(10)
-        .setOnConfirmAction { settingsViewModel.confirmHideIcon(this@MainActivity) }
+        .setOnConfirmAction(settingsViewModel::confirmHideIcon)
         .show()
     }
   }
@@ -237,19 +244,13 @@ class MainActivity : AmarokActivity() {
     Hider.processAll(this, action, target)
   }
 
-  private fun navigateToSettings() {
-    navController.navigate(AmarokRoute.SETTINGS.route) {
-      popUpTo(navController.graph.startDestinationId) { saveState = true }
-      launchSingleTop = true
-      restoreState = true
-    }
-  }
-
   private fun showNoHiderDialog(msgResID: Int) {
     MaterialAlertDialogBuilder(this)
       .setTitle(R.string.apphider_not_ava_title)
       .setMessage(msgResID)
-      .setPositiveButton(R.string.more_settings) { _, _ -> navigateToSettings() }
+      .setPositiveButton(R.string.more_settings) { _, _ ->
+        navController.navigateToTab(AmarokRoute.SETTINGS)
+      }
       .setNegativeButton(getString(R.string.ok), null)
       .show()
   }

@@ -1,6 +1,5 @@
 package deltazero.amarok.ui.settings
 
-import android.app.Activity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -18,7 +17,6 @@ fun SettingsScreen(
   viewModel: SettingsViewModel = hiltViewModel(),
 ) {
   val context = LocalContext.current
-  val activity = context as? Activity
   val state by viewModel.uiState.collectAsState()
   val hasHiddenFiles by viewModel.hasHiddenFiles.collectAsState()
   LaunchedEffect(Unit) { viewModel.refreshXHideStatus() }
@@ -43,9 +41,9 @@ fun SettingsScreen(
         setPasswordHash = viewModel::setPassword,
         setBiometricAuth = viewModel::setBiometricAuth,
         setLockTrigger = viewModel::setLockTrigger,
-        setDisguise = { viewModel.setDisguise(it, activity) },
+        setDisguise = viewModel::setDisguise,
         requestHideIcon = onRequestHideIcon,
-        unhideIcon = { viewModel.unhideIcon(activity) },
+        unhideIcon = viewModel::unhideIcon,
         setHideFromRecents = viewModel::setHideFromRecents,
         setBlockScreenshots = viewModel::setBlockScreenshots,
         setDisableSecurityWhenUnhidden = viewModel::setDisableSecurityWhenUnhidden,

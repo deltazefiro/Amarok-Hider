@@ -33,6 +33,8 @@ data class IntentApiSettings(val enabled: Boolean = false, val key: String? = nu
   override fun toString() = "IntentApiSettings(enabled=$enabled, requiresKey=${key != null})"
 }
 
+internal const val DEFAULT_PANIC_BUTTON_COLOR = 0xFFD1D1D1.toInt()
+
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore("settings")
 
 /**
@@ -60,7 +62,7 @@ data class SettingsSnapshot(
   val disableToasts: Boolean = false,
   val quickHideService: Boolean = false,
   val panicButton: Boolean = false,
-  val panicButtonColor: Int = 0xFFD1D1D1.toInt(),
+  val panicButtonColor: Int = DEFAULT_PANIC_BUTTON_COLOR,
   val panicButtonY: Int = 300,
   val panicButtonLeftEdge: Boolean = false,
   val autoHide: Boolean = false,
@@ -131,14 +133,22 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
   suspend fun setLockTrigger(trigger: LockTrigger) =
     dataStore.edit { it[Keys.LOCK_TRIGGER] = trigger.key }
 
-  suspend fun setDisguise(enabled: Boolean) = dataStore.edit { it[Keys.DISGUISE] = enabled }
+  suspend fun setDisguise(enabled: Boolean) =
+    dataStore.edit {
+      it[Keys.DISGUISE] = enabled
+      it[Keys.DO_SHOW_QUIT_DISGUISE_INSTRUCT] = true
+    }
 
   suspend fun setDoShowQuitDisguiseInstruct(show: Boolean) =
     dataStore.edit { it[Keys.DO_SHOW_QUIT_DISGUISE_INSTRUCT] = show }
 
   suspend fun setShowWelcome(show: Boolean) = dataStore.edit { it[Keys.SHOW_WELCOME] = show }
 
-  suspend fun setHideAmarokIcon(hide: Boolean) = dataStore.edit { it[Keys.HIDE_AMAROK_ICON] = hide }
+  suspend fun setHideAmarokIcon(hide: Boolean) =
+    dataStore.edit {
+      if (hide) it[Keys.DISGUISE] = false
+      it[Keys.HIDE_AMAROK_ICON] = hide
+    }
 
   suspend fun setHideFromRecents(enabled: Boolean) =
     dataStore.edit { it[Keys.HIDE_FROM_RECENTS] = enabled }
@@ -275,12 +285,13 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
       disableToasts = this[Keys.DISABLE_TOASTS] ?: false,
       quickHideService = this[Keys.QUICK_HIDE_SERVICE] ?: false,
       panicButton = this[Keys.PANIC_BUTTON] ?: false,
-      panicButtonColor = this[Keys.PANIC_BUTTON_COLOR] ?: 0xFFD1D1D1.toInt(),
+      panicButtonColor = this[Keys.PANIC_BUTTON_COLOR] ?: DEFAULT_PANIC_BUTTON_COLOR,
       panicButtonY = this[Keys.PANIC_BUTTON_Y] ?: 300,
       panicButtonLeftEdge = this[Keys.PANIC_BUTTON_LEFT_EDGE] ?: false,
       autoHide = this[Keys.AUTO_HIDE] ?: false,
       autoHideDelay = this[Keys.AUTO_HIDE_DELAY] ?: 0,
-      intentApi = IntentApiSettings(this[Keys.INTENT_API_ENABLED] ?: true, this[Keys.INTENT_API_KEY]),
+      intentApi =
+        IntentApiSettings(this[Keys.INTENT_API_ENABLED] ?: true, this[Keys.INTENT_API_KEY]),
       shellCommands = decodeCommands(this[Keys.SHELL_COMMANDS]),
       dynamicColor =
         this[Keys.DYNAMIC_COLOR] ?: (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU),
