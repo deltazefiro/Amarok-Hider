@@ -3,6 +3,8 @@ package deltazero.amarok.ui.calendar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -17,48 +19,50 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import deltazero.amarok.R
 
+internal class YearAnchor {
+  var titleLeft by mutableFloatStateOf(0f)
+  var bounds by mutableStateOf(Rect.Zero)
+
+  val centerInRoot: Float
+    get() = titleLeft + bounds.center.x
+}
+
 @Composable
 internal fun CalendarTitle(
   label: String,
   year: String,
-  highlight: Boolean,
-  onYearCenter: (Float) -> Unit,
+  anchor: YearAnchor?,
   modifier: Modifier = Modifier,
 ) {
   val start = label.indexOf(year)
-  var bounds by remember(label) { mutableStateOf<Rect?>(null) }
+  if (anchor == null || start < 0) {
+    Text(label, modifier, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    return
+  }
+
   val color = MaterialTheme.colorScheme.primaryContainer
   Text(
     label,
     modifier =
-      if (!highlight) modifier
-      else
-        modifier
-          .onGloballyPositioned { coordinates ->
-            val center = bounds?.center?.x ?: (coordinates.size.width / 2f)
-            onYearCenter(coordinates.positionInRoot().x + center)
-          }
-          .drawBehind {
-            bounds?.inflate(3.dp.toPx())?.let {
-              drawRoundRect(color, it.topLeft, it.size, CornerRadius(8.dp.toPx()))
-            }
-          },
+      modifier
+        .onGloballyPositioned { anchor.titleLeft = it.positionInRoot().x }
+        .drawBehind {
+          val rect = anchor.bounds.inflate(3.dp.toPx())
+          drawRoundRect(color, rect.topLeft, rect.size, CornerRadius(8.dp.toPx()))
+        },
     onTextLayout = { layout ->
-      if (highlight && start >= 0) {
-        bounds =
-          if (start + year.length <= layout.getLineEnd(0, visibleEnd = true))
-            layout.getPathForRange(start, start + year.length).getBounds()
-          else null
-      }
+      anchor.bounds = layout.getPathForRange(start, start + year.length).getBounds()
     },
     maxLines = 1,
-    overflow = TextOverflow.Ellipsis,
+    softWrap = false,
+    // Keep the year visible whether the locale puts it before or after the month.
+    overflow = if (start == 0) TextOverflow.Ellipsis else TextOverflow.StartEllipsis,
   )
 }
 
 @Composable
 internal fun CalendarYearHint(
-  yearCenter: Float,
+  anchor: YearAnchor,
   onDismiss: () -> Unit,
   onDontShowAgain: () -> Unit,
   modifier: Modifier = Modifier,
@@ -71,43 +75,50 @@ internal fun CalendarYearHint(
         .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.32f))
         .clickable(interactionSource = null, indication = null, onClick = onDismiss)
     )
-    Box(
-      Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-        .padding(horizontal = 16.dp)
-        .padding(top = 12.dp)
-        .widthIn(max = 360.dp)
-        .fillMaxWidth()
-        .onGloballyPositioned { left = it.positionInRoot().x }
-        .drawBehind {
-          val margin = 24.dp.toPx().coerceAtMost(size.width / 2)
-          val x = (yearCenter - left).coerceIn(margin, size.width - margin)
-          val tip = Path().apply {
-            moveTo(x - 12.dp.toPx(), 0f)
-            lineTo(x, -12.dp.toPx())
-            lineTo(x + 12.dp.toPx(), 0f)
-            close()
-          }
-          drawPath(tip, color)
-        }
-    ) {
-      Surface(shape = MaterialTheme.shapes.large, color = color) {
-        Column(
-          Modifier.fillMaxWidth().padding(start = 20.dp, top = 18.dp, end = 12.dp, bottom = 8.dp)
-        ) {
-          Text(
-            stringResource(R.string.close_disguise_spotlight_tip),
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(end = 8.dp),
+    Surface(
+      shape = MaterialTheme.shapes.large,
+      color = color,
+      modifier =
+        Modifier.windowInsetsPadding(
+            WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
           )
-          FlowRow(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            horizontalArrangement = Arrangement.End,
-          ) {
-            TextButton(onClick = onDontShowAgain) {
-              Text(stringResource(R.string.spotlight_do_not_show_again))
-            }
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) }
+          .padding(horizontal = 16.dp)
+          .padding(top = 12.dp)
+          .widthIn(max = 360.dp)
+          .fillMaxWidth()
+          .onGloballyPositioned { left = it.positionInRoot().x }
+          .drawBehind {
+            val margin = 24.dp.toPx().coerceAtMost(size.width / 2)
+            val x = (anchor.centerInRoot - left).coerceIn(margin, size.width - margin)
+            val radius = 12.dp.toPx()
+            val tip =
+              Path().apply {
+                moveTo(x - radius, 0f)
+                lineTo(x, -radius)
+                lineTo(x + radius, 0f)
+                close()
+              }
+            drawPath(tip, color)
+          },
+    ) {
+      Column(
+        Modifier.fillMaxWidth()
+          .verticalScroll(rememberScrollState())
+          .padding(start = 20.dp, top = 18.dp, end = 12.dp, bottom = 8.dp)
+      ) {
+        Text(
+          stringResource(R.string.close_disguise_spotlight_tip),
+          style = MaterialTheme.typography.bodyLarge,
+          modifier = Modifier.padding(end = 8.dp),
+        )
+        FlowRow(
+          modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+          horizontalArrangement = Arrangement.End,
+        ) {
+          TextButton(onClick = onDontShowAgain) {
+            Text(stringResource(R.string.spotlight_do_not_show_again))
           }
+          TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) }
         }
       }
     }

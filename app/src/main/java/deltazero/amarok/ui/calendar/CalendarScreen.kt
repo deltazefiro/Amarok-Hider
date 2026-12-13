@@ -54,7 +54,7 @@ internal fun CalendarScreen(
   onDisableYearHint: () -> Unit,
 ) {
   var hintVisible by rememberSaveable { mutableStateOf(showYearHint) }
-  var yearCenter by remember { mutableFloatStateOf(0f) }
+  val yearAnchor = if (hintVisible) remember { YearAnchor() } else null
   BackHandler(enabled = hintVisible) { hintVisible = false }
   val locale = LocalConfiguration.current.locales[0]
   val firstDay = remember(locale) { WeekFields.of(locale).firstDayOfWeek }
@@ -132,8 +132,7 @@ internal fun CalendarScreen(
             CalendarTitle(
               label = month.atDay(1).format(monthFormat),
               year = month.year.toString(),
-              highlight = hintVisible,
-              onYearCenter = { yearCenter = it },
+              anchor = yearAnchor,
               modifier = Modifier.weight(1f, fill = false),
             )
             Icon(Icons.Default.ArrowDropDown, null)
@@ -169,9 +168,9 @@ internal fun CalendarScreen(
     LazyColumn(
       state = list,
       modifier =
-        Modifier.padding(padding).fillMaxSize().then(
-          if (hintVisible) Modifier.clearAndSetSemantics {} else Modifier
-        ),
+        Modifier.padding(padding)
+          .fillMaxSize()
+          .then(if (hintVisible) Modifier.clearAndSetSemantics {} else Modifier),
       contentPadding = PaddingValues(bottom = 96.dp),
     ) {
       item {
@@ -221,9 +220,9 @@ internal fun CalendarScreen(
       }
       items(agenda, key = { it.id }) { event -> AgendaItem(event) { model.editing.value = event } }
     }
-    if (hintVisible) {
+    if (yearAnchor != null) {
       CalendarYearHint(
-        yearCenter = yearCenter,
+        anchor = yearAnchor,
         onDismiss = { hintVisible = false },
         onDontShowAgain = {
           hintVisible = false
