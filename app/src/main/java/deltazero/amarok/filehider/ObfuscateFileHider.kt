@@ -23,7 +23,7 @@ import kotlinx.coroutines.ensureActive
 class ObfuscateFileHider(
   private val context: Context,
   settings: SettingsSnapshot,
-  private val onProgress: (String, Int) -> Unit,
+  private val onProgress: (String, FileProgress) -> Unit,
 ) : FileHider {
   override val mode = FileHiderMode.OBFUSCATE
   override val name = "Obfuscate"
@@ -36,10 +36,12 @@ class ObfuscateFileHider(
 
   override suspend fun process(targetDirs: Set<String>, action: Hider.Action) {
     val hide = action == Hider.Action.HIDE
-    for (dir in targetDirs) {
+    val totals = targetDirs.associateWith { countFiles(Paths.get(it), hide) }
+    totals.forEach { (dir, total) -> onProgress(dir, FileProgress(action, 0, total)) }
+    for ((dir, total) in totals) {
       try {
-        processTree(dir, hide)
-        onProgress(dir, 100)
+        processTree(dir, action, total)
+        onProgress(dir, FileProgress(action, total, total))
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
@@ -49,33 +51,31 @@ class ObfuscateFileHider(
     MediaStoreHelper.scan(context, targetDirs)
   }
 
-  private suspend fun processTree(dir: String, hide: Boolean) {
+  private suspend fun processTree(dir: String, action: Hider.Action, total: Long) {
+    val hide = action == Hider.Action.HIDE
     val targetDir = Paths.get(dir)
     Log.i(TAG, "Start to process file tree: $targetDir")
-    val total = countFiles(targetDir)
     var processed = 0L
     var lastPercent = 0
-    if (total > 0) onProgress(dir, 0)
 
-    walkFiles(targetDir, onDirectory = { processFilename(it, hide, FILENAME_NO_PROCESS_MARK) }) {
+    walkFiles(targetDir, hide, onDirectory = { processFilename(it, hide, FILENAME_NO_PROCESS_MARK) }) {
       path ->
       processFile(path, hide)
       if (total > 0) {
         processed++
-        // The tree may change between passes. Reserve 100% for the end of the walk.
-        val percent = (processed * 100 / total).coerceAtMost(99).toInt()
-        if (percent != lastPercent) {
+        val percent = (processed * 100 / total).toInt()
+        if (percent != lastPercent && percent < 100) {
           lastPercent = percent
-          onProgress(dir, percent)
+          onProgress(dir, FileProgress(action, processed, total))
         }
       }
     }
   }
 
-  private suspend fun countFiles(targetDir: Path): Long {
+  private suspend fun countFiles(targetDir: Path, hide: Boolean): Long {
     var count = 0L
     try {
-      walkFiles(targetDir) { count++ }
+      walkFiles(targetDir, hide) { count++ }
     } catch (e: IOException) {
       Log.w(TAG, "Unable to estimate file count: $targetDir", e)
       return 0L
@@ -85,6 +85,7 @@ class ObfuscateFileHider(
 
   private suspend fun walkFiles(
     root: Path,
+    hide: Boolean,
     onDirectory: ((Path) -> Unit)? = null,
     onFile: (Path) -> Unit,
   ) {
@@ -99,7 +100,8 @@ class ObfuscateFileHider(
 
         override fun visitFile(path: Path, attrs: BasicFileAttributes): FileVisitResult {
           jobContext.ensureActive()
-          if (path.fileName.toString() != ".nomedia") onFile(path)
+          val name = path.fileName.toString()
+          if (name != ".nomedia" && FileHiderUtil.checkIsMarkInFilename(name) != hide) onFile(path)
           return FileVisitResult.CONTINUE
         }
 

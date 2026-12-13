@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.LiveData
 import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.filehider.FileHiderMode
+import deltazero.amarok.filehider.FileProgress
 import kotlinx.coroutines.flow.StateFlow
 
 object Hider {
@@ -16,6 +17,12 @@ object Hider {
     HIDDEN,
     VISIBLE,
     PROCESSING,
+  }
+
+  enum class Scope {
+    ALL,
+    APPS,
+    FILES,
   }
 
   enum class Action {
@@ -36,7 +43,13 @@ object Hider {
   val folderStates: StateFlow<Map<String, State>>
     get() = controller.folderStates
 
-  val folderProgress: StateFlow<Map<String, Int>>
+  val folderActions: StateFlow<Map<String, Action>>
+    get() = controller.folderActions
+
+  val appActions: StateFlow<Map<String, Action>>
+    get() = controller.appActions
+
+  val folderProgress: StateFlow<Map<String, FileProgress>>
     get() = controller.folderProgress
 
   val appStates: StateFlow<Map<String, State>>
@@ -62,7 +75,8 @@ object Hider {
   @JvmStatic fun getState(): State = controller.getState()
 
   @JvmStatic
-  fun processAll(context: Context, action: Action) = controller.processAll(context, action)
+  fun processAll(context: Context, action: Action, target: Scope = Scope.ALL) =
+    controller.processAll(context, action, target)
 
   @JvmStatic
   fun processApps(context: Context, pkgNames: Set<String>, action: Action) =
@@ -76,7 +90,7 @@ object Hider {
 
   fun removeManagedFolder(path: String) = controller.removeManagedFolder(path)
 
-  @JvmStatic fun cancelProcess() = controller.cancelProcess()
+  fun forceUnhide(context: Context) = controller.forceUnhide(context)
 
   @JvmStatic suspend fun switchAppHider(mode: AppHiderMode) = controller.switchAppHider(mode)
 

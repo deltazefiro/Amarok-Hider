@@ -6,53 +6,33 @@ import org.junit.Test
 class HiderControllerTest {
   @Test
   fun targetsForActionSkipsOnlyKeysAlreadyProcessing() {
-    val states =
-      mapOf(
-        "visible" to Hider.State.VISIBLE,
-        "processing" to Hider.State.PROCESSING,
-        "hidden" to Hider.State.HIDDEN,
-      )
-    val processing = setOf("processing")
+    val running = mapOf("processing" to Hider.Action.HIDE)
     val managed = setOf("visible", "processing", "hidden")
+    val hidden = setOf("hidden")
 
     val toHide =
-      HiderController.targetsForActionForTest(
-        managed = managed,
-        states = states,
-        processing = processing,
-        action = Hider.Action.HIDE,
-      )
+      HiderOperations.targetsForAction(managed, hidden, running, Hider.Action.HIDE, bulk = false)
     val toUnhide =
-      HiderController.targetsForActionForTest(
-        managed = managed,
-        states = states,
-        processing = processing,
-        action = Hider.Action.UNHIDE,
-      )
+      HiderOperations.targetsForAction(managed, hidden, running, Hider.Action.UNHIDE, bulk = false)
 
     assertEquals(setOf("visible"), toHide)
     assertEquals(setOf("hidden"), toUnhide)
   }
 
   @Test
-  fun cancelledUnhideTargetsAllManagedKeysRegardlessOfPersistedHiddenState() {
+  fun forceUnhideTargetsAllManagedKeysRegardlessOfPersistedHiddenState() {
     val managed = setOf("visible", "hidden")
     val hidden = setOf("hidden")
-
-    val toHide =
-      HiderController.cancelledTargetsForActionForTest(
-        managed = managed,
-        hidden = hidden,
-        action = Hider.Action.HIDE,
-      )
     val toUnhide =
-      HiderController.cancelledTargetsForActionForTest(
-        managed = managed,
-        hidden = hidden,
-        action = Hider.Action.UNHIDE,
+      HiderOperations.targetsForAction(
+        managed,
+        hidden,
+        emptyMap(),
+        Hider.Action.UNHIDE,
+        bulk = true,
+        force = true,
       )
 
-    assertEquals(setOf("visible"), toHide)
     assertEquals(managed, toUnhide)
   }
 

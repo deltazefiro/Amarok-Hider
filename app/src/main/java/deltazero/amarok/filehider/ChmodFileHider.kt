@@ -9,6 +9,8 @@ import deltazero.amarok.core.Hider
 import deltazero.amarok.utils.MediaStoreHelper
 import deltazero.amarok.utils.await
 import deltazero.amarok.utils.awaitShell
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
 
 class ChmodFileHider(private val context: Context) : FileHider {
   override val mode = FileHiderMode.CHMOD
@@ -35,11 +37,11 @@ class ChmodFileHider(private val context: Context) : FileHider {
     }
 
     val perm = if (hide) "0" else "2770"
-    val processJob = Shell.getShell().newJob()
+    val shell = Shell.getShell()
     for (d in processDirs) {
-      processJob.add("chmod -R $perm $d")
+      coroutineContext.ensureActive()
+      shell.newJob().add("chmod -R $perm $d").await()
     }
-    processJob.await()
     MediaStoreHelper.scan(context, processDirs)
   }
 }

@@ -15,14 +15,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavBackStackEntry
 import deltazero.amarok.core.Hider
 import deltazero.amarok.core.HiderStateRepository
 
 private data class BarState(
-  val scope: AmarokRoute,
+  val scope: Hider.Scope,
   val counts: VisibilityCounts,
   val isProcessing: Boolean,
 )
@@ -31,35 +30,31 @@ private data class BarState(
 internal fun MainHideRevealBar(
   entry: NavBackStackEntry?,
   repository: HiderStateRepository,
-  onProcessAll: (Hider.Action) -> Unit,
+  onProcessAll: (Hider.Action, Hider.Scope) -> Unit,
 ) {
-  val context = LocalContext.current
   val state =
     when (entry?.destination?.route) {
-      AmarokRoute.DASHBOARD.route ->
+      AmarokRoute.DASHBOARD.route -> {
+        val apps by Hider.appActions.collectAsState()
+        val folders by Hider.folderActions.collectAsState()
         BarState(
-          AmarokRoute.DASHBOARD,
-          repository.appCounts() + repository.folderCounts(),
-          Hider.state.collectAsState().value == Hider.State.PROCESSING,
+          Hider.Scope.ALL,
+          repository.appCounts(apps) + repository.folderCounts(folders),
+          apps.isNotEmpty() || folders.isNotEmpty(),
         )
+      }
       AmarokRoute.APPS.route -> {
         val apps by hiltViewModel<AppsViewModel>(entry).managedApps.collectAsState()
+        val actions by Hider.appActions.collectAsState()
         if (apps?.isEmpty() == true) null
-        else
-          BarState(
-            AmarokRoute.APPS,
-            repository.appCounts(),
-            Hider.appStates.collectAsState().value.containsValue(Hider.State.PROCESSING),
-          )
+        else BarState(Hider.Scope.APPS, repository.appCounts(actions), actions.isNotEmpty())
       }
-      AmarokRoute.FILES.route ->
-        BarState(
-          AmarokRoute.FILES,
-          repository.folderCounts(),
-          Hider.folderStates.collectAsState().value.containsValue(Hider.State.PROCESSING),
-        )
+      AmarokRoute.FILES.route -> {
+        val actions by Hider.folderActions.collectAsState()
+        BarState(Hider.Scope.FILES, repository.folderCounts(actions), actions.isNotEmpty())
+      }
       else -> null
-    }?.takeIf { it.scope == AmarokRoute.DASHBOARD || it.counts.total > 0 }
+    }?.takeIf { it.scope == Hider.Scope.ALL || it.counts.total > 0 }
 
   // Keep only the visuals during exit, never the previous tab's actions.
   var lastVisible by remember { mutableStateOf<BarState?>(null) }
@@ -85,23 +80,32 @@ internal fun MainHideRevealBar(
       scope = display.scope,
       isProcessing = display.isProcessing,
       enabled = state != null,
-      onAction = { action ->
-        when (state?.scope) {
-          AmarokRoute.DASHBOARD -> onProcessAll(action)
-          AmarokRoute.APPS -> Hider.processApps(context, repository.managedApps.value, action)
-          AmarokRoute.FILES ->
-            Hider.processFolders(context, repository.managedFolders.value, action)
-          else -> Unit
-        }
-      },
+      onAction = { action -> if (state != null) onProcessAll(action, state.scope) },
     )
   }
 }
 
 @Composable
-private fun HiderStateRepository.appCounts() =
-  VisibilityCounts(managedApps.collectAsState().value, hiddenApps.collectAsState().value)
+private fun HiderStateRepository.appCounts(actions: Map<String, Hider.Action>) =
+  projectedCounts(managedApps.collectAsState().value, hiddenApps.collectAsState().value, actions)
 
 @Composable
-private fun HiderStateRepository.folderCounts() =
-  VisibilityCounts(managedFolders.collectAsState().value, hiddenFolders.collectAsState().value)
+private fun HiderStateRepository.folderCounts(actions: Map<String, Hider.Action>) =
+  projectedCounts(managedFolders.collectAsState().value, hiddenFolders.collectAsState().value, actions)
+
+// Count in-flight items by their destination, so the inverse is available immediately.
+private fun projectedCounts(
+  managed: Set<String>,
+  hidden: Set<String>,
+  actions: Map<String, Hider.Action>,
+): VisibilityCounts {
+  val hiddenCount =
+    managed.count { key ->
+      when (actions[key]) {
+        Hider.Action.HIDE -> true
+        Hider.Action.UNHIDE -> false
+        null -> key in hidden
+      }
+    }
+  return VisibilityCounts(managed.size, hiddenCount)
+}

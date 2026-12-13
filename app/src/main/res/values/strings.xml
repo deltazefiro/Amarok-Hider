@@ -5,6 +5,10 @@
     <string name="hide">Hide</string>
     <string name="hide_all">Hide all</string>
     <string name="reveal_all">Reveal all</string>
+    <string name="hide_apps">Hide apps</string>
+    <string name="unhide_apps">Reveal apps</string>
+    <string name="hide_files">Hide files</string>
+    <string name="unhide_files">Reveal files</string>
     <string name="visible_status">Visible</string>
     <string name="hidden_status">Hidden</string>
     <string name="partial_hidden_status">Partial</string>
@@ -123,6 +127,9 @@
     <string name="obfuscation_options">Obfuscation level</string>
     <string name="join_developer_channel">Telegram group</string>
     <string name="developer_channel_telegram" translatable="false">Telegram @amarok_dev</string>
+    <string name="dashboard_hiding_progress">Hiding %1$d%%</string>
+    <string name="dashboard_revealing_progress">Revealing %1$d%%</string>
+    <string name="dashboard_processing_progress">Processing %1$d%%</string>
     <string name="processing">Processing…</string>
     <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
     <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>

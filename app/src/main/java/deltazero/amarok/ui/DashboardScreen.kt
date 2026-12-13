@@ -74,6 +74,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
+import deltazero.amarok.core.Hider
+import deltazero.amarok.filehider.FileProgress
 import deltazero.amarok.ui.theme.AmarokPurpleLight
 import deltazero.amarok.ui.theme.AmarokTheme
 import deltazero.amarok.ui.theme.AmarokYellow
@@ -103,6 +105,8 @@ data class DashboardUiState(
   val appPreviews: List<PreviewItem> = emptyList(),
   val folderPreviews: List<PreviewItem> = emptyList(),
   val lastActionLabel: String = "",
+  val processing: Boolean = false,
+  val fileProgress: FileProgress? = null,
   val revealRateLabel: String = "",
   val revealDays: Set<LocalDate> = emptySet(),
   val today: LocalDate = LocalDate.now(),
@@ -149,6 +153,8 @@ fun DashboardScreen(uiState: DashboardUiState) {
       HeroStatusCard(
         counts = uiState.apps + uiState.folders,
         lastActionLabel = uiState.lastActionLabel,
+        processing = uiState.processing,
+        fileProgress = uiState.fileProgress,
         modifier = pad.fillMaxWidth(),
       )
 
@@ -195,9 +201,11 @@ fun DashboardScreen(uiState: DashboardUiState) {
 private fun HeroStatusCard(
   counts: VisibilityCounts,
   lastActionLabel: String,
+  processing: Boolean,
+  fileProgress: FileProgress?,
   modifier: Modifier = Modifier,
 ) {
-  val status = counts.dashboardStatus
+  val status = if (processing) DashboardStatus.PARTIALLY_HIDDEN else counts.dashboardStatus
   val scheme = MaterialTheme.colorScheme
   val containerColor by
     animateColorAsState(
@@ -227,6 +235,8 @@ private fun HeroStatusCard(
       animationSpec = tween(260),
       label = "wolf-alpha",
     )
+  val showProgress = rememberProcessingVisible(fileProgress != null)
+  val live = fileProgress?.takeIf { showProgress }
   val progress by
     animateFloatAsState(
       targetValue = if (counts.total > 0) counts.hidden.toFloat() / counts.total else 0f,
@@ -277,11 +287,22 @@ private fun HeroStatusCard(
             } else {
               pluralStringResource(R.plurals.dashboard_item_count, counts.total, counts.total)
             }
+          val detail =
+            if (live == null) lastActionLabel
+            else {
+              val label =
+                when (live.action) {
+                  Hider.Action.HIDE -> R.string.dashboard_hiding_progress
+                  Hider.Action.UNHIDE -> R.string.dashboard_revealing_progress
+                  null -> R.string.dashboard_processing_progress
+                }
+              stringResource(label, live.percent)
+            }
           Text(
-            text = if (lastActionLabel.isBlank()) countText else "$countText · $lastActionLabel",
+            text = if (detail.isBlank()) countText else "$countText · $detail",
             style = MaterialTheme.typography.bodySmall,
             color = contentColor.copy(alpha = 0.72f),
-            maxLines = 1,
+            maxLines = if (live == null) 1 else 2,
             overflow = TextOverflow.Ellipsis,
           )
         }
