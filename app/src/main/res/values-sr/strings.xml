@@ -25,6 +25,8 @@
     <string name="shizuku_hidden_api_error">Amarok није успео да приступи Android менаџеру пакета (IPackageManager).</string>
     <string name="dynamic_color_description">Користите боје позадине екрана.</string>
     <string name="password">Лозинка</string>
+    <string name="show_password">Прикажи лозинку</string>
+    <string name="hide_password">Сакриј лозинку</string>
     <string name="shizuku_pre_v11">Ажурирајте Shizuku на верзију 11 или новију.</string>
     <string name="show_debug_info">Информације о отклањању грешака</string>
     <string name="apphider_root">Root</string>
@@ -122,6 +124,7 @@
     <string name="check_update_description">Тренутна верзија: %s</string>
     <string name="apphider_not_ava_title">Начин сакривања није доступан</string>
     <string name="disguise_description">Маскирајте Amarok у апликацију календара.</string>
+    <string name="disguise_dialog_message">Икону апликације Amarok у покретачу замениће икона календара. Када је додирнете, отвориће се календар. Догађаји се чувају само на овом уређају и видљиви су и пре него што откључате Amarok.\n\nДа бисте отворили Amarok, <b>притисните и задржите годину</b> на врху календара.</string>
     <string name="security">Безбедност</string>
     <string name="hidden_status">Сакривено</string>
     <string name="app_lock">Закључавање апликације</string>

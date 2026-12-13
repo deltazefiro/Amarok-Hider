@@ -159,6 +159,8 @@
     <string name="quick_hide_notification_content">탭하면 모든 항목이 숨겨집니다.</string>
     <string name="invalid_action">알 수 없는 작업: %s</string>
     <string name="password">비밀번호</string>
+    <string name="show_password">비밀번호 표시</string>
+    <string name="hide_password">비밀번호 숨기기</string>
     <string name="unlock">잠금 해제</string>
     <string name="unlock_required">잠금 해제 필요</string>
     <string name="password_incorrect">비밀번호가 올바르지 않습니다. 다시 시도하세요.</string>
@@ -201,6 +203,7 @@
     <string name="app_name_calendar">캘린더</string>
     <string name="disguise">캘린더로 위장</string>
     <string name="disguise_description">Amarok을 캘린더 앱으로 위장합니다.</string>
+    <string name="disguise_dialog_message">런처에서 Amarok 아이콘이 캘린더 아이콘으로 바뀝니다. 아이콘을 탭하면 캘린더가 열립니다. 일정은 이 기기에만 저장되며 Amarok의 잠금을 해제하기 전에도 볼 수 있습니다.\n\nAmarok을 열려면 캘린더 상단의 <b>연도를 길게 누르세요</b>.</string>
     <string name="hide_amarok_icon">Amarok 아이콘 숨기기</string>
     <string name="hide_amarok_icon_description">런처에서 Amarok 아이콘을 숨깁니다. 앱을 열려면 전화 앱에서 %1$s 코드를 입력하세요.</string>
     <string name="disable_security_when_unhidden">보이는 항목이 있으면 잠금 건너뛰기</string>

@@ -6,14 +6,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import deltazero.amarok.apphider.AppHider
 import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.core.Hider
 import deltazero.amarok.core.LockTrigger
 import deltazero.amarok.core.SettingsRepository
 import deltazero.amarok.core.SettingsSnapshot
 import deltazero.amarok.core.ShellCommand
-import deltazero.amarok.filehider.FileHider
 import deltazero.amarok.filehider.FileHiderMode
 import deltazero.amarok.utils.AppCenterUtil
 import deltazero.amarok.utils.LauncherIconController
@@ -57,8 +55,6 @@ constructor(
         WorkmodeSettingsState(
           appHiderMode = settings.appHiderMode,
           fileHiderMode = settings.fileHiderMode,
-          appHiderName = AppHider.build(application, settings.appHiderMode).name,
-          fileHiderName = FileHider.build(application, settings.fileHiderMode, settings).name,
           appHiderErrorResId = appError,
           fileHiderErrorResId = fileError,
           obfuscateLevel = settings.obfuscateLevel,

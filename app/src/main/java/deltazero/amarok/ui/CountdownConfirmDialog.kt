@@ -5,6 +5,8 @@ import android.os.Handler
 import android.os.Looper
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import deltazero.amarok.R
 
@@ -18,54 +20,42 @@ class CountdownConfirmDialog private constructor(builder: Builder) {
   private val onCancelAction: Runnable? = builder.onCancelAction
 
   fun show() {
-    val dialogBuilder = MaterialAlertDialogBuilder(context)
-    dialogBuilder.setTitle(title)
-    if (contentLayout != null) dialogBuilder.setView(contentLayout)
-    else dialogBuilder.setMessage(message)
+    val dialog =
+      MaterialAlertDialogBuilder(context)
+        .setTitle(title)
+        .apply { if (contentLayout != null) setView(contentLayout) else setMessage(message) }
+        .setPositiveButton(R.string.confirm) { _, _ -> onConfirmAction?.run() }
+        .setNegativeButton(android.R.string.cancel) { _, _ -> onCancelAction?.run() }
+        .show()
 
-    // Positive button (initially disabled)
-    dialogBuilder.setPositiveButton(android.R.string.ok) { _, _ -> onConfirmAction?.run() }
-
-    // Negative button
-    dialogBuilder.setNegativeButton(android.R.string.cancel) { _, _ -> onCancelAction?.run() }
-
-    val dialog = dialogBuilder.create()
-    dialog.show()
-
-    // Disable the positive button initially and set countdown text
-    val positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-    if (positiveButton != null) {
-      positiveButton.isEnabled = false
-      positiveButton.text = context.getString(R.string.confirm_with_countdown, countdownSeconds)
-    }
-
-    // Start countdown
-    val finalDialog = dialog
+    val button = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
     val handler = Handler(Looper.getMainLooper())
-    val countdown = intArrayOf(countdownSeconds)
+    val countdown =
+      object : Runnable, DefaultLifecycleObserver {
+        private var remaining = countdownSeconds
 
-    val countdownRunnable =
-      object : Runnable {
+        override fun onDestroy(owner: LifecycleOwner) {
+          dialog.dismiss()
+        }
+
         override fun run() {
-          if (countdown[0] > 0 && finalDialog.isShowing) {
-            countdown[0]--
-            val button = finalDialog.getButton(AlertDialog.BUTTON_POSITIVE)
-            if (button != null) {
-              if (countdown[0] > 0) {
-                button.text = context.getString(R.string.confirm_with_countdown, countdown[0])
-              } else {
-                button.text = context.getString(R.string.confirm)
-                button.isEnabled = true
-              }
-            }
-            if (countdown[0] > 0) {
-              handler.postDelayed(this, 1000)
-            }
+          button.isEnabled = remaining <= 0
+          if (remaining > 0) {
+            button.text = context.getString(R.string.confirm_with_countdown, remaining)
+            remaining--
+            handler.postDelayed(this, 1000)
+          } else {
+            button.setText(R.string.confirm)
           }
         }
       }
-
-    handler.postDelayed(countdownRunnable, 1000)
+    val lifecycle = (context as? LifecycleOwner)?.lifecycle
+    lifecycle?.addObserver(countdown)
+    dialog.setOnDismissListener {
+      handler.removeCallbacks(countdown)
+      lifecycle?.removeObserver(countdown)
+    }
+    countdown.run()
   }
 
   class Builder internal constructor(internal val context: Context) {

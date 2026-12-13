@@ -123,6 +123,8 @@
     <string name="dynamic_color_description">Usa i colori dello sfondo.</string>
     <string name="warning">ATTENZIONE</string>
     <string name="password">Password</string>
+    <string name="show_password">Mostra password</string>
+    <string name="hide_password">Nascondi password</string>
     <string name="filehider_none_description">Scegli un metodo per iniziare a nascondere i file.</string>
     <string name="filehider_chmod_description">Limita l\'accesso ai file modificandone i permessi. È necessario l\'accesso root.</string>
     <string name="close_disguise_spotlight_tip">Tocca e tieni premuto l\'anno per aprire Amarok.</string>
@@ -146,6 +148,7 @@
     <string name="filehider_not_ava_title">Impossibile nascondere i file</string>
     <string name="participate_translation_description">Aiutaci a tradurre Amarok nella tua lingua.</string>
     <string name="disguise_description">Fai apparire Amarok come un\'app di calendario.</string>
+    <string name="disguise_dialog_message">Nel launcher, l’icona di un calendario sostituirà quella di Amarok. Toccandola si aprirà un calendario. Gli eventi vengono salvati solo su questo dispositivo e sono visibili anche prima di sbloccare Amarok.\n\nPer aprire Amarok, <b>tieni premuto l’anno</b> nella parte superiore del calendario.</string>
     <string name="calendar_about">Pure Calendar | di @koramA</string>
     <string name="calendar_today">Oggi</string>
     <string name="calendar_jump">Vai al mese</string>

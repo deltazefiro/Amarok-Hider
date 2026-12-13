@@ -8,14 +8,11 @@ import deltazero.amarok.core.SettingsSnapshot
 import deltazero.amarok.core.ShellCommand
 import deltazero.amarok.filehider.FileHiderMode
 import deltazero.amarok.utils.AppCenterUtil
-import deltazero.amarok.utils.XHideModuleBridge
 import deltazero.amarok.utils.XHideStatus
 
 data class WorkmodeSettingsState(
   val appHiderMode: AppHiderMode = AppHiderMode.NONE,
   val fileHiderMode: FileHiderMode = FileHiderMode.NONE,
-  val appHiderName: String = "",
-  val fileHiderName: String = "",
   val appHiderErrorResId: Int = 0,
   val fileHiderErrorResId: Int = 0,
   val obfuscateLevel: Int = 0,
@@ -31,7 +28,7 @@ data class XHideSettingsState(
 
   constructor(
     settings: SettingsSnapshot,
-    status: XHideStatus = XHideModuleBridge.status.value,
+    status: XHideStatus,
   ) : this(
     status = status,
     enabled = settings.xHideEnabled,

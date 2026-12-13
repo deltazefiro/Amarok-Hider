@@ -100,6 +100,8 @@
     <string name="quick_hide_notification_content">Нажмите, чтобы скрыть всё.</string>
     <string name="invalid_action">Неизвестное действие: %s</string>
     <string name="password">Пароль</string>
+    <string name="show_password">Показать пароль</string>
+    <string name="hide_password">Скрыть пароль</string>
     <string name="confirm_password">Подтвердить пароль</string>
     <string name="set_password">Установить пароль</string>
     <string name="show_about">Об Amarok</string>
@@ -119,6 +121,7 @@
     <string name="chmod_samsung_warning">После использования Chmod некоторые устройства Samsung переставали загружаться. Используйте этот способ на свой страх и риск. Подробнее — в обсуждении проблемы № 105 на GitHub.</string>
     <string name="warning">ВНИМАНИЕ</string>
     <string name="disguise_description">Замаскируйте Amarok под приложение-календарь.</string>
+    <string name="disguise_dialog_message">В меню приложений вместо значка Amarok появится значок календаря. При нажатии на него откроется календарь. События хранятся только на этом устройстве и видны ещё до разблокировки Amarok.\n\nЧтобы открыть Amarok, <b>нажмите и удерживайте год</b> в верхней части календаря.</string>
     <string name="calendar_about">Чистый Календарь | от @koramA</string>
     <string name="calendar_today">Сегодня</string>
     <string name="calendar_jump">Перейти к месяцу</string>

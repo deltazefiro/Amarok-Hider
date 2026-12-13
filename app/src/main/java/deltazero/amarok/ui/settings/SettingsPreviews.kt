@@ -17,8 +17,6 @@ internal fun previewState() =
       WorkmodeSettingsState(
         appHiderMode = AppHiderMode.ROOT,
         fileHiderMode = FileHiderMode.OBFUSCATE,
-        appHiderName = "Root",
-        fileHiderName = "Obfuscate",
         obfuscateLevel = 1,
       ),
     xHide =

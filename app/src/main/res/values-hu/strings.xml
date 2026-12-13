@@ -79,6 +79,8 @@
     <string name="quick_hide_notification_title">Gyorsrejtés</string>
     <string name="quick_hide_notification_content">Koppints ide az összes elem elrejtéséhez.</string>
     <string name="password">Jelszó</string>
+    <string name="show_password">Jelszó megjelenítése</string>
+    <string name="hide_password">Jelszó elrejtése</string>
     <string name="unlock">Feloldás</string>
     <string name="password_incorrect">Hibás jelszó. Próbáld újra.</string>
     <string name="app_lock">Alkalmazás zárolása</string>
@@ -134,6 +136,7 @@
     <string name="app_name_calendar">Naptár</string>
     <string name="disguise">Álcázás naptárként</string>
     <string name="disguise_description">Az Amarok álcázása naptáralkalmazásként.</string>
+    <string name="disguise_dialog_message">Az alkalmazásindítóban az Amarok ikonját egy naptárikon váltja fel. Ha rákoppint, megnyílik a naptár. Az események csak ezen az eszközön tárolódnak, és az Amarok feloldása előtt is láthatók.\n\nAz Amarok megnyitásához <b>tartsa nyomva az évszámot</b> a naptár tetején.</string>
     <string name="calendar_about">Pure Calendar | Készítette: @koramA</string>
     <string name="calendar_today">Ma</string>
     <string name="calendar_jump">Ugrás hónapra</string>

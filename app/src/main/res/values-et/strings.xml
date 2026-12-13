@@ -20,6 +20,8 @@
     <string name="confirm_password">Korda salasõna</string>
     <string name="set_hide_files">Vali peidetavad kaustad</string>
     <string name="password">Salasõna</string>
+    <string name="show_password">Näita parooli</string>
+    <string name="hide_password">Peida parool</string>
     <string name="panic_button">Ujuv peitmisnupp</string>
     <string name="password_incorrect">Vale salasõna. Proovi uuesti.</string>
     <string name="usage">Kasutusjuhend</string>
@@ -213,6 +215,7 @@
     <string name="dark_theme_light">Hele</string>
     <string name="dark_theme_dark">Tume</string>
     <string name="disguise_description">Maskeeri Amarok kalendrirakenduseks.</string>
+    <string name="disguise_dialog_message">Rakenduste käivitajas asendatakse Amaroki ikoon kalendriikooniga. Seda puudutades avaneb kalender. Sündmused salvestatakse ainult sellesse seadmesse ja need on nähtavad ka enne Amaroki lukust avamist.\n\nAmaroki avamiseks <b>vajuta pikalt aastaarvule</b> kalendri ülaosas.</string>
     <string name="hide_amarok_icon">Peida Amaroki ikoon</string>
     <string name="hide_amarok_icon_description">Eemalda Amarok rakenduste käivitajast. Avamiseks sisesta rakenduses Telefon kood %1$s.</string>
     <string name="disable_security_when_unhidden">Jäta lukustus vahele, kui mõni üksus on nähtav</string>

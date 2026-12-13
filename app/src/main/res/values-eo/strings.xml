@@ -30,6 +30,8 @@
     <string name="appearance">Aspekto</string>
     <string name="notification">Servo por rapida kaŝado</string>
     <string name="password">Pasvorto</string>
+    <string name="show_password">Montri pasvorton</string>
+    <string name="hide_password">Kaŝi pasvorton</string>
     <string name="app_name_calendar">Kalendaro</string>
     <string name="filehider_none">Malŝaltita</string>
     <string name="welcome_title">Bonvenon al Amarok</string>
@@ -211,6 +213,7 @@
     <string name="dark_theme_dark">Malhela</string>
     <string name="disguise">Kalendara masko</string>
     <string name="disguise_description">Alivesti Amarok kiel kalendaran aplikaĵon.</string>
+    <string name="disguise_dialog_message">Kalendara piktogramo anstataŭigos tiun de Amarok en la lanĉilo. Tuŝu ĝin por malfermi kalendaron. Eventoj restas nur en ĉi tiu aparato kaj videblas eĉ antaŭ ol vi malŝlosas Amarok.\n\nPor malfermi Amarok, <b>longe premu la jaron</b> supre de la kalendaro.</string>
     <string name="hide_amarok_icon">Kaŝi la piktogramon de Amarok</string>
     <string name="hide_amarok_icon_description">Forigi Amarok el la lanĉilo. Por malfermi ĝin, tajpu %1$s en la aplikaĵo Telefono.</string>
     <string name="disable_security_when_unhidden">Preterlasi ŝlosadon se eroj estas videblaj</string>

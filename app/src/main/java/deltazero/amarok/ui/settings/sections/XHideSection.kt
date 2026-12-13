@@ -51,7 +51,7 @@ internal fun XHideSection(state: XHideSettingsState, actions: XHideActions) {
     color = MaterialTheme.colorScheme.onSurfaceVariant,
     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
   )
-  val active = state.status is XHideStatus.Active
+  val active = state.isActive
   Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
     SettingsCardSegment(index = 0, count = if (active) 2 else 1) {
       ModuleStatusTile(status = state.status, modifier = Modifier.padding(16.dp))

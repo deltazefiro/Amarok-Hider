@@ -110,6 +110,8 @@
     <string name="notification_permission_request_title">Benachrichtigungen erlauben?</string>
     <string name="notification_permission_denied">Für das schnelle Verstecken müssen Benachrichtigungen erlaubt sein.</string>
     <string name="password">Passwort</string>
+    <string name="show_password">Passwort anzeigen</string>
+    <string name="hide_password">Passwort ausblenden</string>
     <string name="unlock_required">Entsperren notwendig</string>
     <string name="force_unhide_description">Versuchen, alle Elemente einzublenden, wenn „Einblenden“ nicht funktioniert.</string>
     <string name="force_unhide_confirm_msg"><b>Dabei können Ihre Dateien beschädigt werden.</b> Verwenden Sie diese Funktion nur, wenn „Einblenden“ nicht funktioniert hat.\n\nLaufende Versteckvorgänge rückgängig machen und versuchen, alle verwalteten Elemente einzublenden?</string>
@@ -136,6 +138,7 @@
     <string name="app_name_calendar">Kalender</string>
     <string name="disguise">Tarnung als Kalender</string>
     <string name="disguise_description">Tarnt Amarok als Kalender.</string>
+    <string name="disguise_dialog_message">Im Launcher ersetzt ein Kalendersymbol das Amarok-Symbol. Wenn du darauf tippst, öffnet sich ein Kalender. Termine bleiben auf diesem Gerät und sind schon sichtbar, bevor du Amarok entsperrst.\n\nUm Amarok zu öffnen, <b>halte die Jahreszahl</b> oben im Kalender <b>gedrückt</b>.</string>
     <string name="quick_hide_notification_description">Damit der Dienst weiterläuft, muss er eine Benachrichtigung anzeigen. Tippen Sie darauf, um alles zu verstecken.</string>
     <string name="calendar_about">Pure Calendar | von @koramA</string>
     <string name="calendar_today">Heute</string>

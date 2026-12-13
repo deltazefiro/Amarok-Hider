@@ -102,6 +102,8 @@
     <string name="obfuscate_file_header_description">גם הבתים הראשונים בכל קובץ ישתנו כדי שרוב היישומים לא יזהו אותו. ייתכן שהטקסט יישאר קריא.</string>
     <string name="invalid_action">פעולה לא מוכרת: %s</string>
     <string name="password">סיסמה</string>
+    <string name="show_password">הצגת הסיסמה</string>
+    <string name="hide_password">הסתרת הסיסמה</string>
     <string name="unlock">פתיחה</string>
     <string name="unlock_required">נדרשת פתיחת נעילה</string>
     <string name="password_incorrect">סיסמה שגויה. נסו שוב.</string>
@@ -175,6 +177,7 @@
     <string name="app_name_calendar">לוח שנה</string>
     <string name="disguise">הסוואה כלוח שנה</string>
     <string name="disguise_description">הסוואת Amarok כאפליקציית לוח שנה.</string>
+    <string name="disguise_dialog_message">סמל של לוח שנה יחליף את הסמל של Amarok במפעיל האפליקציות. הקשה עליו תפתח לוח שנה. האירועים נשמרים במכשיר הזה בלבד וניתן לראות אותם גם לפני ביטול הנעילה של Amarok.\n\nכדי לפתוח את Amarok, יש <b>ללחוץ לחיצה ארוכה על השנה</b> בראש לוח השנה.</string>
     <string name="filehider_not_ava_title">הסתרת קבצים לא זמינה</string>
     <string name="filehider_none">מושבת</string>
     <string name="filehider_none_description">כדי להתחיל להסתיר קבצים יש לבחור שיטה.</string>

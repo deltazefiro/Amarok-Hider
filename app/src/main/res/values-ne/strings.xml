@@ -163,6 +163,8 @@
     <string name="quick_hide_notification_content">सबै आइटम लुकाउन ट्याप गर्नुहोस्।</string>
     <string name="invalid_action">अज्ञात कार्य: %s</string>
     <string name="password">पासवर्ड</string>
+    <string name="show_password">पासवर्ड देखाउनुहोस्</string>
+    <string name="hide_password">पासवर्ड लुकाउनुहोस्</string>
     <string name="unlock">अनलक गर्नुहोस्</string>
     <string name="unlock_required">अनलक गर्नुपर्छ</string>
     <string name="password_incorrect">पासवर्ड गलत छ। फेरि प्रयास गर्नुहोस्।</string>
@@ -205,6 +207,7 @@
     <string name="app_name_calendar">पात्रो</string>
     <string name="disguise">पात्रोको भेष</string>
     <string name="disguise_description">Amarok लाई पात्रो एप जस्तो देखाउनुहोस्।</string>
+    <string name="disguise_dialog_message">लन्चरमा Amarok को आइकनको सट्टा पात्रोको आइकन देखिनेछ। त्यसमा ट्याप गर्दा पात्रो खुल्नेछ। कार्यक्रमहरू यो डिभाइसमा मात्र सुरक्षित हुन्छन् र Amarok अनलक गर्नुअघि पनि देखिन्छन्।\n\nAmarok खोल्न पात्रोको माथि रहेको <b>वर्षलाई केही बेर थिचिराख्नुहोस्</b>।</string>
     <string name="hide_amarok_icon">Amarok को आइकन लुकाउनु</string>
     <string name="hide_amarok_icon_description">लन्चरबाट Amarok हटाउनुहोस्। खोल्न %1$s डायल गर्नुहोस्।</string>
     <string name="disable_security_when_unhidden">आइटम देखिँदा लक नगर्नुहोस्</string>

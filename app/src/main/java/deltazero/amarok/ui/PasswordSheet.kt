@@ -90,7 +90,8 @@ internal fun PasswordField(
     textStyle = MaterialTheme.typography.bodyMedium,
     isError = error != null,
     supportingText = error?.let { { Text(it) } },
-    visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+    visualTransformation =
+      if (visible) VisualTransformation.None else PasswordVisualTransformation(),
     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
     trailingIcon = {
       IconButton(onClick = { visible = !visible }) {

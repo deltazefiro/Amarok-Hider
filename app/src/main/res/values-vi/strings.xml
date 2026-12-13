@@ -159,6 +159,8 @@
     <string name="quick_hide_notification_content">Nhấn để ẩn tất cả các mục.</string>
     <string name="invalid_action">Thao tác không xác định: %s</string>
     <string name="password">Mật khẩu</string>
+    <string name="show_password">Hiện mật khẩu</string>
+    <string name="hide_password">Ẩn mật khẩu</string>
     <string name="unlock">Mở khóa</string>
     <string name="unlock_required">Cần mở khóa</string>
     <string name="password_incorrect">Mật khẩu không đúng. Hãy thử lại.</string>
@@ -201,6 +203,7 @@
     <string name="app_name_calendar">Lịch</string>
     <string name="disguise">Ngụy trang thành ứng dụng lịch</string>
     <string name="disguise_description">Ngụy trang Amarok thành một ứng dụng lịch.</string>
+    <string name="disguise_dialog_message">Biểu tượng lịch sẽ thay thế biểu tượng Amarok trong trình khởi chạy. Khi bạn chạm vào biểu tượng này, lịch sẽ mở ra. Các sự kiện chỉ được lưu trên thiết bị này và có thể xem được trước khi bạn mở khóa Amarok.\n\nĐể mở Amarok, hãy <b>nhấn giữ năm</b> ở đầu lịch.</string>
     <string name="hide_amarok_icon">Ẩn biểu tượng Amarok</string>
     <string name="hide_amarok_icon_description">Ẩn Amarok khỏi trình khởi chạy. Bấm %1$s trên bàn phím điện thoại để mở Amarok.</string>
     <string name="disable_security_when_unhidden">Bỏ qua khóa khi có mục đang hiển thị</string>

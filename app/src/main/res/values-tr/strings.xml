@@ -102,6 +102,8 @@
     <string name="notification_permission_denied">Hızlı gizleme için bildirim izni gerekir.</string>
     <string name="quick_hide_notification_title">Hızlı gizleme</string>
     <string name="password">Parola</string>
+    <string name="show_password">Parolayı göster</string>
+    <string name="hide_password">Parolayı gizle</string>
     <string name="unlock">Kilidi aç</string>
     <string name="unlock_required">Kilit açma gerekli</string>
     <string name="password_incorrect">Parola yanlış. Tekrar deneyin.</string>
@@ -134,6 +136,7 @@
     <string name="force_unhide">Zorla göster</string>
     <string name="participate_translation_description">Kendi dilinizde çeviri yaparak katkıda bulunun.</string>
     <string name="disguise_description">Amarok\'u bir takvim uygulaması olarak göstererek sakla.</string>
+    <string name="disguise_dialog_message">Başlatıcıda Amarok simgesinin yerini bir takvim simgesi alır. Bu simgeye dokunduğunuzda takvim açılır. Etkinlikler yalnızca bu cihazda saklanır ve Amarok’un kilidini açmadan önce de görülebilir.\n\nAmarok’u açmak için takvimin üst kısmındaki <b>yıla basılı tutun</b>.</string>
     <string name="calendar_about">Pure Calendar | @koramA tarafından yapıldı</string>
     <string name="calendar_today">Bugün</string>
     <string name="calendar_jump">Aya git</string>

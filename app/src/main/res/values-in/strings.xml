@@ -63,6 +63,8 @@
     <string name="dynamic_color_description">Gunakan warna dari wallpaper Anda.</string>
     <string name="warning">PERINGATAN</string>
     <string name="password">Kata sandi</string>
+    <string name="show_password">Tampilkan kata sandi</string>
+    <string name="hide_password">Sembunyikan kata sandi</string>
     <string name="filehider_none_description">Pilih metode untuk mulai menyembunyikan file.</string>
     <string name="shizuku_pre_v11">Perbarui Shizuku ke versi 11 atau yang lebih baru.</string>
     <string name="apphider_root">Root</string>
@@ -140,6 +142,7 @@
     <string name="password_mismatch_error">Kata sandi tidak cocok.</string>
     <string name="apphider_not_ava_title">Metode penyembunyian tidak tersedia</string>
     <string name="disguise_description">Samarkan Amarok sebagai aplikasi kalender.</string>
+    <string name="disguise_dialog_message">Ikon kalender akan menggantikan ikon Amarok di peluncur. Ketuk ikon tersebut untuk membuka kalender. Acara hanya disimpan di perangkat ini dan dapat dilihat sebelum Anda membuka kunci Amarok.\n\nUntuk membuka Amarok, <b>sentuh dan tahan angka tahun</b> di bagian atas kalender.</string>
     <string name="security">Keamanan</string>
     <string name="app_lock">Kunci aplikasi</string>
     <string name="obfuscate_text_file_description_enhanced">Gunakan deteksi jenis file Android untuk menemukan dan mengacak file teks berukuran hingga 10 MB. Ini dapat memperlambat proses penyembunyian.</string>

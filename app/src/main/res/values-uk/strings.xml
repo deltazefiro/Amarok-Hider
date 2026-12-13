@@ -109,6 +109,8 @@
     <string name="password_mismatch_error">Паролі не збігаються.</string>
     <string name="biometric_auth">Розблокування за біометричними даними</string>
     <string name="password">Пароль</string>
+    <string name="show_password">Показати пароль</string>
+    <string name="hide_password">Приховати пароль</string>
     <string name="unlock_required">Потрібно розблокувати</string>
     <string name="unlock">Розблокувати</string>
     <string name="set_password">Встановити пароль</string>
@@ -200,6 +202,7 @@
     <string name="disable_toasts">Приховати повідомлення про стан</string>
     <string name="apphider_not_activated_title">Приховування застосунків вимкнено</string>
     <string name="disguise_description">Замаскувати Amarok під календар.</string>
+    <string name="disguise_dialog_message">У меню програм замість значка Amarok з’явиться значок календаря. Якщо торкнутися його, відкриється календар. Події зберігаються лише на цьому пристрої та відображаються ще до розблокування Amarok.\n\nЩоб відкрити Amarok, <b>натисніть і утримуйте рік</b> угорі календаря.</string>
     <string name="welcome_msg">Amarok — безкоштовний застосунок із відкритим кодом, який приховує застосунки та файли на вашому пристрої.\n\n<b>Amarok не шифрує ваші файли.</b> Не розраховуйте, що він захистить ваші конфіденційні файли чи застосунки.\n\nAmarok надається без жодних гарантій. Ви несете відповідальність за будь-які втрати чи шкоду, спричинені його використанням.</string>
     <string name="disable_toasts_description">Не показувати повідомлення після приховування чи показу елементів.</string>
     <string name="apphider_not_activated_msg">Спочатку виберіть спосіб приховування застосунків у налаштуваннях.</string>

@@ -78,50 +78,44 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 
 **ViewModels:**
 - `MainViewModel.kt` — managed and hidden counts, hider mode names, and activity labels for `DashboardScreen`.
-- `AppsViewModel.kt` — resolved managed apps, hidden membership, and per-app actions. The grid refreshes metadata on resume and tracks selections while the picker is open. It shows placeholders based on the managed count during initial loading or when a new selection has no matches in the cached package list.
 - `FilesViewModel.kt` — managed folders list, per-folder hidden/processing state, add/remove/hide/unhide actions
 - `settings/SettingsViewModel.kt` — settings state and action methods
-- `AppPickerViewModel.kt` — app picker for selecting which apps to hide (used by `AppPickerScreen`)
 
 **Files:** Only visible, idle folders allow swipe removal. Starting a hide dismisses an open confirmation. Once confirmed, the removal reservation excludes that folder from new hide/reveal actions.
 
 **Dashboard:** The hero shows Partial during any operation, otherwise Hidden, Partial, or Visible from persisted counts. The count and the Partial bar use persisted membership. After 200 ms of Obfuscate progress, the timestamp gives way to the percentage of eligible files visited across reporting folders. The label follows their direction, or says Processing when they differ. Apps and folders still counting do not affect that percentage or label. Folder previews keep the first name, ellipsized alongside the overflow count when space allows. The History header reserves space for the weekly rate and ellipsizes its title. The heatmap caches locale-aligned calendar dates and keeps each month label in its week column.
 
-**App picker:** `AppPickerScreen.kt` — navigated to from `AppsScreen`'s edit button via NavHost route `app_picker`. The picker and Files share `GroupedListItem` and allow removal only when the controller reports `VISIBLE`.
+**Apps:** At `STARTED`, during the tab slide, `AppsViewModel` resolves only managed packages. It observes selection changes while started and refreshes on return. Matching apps stay visible from the in-memory snapshot; placeholders cover loading without matches. Only `AppPickerViewModel` enumerates all apps. Managed apps sort first on refresh and bypass system/root filters. Both queries include disabled and hidden packages. The picker and Files share `GroupedListItem` and allow removal only when `VISIBLE`.
 
-**App icons:** `AppInfoUtil` publishes metadata without decoding icons. `PackageAppIcon.kt` loads icons on IO for composed picker rows, app-grid cells, and dashboard previews, with fixed-size fallbacks on initial/reset loads or when unavailable. Requests reset when the package name or resource configuration changes; picker and grid icons also reload after a successful metadata refresh, keeping the existing drawable visible during that reload. Dashboard requests use package identity and configuration only. Drawables stay local to each composed item, without a shared cache. Metadata enumeration and label loading remain eager.
+**Icons:** `PackageAppIcon` loads drawables on IO per composed item, without a shared cache. Package or configuration changes reset to a fixed-size placeholder. Unlike Dashboard previews, grid and picker icons also reload after metadata refresh, keeping the previous drawable visible.
 
 ## Settings and Persistence
 
-- The two password sheets share `PasswordSheet` for padding and the themed lock heading. Compose hosts (`MainActivity`, `CalendarActivity`, `SetPasswordFragment`, and `PasswordAuthFragment`) observe settings and pass `dynamicColor` to `AmarokTheme`. Changes update Compose immediately: enabled uses wallpaper colours on Android 12+, while disabled or unsupported uses Amarok's palette. View-based activity colours are applied at startup and still require a restart.
-- UI is implemented under `app/src/main/java/deltazero/amarok/ui/settings/`.
-- `SettingsRoute.kt` wires the screen to `SettingsViewModel`, platform callbacks, and update checks.
-- `SettingsScreen.kt` owns the scaffold and section ordering. In `SettingsComponents.kt`, switches and external-link indicators share a centered trailing slot. Dropdowns anchor to the row’s end, independent of tap position.
-- `PanicButtonColorDialog.kt` keeps hue, saturation, brightness and opacity local to the dialog. Presets preserve opacity. Only OK saves the previewed color.
-- `settings/sections/*.kt` holds one composable file per preference category.
-- `SettingsState.kt` groups `SettingsUiState` into section-specific sub-states; `SettingsActions.kt` mirrors that with section action bundles.
-- Business logic for settings is in `SettingsViewModel.kt`, which derives `SettingsUiState` from repository and `Hider` flows. Actions persist settings through repositories.
+- On creation, `SettingsViewModel` seeds state from current settings, hider errors, XHide status and folder states. It observes those flows while subscribed.
+- Under `ui/settings/`, `SettingsRoute.kt` connects the ViewModel and platform callbacks. `SettingsScreen.kt` orders the sections. `SettingsComponents.kt` aligns switches and external links and anchors dropdowns to the row’s end.
+- `PanicButtonColorDialog` preserves opacity across presets. Only OK saves the preview.
+- `MainActivity`, `CalendarActivity` and both password fragments pass `dynamicColor` to `AmarokTheme`. On Android 12+, Compose applies wallpaper colours immediately when enabled. View-based colours require a restart.
 
-## Preference Categories
+### Preference Categories
 
-Settings sections are defined in `settings/sections/`:
-- Workmode, XHide, Privacy, Quick Hide, [Automation](quick-hide.md#actionreceiver-intent-api), Appearance, Update, About
+`settings/sections/` contains Workmode, XHide, Privacy, Quick Hide, [Automation](quick-hide.md#actionreceiver-intent-api), Appearance, Update and About.
 
 ### To Add a New Setting
 
-1. Add a key, field, default, decoder entry, and setter in `SettingsRepository.kt`.
-2. Add the field to the appropriate section state in `SettingsState.kt` and a corresponding action method to `SettingsViewModel`.
-3. Add the setting UI in the appropriate file under `settings/sections/`. Use `R.drawable.ic_null` as placeholder icon for new options.
+1. Add a key, field, default, decoder entry and setter in `SettingsRepository.kt`.
+2. Update the section state in `SettingsState.kt` and add the action method to `SettingsViewModel`.
+3. Extend the section bundle in `SettingsActions.kt` and wire it in `SettingsRoute.kt`.
+4. Add the control under `settings/sections/`. Use `R.drawable.ic_null` for a placeholder icon.
 
 ## App Lock & Disguise
 
 **Files:** `utils/SecurityUtil.kt`, `ui/SecurityAuthActivity.kt`, `CalendarActivity.kt`, `AmarokActivity.kt`
 
-`SecurityUtil` holds two in-memory flags (`locked`, `disguised`), both defaulting to `true` so a
-cold start is always locked/disguised. `unlock()` / `dismissDisguise()` clear them after auth;
-`lockAndDisguise()` re-arms both. `AmarokActivity.onResume` checks `isDisguiseNeeded` →
-`CalendarActivity`, else `isUnlockRequired` → `SecurityAuthActivity`. Both checks are bypassed when
-`disableSecurityWhenUnhidden` is set and aggregate state is `VISIBLE` (some app or folder is visible, or nothing is managed). The bypass does not apply during processing.
+Setup and unlock share `PasswordSheet` and `PasswordField`. Each field controls its own visibility.
+
+Cold start and `SecurityUtil.lockAndDisguise()` arm both in-memory flags. `AmarokActivity.onResume` checks enabled features in order: calendar disguise, then App Lock. Long-pressing the year in the calendar calls `dismissDisguise()` without unlocking App Lock. Successful authentication calls `unlock()`. Both checks are bypassed when `disableSecurityWhenUnhidden` is set and aggregate state is `VISIBLE`, never during processing.
+
+Enabling calendar disguise requires a ten-second confirmation showing both launcher icons and names. It warns that events stay on the device and are visible before unlock. Cancelling or rotating the device dismisses the confirmation without changing the setting. Disabling disguise is immediate.
 
 **Re-arm timing (`LockTrigger`, persisted as `lockTrigger`, default `SCREEN_OFF`):**
 - `APP_BACKGROUND` — `ProcessLifecycleOwner` `ON_STOP` observer in `AmarokApplication` (covers screen-off too).

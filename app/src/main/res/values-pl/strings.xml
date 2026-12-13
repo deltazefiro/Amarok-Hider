@@ -5,6 +5,8 @@
     <string name="filter">Filtr</string>
     <string name="manually_set_path">Wpisz ścieżkę folderu</string>
     <string name="password">Hasło</string>
+    <string name="show_password">Pokaż hasło</string>
+    <string name="hide_password">Ukryj hasło</string>
     <string name="apphider_root">Root</string>
     <string name="unlock">Odblokuj</string>
     <string name="storage_permission_request_message">Amarok potrzebuje dostępu do wszystkich plików, aby ukrywać i odkrywać wybrane foldery.</string>
@@ -142,6 +144,7 @@
     <string name="disguise">Podszywanie się pod kalendarz</string>
     <string name="filehider_obfuscate">Maskowanie</string>
     <string name="disguise_description">Spraw, by Amarok wyglądał jak aplikacja kalendarza.</string>
+    <string name="disguise_dialog_message">Na liście aplikacji ikonę Amarok zastąpi ikona kalendarza. Jej dotknięcie otworzy kalendarz. Wydarzenia są zapisywane tylko na tym urządzeniu i są widoczne jeszcze przed odblokowaniem Amarok.\n\nAby otworzyć Amarok, <b>naciśnij i przytrzymaj rok</b> u góry kalendarza.</string>
     <string name="hide_amarok_icon">Ukryj ikonę aplikacji Amarok</string>
     <string name="hide_amarok_icon_description">Ukryj Amarok na liście aplikacji. Aby go otworzyć, wpisz %1$s w aplikacji Telefon.</string>
     <string name="disable_security_when_unhidden">Pomijaj blokadę, gdy elementy są widoczne</string>

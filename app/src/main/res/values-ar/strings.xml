@@ -35,6 +35,8 @@
     <string name="shizuku_hidden_api_error">تعذّر على Amarok الوصول إلى مدير حزم Android ‏(IPackageManager).</string>
     <string name="dynamic_color_description">استخدام ألوان من خلفية الشاشة.</string>
     <string name="password">كلمة مرور</string>
+    <string name="show_password">إظهار كلمة المرور</string>
+    <string name="hide_password">إخفاء كلمة المرور</string>
     <string name="shizuku_pre_v11">حدّث Shizuku إلى الإصدار 11 أو أحدث.</string>
     <string name="show_debug_info">معلومات التصحيح</string>
     <string name="apphider_root">Root</string>
@@ -123,6 +125,7 @@
     <string name="check_update_description">الإصدار الحالي: %s</string>
     <string name="apphider_not_ava_title">طريقة الإخفاء غير متاحة</string>
     <string name="disguise_description">تمويه Amarok كتطبيق تقويم.</string>
+    <string name="disguise_dialog_message">ستحل أيقونة تقويم محل أيقونة Amarok في مشغّل التطبيقات. عند النقر عليها، سيفتح التقويم. تُحفظ الأحداث على هذا الجهاز فقط ويمكن الاطلاع عليها قبل فتح قفل Amarok.\n\nلفتح Amarok، <b>اضغط مع الاستمرار على السنة</b> في أعلى التقويم.</string>
     <string name="security">الأمن</string>
     <string name="app_lock">قفل التطبيق</string>
     <string name="obfuscate_text_file_description_enhanced">استخدام ميزة التعرّف على أنواع الملفات في Android لاكتشاف الملفات النصية التي لا يتجاوز حجمها 10 ميغابايت وتشويش محتواها. قد يبطئ ذلك عملية الإخفاء.</string>

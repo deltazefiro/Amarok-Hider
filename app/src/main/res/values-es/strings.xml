@@ -107,6 +107,8 @@
     <string name="confirm_password">Confirmar la contraseña</string>
     <string name="password_length_error">La contraseña debe tener entre 3 y 15 caracteres.</string>
     <string name="password">Contraseña</string>
+    <string name="show_password">Mostrar contraseña</string>
+    <string name="hide_password">Ocultar contraseña</string>
     <string name="password_incorrect">Contraseña incorrecta. Vuelve a intentarlo.</string>
     <string name="app_lock_description">Requiere una contraseña para acceder a Amarok.</string>
     <string name="set_password">Establecer una contraseña</string>
@@ -133,6 +135,7 @@
     <string name="enable_dynamic_color">Color dinámico</string>
     <string name="disguise">Disfraz de calendario</string>
     <string name="disguise_description">Disfraza Amarok como una aplicación de calendario.</string>
+    <string name="disguise_dialog_message">El icono de Amarok en el lanzador se sustituirá por el de un calendario. Al tocarlo, se abrirá un calendario. Los eventos se guardan solo en este dispositivo y se pueden ver antes de desbloquear Amarok.\n\nPara abrir Amarok, <b>mantén pulsado el año</b> en la parte superior del calendario.</string>
     <string name="close_disguise_spotlight_tip">Mantén pulsado el año para abrir Amarok.</string>
     <string name="spotlight_do_not_show_again">NO VOLVER A MOSTRAR</string>
     <string name="app_name_calendar">Calendario</string>

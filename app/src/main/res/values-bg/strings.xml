@@ -163,6 +163,8 @@
     <string name="quick_hide_notification_content">Докоснете, за да скриете всички елементи.</string>
     <string name="invalid_action">Непознато действие: %s</string>
     <string name="password">Парола</string>
+    <string name="show_password">Показване на паролата</string>
+    <string name="hide_password">Скриване на паролата</string>
     <string name="unlock">Отключи</string>
     <string name="unlock_required">Необходимо е отключване</string>
     <string name="password_incorrect">Грешна парола. Опитайте отново.</string>
@@ -205,6 +207,7 @@
     <string name="app_name_calendar">Календар</string>
     <string name="disguise">Маскиране като календар</string>
     <string name="disguise_description">Маскиране на Amarok като приложение за календар.</string>
+    <string name="disguise_dialog_message">Иконата на Amarok в менюто с приложения ще се замени с икона на календар. При докосване ще се отвори календар. Събитията се съхраняват само на това устройство и се виждат дори преди да отключите Amarok.\n\nЗа да отворите Amarok, <b>натиснете и задръжте годината</b> в горната част на календара.</string>
     <string name="hide_amarok_icon">Скриване на иконата на Amarok</string>
     <string name="hide_amarok_icon_description">Премахва Amarok от началния екран и списъка с приложения. Наберете %1$s, за да го отворите.</string>
     <string name="disable_security_when_unhidden">Без заключване при видими елементи</string>

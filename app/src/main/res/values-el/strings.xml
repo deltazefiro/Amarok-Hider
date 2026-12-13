@@ -97,6 +97,8 @@
     <string name="quick_hide_notification_content">Πατήστε για να κρύψετε όλα τα στοιχεία.</string>
     <string name="invalid_action">Άγνωστη ενέργεια: %s</string>
     <string name="password">Κωδικός Πρόσβασης</string>
+    <string name="show_password">Εμφάνιση κωδικού πρόσβασης</string>
+    <string name="hide_password">Απόκρυψη κωδικού πρόσβασης</string>
     <string name="unlock">Ξεκλείδωμα</string>
     <string name="unlock_required">Απαιτείται ξεκλείδωμα</string>
     <string name="password_incorrect">Ο κωδικός πρόσβασης είναι λάθος. Δοκιμάστε ξανά.</string>
@@ -129,6 +131,7 @@
     <string name="app_name_calendar">Ημερολόγιο</string>
     <string name="disguise">Μεταμφίεση σε ημερολόγιο</string>
     <string name="disguise_description">Μεταμφίεση του Amarok ως εφαρμογή ημερολογίου.</string>
+    <string name="disguise_dialog_message">Το εικονίδιο του Amarok στην εφαρμογή εκκίνησης θα αντικατασταθεί από ένα εικονίδιο ημερολογίου. Αν το πατήσετε, θα ανοίξει ένα ημερολόγιο. Τα συμβάντα αποθηκεύονται μόνο σε αυτή τη συσκευή και είναι ορατά πριν ξεκλειδώσετε το Amarok.\n\nΓια να ανοίξετε το Amarok, <b>πατήστε παρατεταμένα το έτος</b> στο επάνω μέρος του ημερολογίου.</string>
     <string name="calendar_about">Καθαρό Ημερολόγιο | από @koramA</string>
     <string name="calendar_today">Σήμερα</string>
     <string name="calendar_jump">Μετάβαση σε μήνα</string>

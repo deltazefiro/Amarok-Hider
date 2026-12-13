@@ -95,6 +95,7 @@
     <string name="block_screenshots_description">Amarok でのスクリーンショット撮影を防ぎ、最近使ったアプリの一覧でプレビューを非表示にします。</string>
     <string name="block_screenshots">スクリーンショットを阻止</string>
     <string name="disguise_description">Amarokをカレンダーとして偽装する。</string>
+    <string name="disguise_dialog_message">ランチャーの Amarok アイコンがカレンダーのアイコンに変わります。タップするとカレンダーが開きます。予定はこの端末にのみ保存され、Amarok のロックを解除する前でも見ることができます。\n\nAmarok を開くには、カレンダー上部の<b>年を長押し</b>してください。</string>
     <string name="participate_translation">翻訳に参加</string>
     <string name="appearance">外観</string>
     <string name="dynamic_color_description">壁紙の色をアプリに適用します。</string>
@@ -166,6 +167,8 @@
     <string name="path_duplicated">このフォルダはすでに選択されているか、リスト内の別のフォルダと範囲が重なっています。</string>
     <string name="notification_channel_name">クイック非表示</string>
     <string name="password">パスワード</string>
+    <string name="show_password">パスワードを表示</string>
+    <string name="hide_password">パスワードを隠す</string>
     <string name="quick_hide_notification_title">クイック非表示</string>
     <string name="quick_hide_notification_content">タップするとすべての項目が非表示になります。</string>
     <string name="invalid_action">不明な操作: %s</string>

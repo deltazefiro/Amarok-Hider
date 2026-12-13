@@ -163,6 +163,8 @@
     <string name="quick_hide_notification_content">എല്ലാ ഇനങ്ങളും മറയ്ക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
     <string name="invalid_action">അജ്ഞാത പ്രവർത്തനം: %s</string>
     <string name="password">പാസ്‌വേഡ്</string>
+    <string name="show_password">പാസ്‌വേഡ് കാണിക്കുക</string>
+    <string name="hide_password">പാസ്‌വേഡ് മറയ്ക്കുക</string>
     <string name="unlock">അൺലോക്ക് ചെയ്യുക</string>
     <string name="unlock_required">അൺലോക്ക് ചെയ്യണം</string>
     <string name="password_incorrect">പാസ്‌വേഡ് തെറ്റാണ്. വീണ്ടും ശ്രമിക്കുക.</string>
@@ -205,6 +207,7 @@
     <string name="app_name_calendar">കലണ്ടർ</string>
     <string name="disguise">കലണ്ടറിന്റെ വേഷത്തിൽ</string>
     <string name="disguise_description">Amarok ഒരു കലണ്ടർ ആപ്പായി കാണിക്കുക.</string>
+    <string name="disguise_dialog_message">ലോഞ്ചറിൽ Amarok ഐക്കണിന് പകരം കലണ്ടർ ഐക്കൺ കാണും. അതിൽ ടാപ്പ് ചെയ്താൽ കലണ്ടർ തുറക്കും. ഇവന്റുകൾ ഈ ഉപകരണത്തിൽ മാത്രമേ സൂക്ഷിക്കൂ. Amarok അൺലോക്ക് ചെയ്യുന്നതിന് മുമ്പും അവ കാണാനാകും.\n\nAmarok തുറക്കാൻ കലണ്ടറിന്റെ മുകളിലെ <b>വർഷത്തിൽ അമർത്തിപ്പിടിക്കുക</b>.</string>
     <string name="hide_amarok_icon">Amarok-ന്റെ ഐക്കൺ മറയ്ക്കുക</string>
     <string name="hide_amarok_icon_description">ലോഞ്ചറിൽ നിന്ന് Amarok നീക്കുക. തുറക്കാൻ %1$s ഡയൽ ചെയ്യുക.</string>
     <string name="disable_security_when_unhidden">ഇനങ്ങൾ ദൃശ്യമാകുമ്പോൾ ലോക്ക് ഒഴിവാക്കുക</string>

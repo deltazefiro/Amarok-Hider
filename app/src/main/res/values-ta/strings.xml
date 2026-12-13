@@ -94,6 +94,8 @@
     <string name="quick_hide_notification_content">அனைத்தையும் மறைக்கத் தட்டவும்.</string>
     <string name="invalid_action">அறியாத செயல்: %s</string>
     <string name="password">கடவுச்சொல்</string>
+    <string name="show_password">கடவுச்சொல்லைக் காட்டு</string>
+    <string name="hide_password">கடவுச்சொல்லை மறை</string>
     <string name="unlock">பூட்டைத் திற</string>
     <string name="unlock_required">பூட்டைத் திறக்க வேண்டும்</string>
     <string name="password_incorrect">கடவுச்சொல் தவறானது. மீண்டும் முயலவும்.</string>
@@ -126,6 +128,7 @@
     <string name="app_name_calendar">நாட்காட்டி</string>
     <string name="disguise">நாட்காட்டி வேடம்</string>
     <string name="disguise_description">அமரோக்கை நாட்காட்டிச் செயலியாகக் காட்டவும்.</string>
+    <string name="disguise_dialog_message">செயலிப் பட்டியலில் அமரோக் சின்னத்திற்குப் பதிலாக நாட்காட்டிச் சின்னம் தோன்றும். அதைத் தட்டினால் நாட்காட்டி திறக்கும். நிகழ்வுகள் இந்தச் சாதனத்தில் மட்டுமே சேமிக்கப்படும். அமரோக்கின் பூட்டைத் திறக்கும் முன்பே அவற்றைப் பார்க்கலாம்.\n\nஅமரோக்கைத் திறக்க, நாட்காட்டியின் மேலே உள்ள <b>ஆண்டை நீண்ட நேரம் அழுத்தவும்</b>.</string>
     <string name="calendar_about">தூய நாட்காட்டி | வழங்கியவர் @koramA</string>
     <string name="calendar_today">இன்று</string>
     <string name="calendar_jump">மாதத்திற்குச் செல்லவும்</string>

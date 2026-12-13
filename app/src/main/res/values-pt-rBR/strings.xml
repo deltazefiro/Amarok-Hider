@@ -65,6 +65,8 @@
     <string name="shizuku_hidden_api_error">O Amarok não conseguiu acessar o gerenciador de pacotes do Android (IPackageManager).</string>
     <string name="dynamic_color_description">Use as cores do seu papel de parede.</string>
     <string name="password">Senha</string>
+    <string name="show_password">Mostrar senha</string>
+    <string name="hide_password">Ocultar senha</string>
     <string name="filehider_none_description">Escolha um método para começar a ocultar arquivos.</string>
     <string name="shizuku_pre_v11">Atualize o Shizuku para a versão 11 ou posterior.</string>
     <string name="apphider_not_ava">Escolha um método de ocultação de apps nas Configurações.</string>
@@ -138,6 +140,7 @@
     <string name="set_hide_apps">Escolher apps para ocultar</string>
     <string name="apphider_not_ava_title">Método de ocultação indisponível</string>
     <string name="disguise_description">Disfarce o Amarok como um aplicativo de calendário.</string>
+    <string name="disguise_dialog_message">Um ícone de calendário substituirá o ícone do Amarok na lista de aplicativos. Ao tocar nele, você verá um calendário. Os eventos ficam salvos apenas neste dispositivo e podem ser vistos antes de desbloquear o Amarok.\n\nPara abrir o Amarok, <b>toque e segure o ano</b> na parte superior do calendário.</string>
     <string name="app_lock">Bloqueio de app</string>
     <string name="obfuscate_text_file_description_enhanced">Use a detecção de tipos de arquivo do Android para identificar e embaralhar arquivos de texto de até 10 MB. Isso pode tornar a ocultação mais lenta.</string>
     <string name="obfuscate_text_file_description">Embaralhe também o conteúdo dos arquivos de texto de até 30 MB, identificados pela extensão.</string>

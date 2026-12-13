@@ -90,6 +90,8 @@
     <string name="quick_hide_notification_title">Pikapiilotus</string>
     <string name="quick_hide_notification_content">Piilota kaikki kohteet napauttamalla.</string>
     <string name="password">Salasana</string>
+    <string name="show_password">Näytä salasana</string>
+    <string name="hide_password">Piilota salasana</string>
     <string name="unlock">Avaa lukitus</string>
     <string name="app_lock">Sovelluksen lukitus</string>
     <string name="app_lock_description">Amarokin käyttöön vaaditaan salasana.</string>
@@ -215,6 +217,7 @@
     <string name="app_name_calendar">Kalenteri</string>
     <string name="disguise">Naamiointi kalenteriksi</string>
     <string name="disguise_description">Naamioi Amarok kalenterisovellukseksi.</string>
+    <string name="disguise_dialog_message">Amarokin kuvakkeen tilalle tulee kalenterikuvake sovellusvalikossa. Sitä napauttamalla avautuu kalenteri. Tapahtumat tallennetaan vain tälle laitteelle ja ne näkyvät jo ennen Amarokin lukituksen avaamista.\n\nAvaa Amarok <b>painamalla pitkään vuosilukua</b> kalenterin yläreunassa.</string>
     <string name="hide_amarok_icon">Piilota Amarokin kuvake</string>
     <string name="hide_amarok_icon_description">Poista Amarok sovellusvalikosta. Avaa se näppäilemällä %1$s Puhelin-sovelluksessa.</string>
     <string name="disable_security_when_unhidden">Ohita lukitus, kun kohteita on näkyvissä</string>

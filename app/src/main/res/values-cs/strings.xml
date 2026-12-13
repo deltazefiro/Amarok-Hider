@@ -171,6 +171,8 @@
     <string name="quick_hide_notification_content">Klepnutím skryjete všechny položky.</string>
     <string name="invalid_action">Neznámá akce: %s</string>
     <string name="password">Heslo</string>
+    <string name="show_password">Zobrazit heslo</string>
+    <string name="hide_password">Skrýt heslo</string>
     <string name="unlock">Odemknout</string>
     <string name="unlock_required">Je nutné odemknutí</string>
     <string name="password_incorrect">Nesprávné heslo. Zkuste to znovu.</string>
@@ -213,6 +215,7 @@
     <string name="app_name_calendar">Kalendář</string>
     <string name="disguise">Převlek za kalendář</string>
     <string name="disguise_description">Maskovat Amarok jako kalendář.</string>
+    <string name="disguise_dialog_message">Ikonu aplikace Amarok v nabídce aplikací nahradí ikona kalendáře. Klepnutím na ni otevřete kalendář. Události se ukládají pouze v tomto zařízení a jsou viditelné i před odemknutím aplikace Amarok.\n\nChcete-li otevřít Amarok, <b>podržte prst na letopočtu</b> v horní části kalendáře.</string>
     <string name="hide_amarok_icon">Skrýt ikonu aplikace Amarok</string>
     <string name="hide_amarok_icon_description">Odebrat Amarok z nabídky aplikací. Otevřete ho zadáním kódu %1$s v aplikaci Telefon.</string>
     <string name="disable_security_when_unhidden">Nezamykat, když je něco viditelné</string>

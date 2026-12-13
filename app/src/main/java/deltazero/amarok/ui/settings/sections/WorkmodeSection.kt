@@ -125,6 +125,46 @@ internal fun WorkmodeSection(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
+private fun <T> HiderModeChips(
+  options: List<HiderModeOption<T>>,
+  selectedMode: T,
+  none: T,
+  hasError: Boolean,
+  enabled: Boolean = true,
+  onSelect: (T) -> Unit,
+) {
+  FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    options.forEach { option ->
+      val isSelected = selectedMode == option.mode
+      val isFailed = isSelected && hasError
+      FilterChip(
+        selected = isSelected,
+        enabled = enabled,
+        onClick = { onSelect(if (isSelected) none else option.mode) },
+        label = { Text(stringResource(option.nameResId)) },
+        colors =
+          if (isFailed)
+            FilterChipDefaults.filterChipColors(
+              selectedContainerColor = MaterialTheme.colorScheme.errorContainer,
+              selectedLabelColor = MaterialTheme.colorScheme.onErrorContainer,
+            )
+          else FilterChipDefaults.filterChipColors(),
+        border =
+          if (isFailed)
+            FilterChipDefaults.filterChipBorder(
+              enabled = true,
+              selected = true,
+              borderColor = MaterialTheme.colorScheme.error,
+              selectedBorderColor = MaterialTheme.colorScheme.error,
+              selectedBorderWidth = 1.dp,
+            )
+          else FilterChipDefaults.filterChipBorder(enabled = true, selected = false),
+      )
+    }
+  }
+}
+
+@Composable
 private fun AppHiderCard(state: WorkmodeSettingsState, setAppHiderMode: (AppHiderMode) -> Unit) {
   val uriHandler = LocalUriHandler.current
   val url = stringResource(R.string.hideapp_doc_url)
@@ -142,34 +182,13 @@ private fun AppHiderCard(state: WorkmodeSettingsState, setAppHiderMode: (AppHide
         style = MaterialTheme.typography.titleSmall,
       )
       Spacer(Modifier.height(8.dp))
-      FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        appHiderModes.forEach { option ->
-          val isSelected = state.appHiderMode == option.mode
-          val isFailed = isSelected && state.appHiderErrorResId != 0
-          FilterChip(
-            selected = isSelected,
-            onClick = { setAppHiderMode(if (isSelected) AppHiderMode.NONE else option.mode) },
-            label = { Text(stringResource(option.nameResId)) },
-            colors =
-              if (isFailed)
-                FilterChipDefaults.filterChipColors(
-                  selectedContainerColor = MaterialTheme.colorScheme.errorContainer,
-                  selectedLabelColor = MaterialTheme.colorScheme.onErrorContainer,
-                )
-              else FilterChipDefaults.filterChipColors(),
-            border =
-              if (isFailed)
-                FilterChipDefaults.filterChipBorder(
-                  enabled = true,
-                  selected = true,
-                  borderColor = MaterialTheme.colorScheme.error,
-                  selectedBorderColor = MaterialTheme.colorScheme.error,
-                  selectedBorderWidth = 1.dp,
-                )
-              else FilterChipDefaults.filterChipBorder(enabled = true, selected = false),
-          )
-        }
-      }
+      HiderModeChips(
+        options = appHiderModes,
+        selectedMode = state.appHiderMode,
+        none = AppHiderMode.NONE,
+        hasError = state.appHiderErrorResId != 0,
+        onSelect = setAppHiderMode,
+      )
       Spacer(Modifier.height(4.dp))
       Text(
         text = stringResource(selectedAppDesc),
@@ -200,7 +219,6 @@ private fun AppHiderCard(state: WorkmodeSettingsState, setAppHiderMode: (AppHide
   }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FileHiderCard(
   state: WorkmodeSettingsState,
@@ -225,7 +243,7 @@ private fun FileHiderCard(
               Toast.makeText(context, R.string.option_unava_when_hidden, Toast.LENGTH_SHORT).show()
             }
           else Modifier
-        ),
+        )
   ) {
     SettingsCardSegment(index = 0, count = if (showOptions) 2 else 1) {
       Column(modifier = Modifier.padding(16.dp).alpha(fileCardAlpha)) {
@@ -234,35 +252,14 @@ private fun FileHiderCard(
           style = MaterialTheme.typography.titleSmall,
         )
         Spacer(Modifier.height(8.dp))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          fileHiderModes.forEach { option ->
-            val isSelected = state.fileHiderMode == option.mode
-            val isFailed = isSelected && state.fileHiderErrorResId != 0
-            FilterChip(
-              selected = isSelected,
-              enabled = !isHidden,
-              onClick = { setFileHiderMode(if (isSelected) FileHiderMode.NONE else option.mode) },
-              label = { Text(stringResource(option.nameResId)) },
-              colors =
-                if (isFailed)
-                  FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.errorContainer,
-                    selectedLabelColor = MaterialTheme.colorScheme.onErrorContainer,
-                  )
-                else FilterChipDefaults.filterChipColors(),
-              border =
-                if (isFailed)
-                  FilterChipDefaults.filterChipBorder(
-                    enabled = true,
-                    selected = true,
-                    borderColor = MaterialTheme.colorScheme.error,
-                    selectedBorderColor = MaterialTheme.colorScheme.error,
-                    selectedBorderWidth = 1.dp,
-                  )
-                else FilterChipDefaults.filterChipBorder(enabled = true, selected = false),
-            )
-          }
-        }
+        HiderModeChips(
+          options = fileHiderModes,
+          selectedMode = state.fileHiderMode,
+          none = FileHiderMode.NONE,
+          hasError = state.fileHiderErrorResId != 0,
+          enabled = !isHidden,
+          onSelect = setFileHiderMode,
+        )
         Spacer(Modifier.height(4.dp))
         Text(
           text = stringResource(selectedFileDesc),

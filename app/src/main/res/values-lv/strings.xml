@@ -89,6 +89,8 @@
     <string name="not_local_storage_description">Amarok nevar paslēpt mākoņkrātuvē esošas mapes.</string>
     <string name="update_ava">Pieejama jauna versija</string>
     <string name="password">Parole</string>
+    <string name="show_password">Rādīt paroli</string>
+    <string name="hide_password">Slēpt paroli</string>
     <string name="dhizuku_permission_denied">Atļaujiet lietotnei Amarok izmantot Dhizuku.</string>
     <string name="app_name_calendar">Kalendārs</string>
     <string name="hide_all">Paslēpt visu</string>
@@ -252,6 +254,7 @@
     <string name="dark_theme_dark">Tumšs</string>
     <string name="disguise">Maskēšanās par kalendāru</string>
     <string name="disguise_description">Nomaskēt Amarok kā kalendāra lietotni.</string>
+    <string name="disguise_dialog_message">Lietotņu palaidējā Amarok ikonu aizstās kalendāra ikona. Pieskaroties tai, tiks atvērts kalendārs. Notikumi tiek glabāti tikai šajā ierīcē un ir redzami jau pirms Amarok atbloķēšanas.\n\nLai atvērtu Amarok, <b>nospiediet un turiet gadskaitli</b> kalendāra augšdaļā.</string>
     <string name="hide_amarok_icon">Paslēpt Amarok ikonu</string>
     <string name="hide_amarok_icon_description">Noņemt Amarok no palaidēja. Lai atvērtu Amarok, sastādiet %1$s.</string>
     <string name="disable_security_when_unhidden">Nebloķēt, ja ir redzami vienumi</string>

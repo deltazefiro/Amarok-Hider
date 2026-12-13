@@ -27,6 +27,8 @@
     <string name="dynamic_color_description">Použiť farby z tapety.</string>
     <string name="warning">VAROVANIE</string>
     <string name="password">Heslo</string>
+    <string name="show_password">Zobraziť heslo</string>
+    <string name="hide_password">Skryť heslo</string>
     <string name="filehider_none_description">Ak chcete skrývať súbory, vyberte spôsob skrývania.</string>
     <string name="shizuku_pre_v11">Aktualizujte Shizuku na verziu 11 alebo novšiu.</string>
     <string name="show_debug_info">Informácie o ladení</string>
@@ -134,6 +136,7 @@
     <string name="check_update_description">Aktuálna verzia: %s</string>
     <string name="apphider_not_ava_title">Spôsob skrývania nie je k dispozícii</string>
     <string name="disguise_description">Zamaskuje Amarok za aplikáciu kalendára.</string>
+    <string name="disguise_dialog_message">Ikonu aplikácie Amarok v ponuke aplikácií nahradí ikona kalendára. Ťuknutím na ňu otvoríte kalendár. Udalosti sa ukladajú iba v tomto zariadení a sú viditeľné aj pred odomknutím aplikácie Amarok.\n\nAk chcete otvoriť Amarok, <b>podržte prst na roku</b> v hornej časti kalendára.</string>
     <string name="security">Zabezpečenie</string>
     <string name="hidden_status">Skryté</string>
     <string name="app_lock">Zámok aplikácie</string>

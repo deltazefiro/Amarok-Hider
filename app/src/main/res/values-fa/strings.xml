@@ -168,6 +168,8 @@
     <string name="quick_hide_notification_content">برای پنهان کردن همهٔ موارد ضربه بزنید.</string>
     <string name="invalid_action">عمل ناشناخته: %s</string>
     <string name="password">رمز عبور</string>
+    <string name="show_password">نمایش رمز عبور</string>
+    <string name="hide_password">پنهان کردن رمز عبور</string>
     <string name="unlock">باز کردن قفل</string>
     <string name="unlock_required">باید قفل را باز کنید</string>
     <string name="password_incorrect">رمز عبور نادرست است. دوباره امتحان کنید.</string>
@@ -207,6 +209,7 @@
     <string name="app_name_calendar">تقویم</string>
     <string name="disguise">استتار به‌شکل تقویم</string>
     <string name="disguise_description">Amarok را به‌شکل یک برنامهٔ تقویم درآورید.</string>
+    <string name="disguise_dialog_message">در راه‌انداز، نماد تقویم جایگزین نماد Amarok می‌شود. با ضربه زدن روی آن، تقویم باز می‌شود. رویدادها فقط در این دستگاه ذخیره می‌شوند و پیش از باز کردن قفل Amarok هم قابل مشاهده‌اند.\n\nبرای باز کردن Amarok، <b>سال را در بالای تقویم لمس کنید و نگه دارید</b>.</string>
     <string name="hide_amarok_icon">پنهان کردن نماد Amarok</string>
     <string name="hide_amarok_icon_description">نماد Amarok را از راه‌انداز حذف کنید. برای باز کردن آن، کد \u200e%1$s\u200e را شماره‌گیری کنید.</string>
     <string name="disable_security_when_unhidden">بدون قفل هنگام آشکار بودن موارد</string>

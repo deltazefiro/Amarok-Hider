@@ -27,6 +27,8 @@
     <string name="dynamic_color_description">Usar as cores da imagem de fundo.</string>
     <string name="warning">ATENÇÃO</string>
     <string name="password">Palavra-passe</string>
+    <string name="show_password">Mostrar palavra-passe</string>
+    <string name="hide_password">Ocultar palavra-passe</string>
     <string name="filehider_none_description">Escolha um método para começar a ocultar ficheiros.</string>
     <string name="shizuku_pre_v11">Atualize o Shizuku para a versão 11 ou posterior.</string>
     <string name="show_debug_info">Informações de depuração</string>
@@ -133,6 +135,7 @@
     <string name="check_update_description">Versão atual: %s</string>
     <string name="apphider_not_ava_title">Método de ocultação indisponível</string>
     <string name="disguise_description">Disfarçar o Amarok como um calendário.</string>
+    <string name="disguise_dialog_message">O ícone do Amarok no lançador de aplicações será substituído por um ícone de calendário. Ao tocar nele, abrirá um calendário. Os eventos ficam guardados apenas neste dispositivo e são visíveis antes de desbloquear o Amarok.\n\nPara abrir o Amarok, <b>toque sem soltar no ano</b> no topo do calendário.</string>
     <string name="security">Segurança</string>
     <string name="hidden_status">Oculto</string>
     <string name="app_lock">Bloqueio da app</string>

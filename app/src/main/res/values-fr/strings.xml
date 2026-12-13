@@ -64,6 +64,8 @@
     <string name="filter">Filtrer</string>
     <string name="display_system_apps">Afficher les applications système</string>
     <string name="password">Mot de passe</string>
+    <string name="show_password">Afficher le mot de passe</string>
+    <string name="hide_password">Masquer le mot de passe</string>
     <string name="unlock_required">Déverrouillage requis</string>
     <string name="unlock">Déverrouiller</string>
     <string name="password_incorrect">Mot de passe incorrect. Réessayez.</string>
@@ -116,6 +118,7 @@
     <string name="follow_system">Comme le système</string>
     <string name="dynamic_color_description">Utiliser les couleurs de votre fond d’écran.</string>
     <string name="disguise_description">Faire passer Amarok pour une application de calendrier.</string>
+    <string name="disguise_dialog_message">Dans le lanceur d’applications, une icône de calendrier remplacera celle d’Amarok. Appuyez dessus pour ouvrir un calendrier. Les événements sont enregistrés uniquement sur cet appareil et sont visibles avant le déverrouillage d’Amarok.\n\nPour ouvrir Amarok, <b>appuyez longuement sur l’année</b> en haut du calendrier.</string>
     <string name="calendar_about">Pure Calendar | par @koramA</string>
     <string name="calendar_today">Aujourd’hui</string>
     <string name="calendar_jump">Aller au mois</string>

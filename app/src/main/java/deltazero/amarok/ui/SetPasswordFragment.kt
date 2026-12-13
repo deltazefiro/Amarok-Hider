@@ -70,32 +70,35 @@ class SetPasswordFragment : BottomSheetDialogFragment() {
 private fun SetPasswordSheet(onConfirm: (String) -> Unit, onCancel: () -> Unit) {
   var password by remember { mutableStateOf("") }
   var confirmPassword by remember { mutableStateOf("") }
-  var passwordError by remember { mutableStateOf<String?>(null) }
-  var confirmError by remember { mutableStateOf<String?>(null) }
-  val lengthError = stringResource(R.string.password_length_error)
-  val mismatchError = stringResource(R.string.password_mismatch_error)
+  var showError by remember { mutableStateOf(false) }
+  fun hasValidLength() = password.length in 3..15
 
   PasswordSheet(
     title = stringResource(R.string.set_password),
     confirmLabel = stringResource(R.string.ok),
     onConfirm = {
-      when {
-        password.length !in 3..15 -> passwordError = lengthError
-        password != confirmPassword -> confirmError = mismatchError
-        else -> onConfirm(password)
-      }
+      if (hasValidLength() && password == confirmPassword) onConfirm(password) else showError = true
     },
     onCancel = onCancel,
   ) {
-    PasswordField(stringResource(R.string.password), password, passwordError) {
+    PasswordField(
+      label = stringResource(R.string.password),
+      value = password,
+      error =
+        if (showError && !hasValidLength()) stringResource(R.string.password_length_error) else null,
+    ) {
       password = it
-      passwordError = null
-      confirmError = null
+      showError = false
     }
-    PasswordField(stringResource(R.string.confirm_password), confirmPassword, confirmError) {
+    PasswordField(
+      label = stringResource(R.string.confirm_password),
+      value = confirmPassword,
+      error =
+        if (showError && hasValidLength()) stringResource(R.string.password_mismatch_error)
+        else null,
+    ) {
       confirmPassword = it
-      passwordError = null
-      confirmError = null
+      showError = false
     }
   }
 }

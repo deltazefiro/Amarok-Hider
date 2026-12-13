@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class AppPickerUiState(
   val apps: List<AppInfo> = emptyList(),
@@ -40,7 +41,7 @@ constructor(
   @ApplicationContext context: Context,
   private val hiderStateRepo: HiderStateRepository,
 ) : ViewModel() {
-  private val appInfoUtil = AppInfoUtil(context, hiderStateRepo)
+  private val appInfoUtil = AppInfoUtil(context)
 
   private val _isLoading = MutableStateFlow(false)
   private val _searchQuery = MutableStateFlow("")
@@ -50,29 +51,33 @@ constructor(
 
   private val _allApps = MutableStateFlow<List<AppInfo>>(emptyList())
 
-  private val _filteredApps =
-    combine(_allApps, _searchQuery, _showSystemApps, _showRootApps) { _, query, showSystem, showRoot
-      ->
-      appInfoUtil.getFilteredApps(query.ifEmpty { null }, showSystem, showRoot)
+  private val filteredApps =
+    combine(_allApps, hiderStateRepo.managedApps, _searchQuery, _showSystemApps, _showRootApps) {
+      apps,
+      managed,
+      query,
+      showSystem,
+      showRoot ->
+      AppPickerUiState(
+        apps =
+          apps.filter { app ->
+            app.matches(query) &&
+              (app.packageName() in managed ||
+                ((showSystem || !app.isSystemApp) && (showRoot || !app.isRootApp)))
+          },
+        searchQuery = query,
+        showSystemApps = showSystem,
+        showRootApps = showRoot,
+      )
     }
 
   val uiState: StateFlow<AppPickerUiState> =
-    combine(_filteredApps, Hider.appStates, _isLoading, _searchQuery, _pendingWarning) {
-        apps,
+    combine(filteredApps, Hider.appStates, _isLoading, _pendingWarning) {
+        state,
         appStates,
         loading,
-        query,
         warning ->
-        AppPickerUiState(
-          apps = apps,
-          appStates = appStates,
-          isLoading = loading,
-          searchQuery = query,
-          pendingWarning = warning,
-        )
-      }
-      .combine(combine(_showSystemApps, _showRootApps, ::Pair)) { state, (showSystem, showRoot) ->
-        state.copy(showSystemApps = showSystem, showRootApps = showRoot)
+        state.copy(appStates = appStates, isLoading = loading, pendingWarning = warning)
       }
       .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AppPickerUiState())
 
@@ -124,11 +129,16 @@ constructor(
   }
 
   fun refreshApps() {
-    _isLoading.value = true
-    viewModelScope.launch(Dispatchers.IO) {
-      appInfoUtil.refresh()
-      _allApps.value = appInfoUtil.getFilteredApps(null, true, true)
-      _isLoading.value = false
+    if (!_isLoading.compareAndSet(false, true)) return
+    viewModelScope.launch {
+      try {
+        _allApps.value =
+          withContext(Dispatchers.IO) {
+            appInfoUtil.loadInstalledApps(hiderStateRepo.managedApps.value)
+          }
+      } finally {
+        _isLoading.value = false
+      }
     }
   }
 }

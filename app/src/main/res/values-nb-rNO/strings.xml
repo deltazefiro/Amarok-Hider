@@ -173,6 +173,8 @@
     <string name="panic_color_blue">Blå</string>
     <string name="panic_color_violet">Fiolett</string>
     <string name="password">Passord</string>
+    <string name="show_password">Vis passord</string>
+    <string name="hide_password">Skjul passord</string>
     <string name="app_lock_description">Krev passord for å åpne Amarok.</string>
     <string name="biometric_auth">Lås opp med biometri</string>
     <string name="biometric_auth_description">Bruk biometri på enheten i stedet for Amarok-passordet.</string>
@@ -205,6 +207,7 @@
     <string name="app_name_calendar">Kalender</string>
     <string name="disguise">Kamufler som kalender</string>
     <string name="disguise_description">Kamufler Amarok som en kalenderapp.</string>
+    <string name="disguise_dialog_message">Et kalenderikon erstatter Amarok-ikonet i appoversikten. Trykker du på det, åpnes en kalender. Aktiviteter lagres bare på denne enheten og er synlige før du låser opp Amarok.\n\nFor å åpne Amarok må du <b>trykke og holde på årstallet</b> øverst i kalenderen.</string>
     <string name="hide_amarok_icon">Skjul Amarok-ikonet</string>
     <string name="hide_amarok_icon_description">Fjern Amarok fra appoversikten. Tast %1$s for å åpne appen.</string>
     <string name="disable_security_when_unhidden">Hopp over låsen når noe er synlig</string>
