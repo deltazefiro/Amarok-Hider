@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import deltazero.amarok.R
 import deltazero.amarok.ui.settings.sections.AboutSection
 import deltazero.amarok.ui.settings.sections.AppearanceSection
+import deltazero.amarok.ui.settings.sections.AutomationSection
 import deltazero.amarok.ui.settings.sections.PrivacySection
 import deltazero.amarok.ui.settings.sections.QuickHideSection
 import deltazero.amarok.ui.settings.sections.UpdateSection
@@ -35,6 +36,7 @@ internal fun SettingsScreenContent(
   xHideActions: XHideActions,
   privacyActions: PrivacyActions,
   quickHideActions: QuickHideActions,
+  automationActions: AutomationActions,
   appearanceActions: AppearanceActions,
   updateActions: UpdateActions,
   aboutActions: AboutActions,
@@ -56,6 +58,7 @@ internal fun SettingsScreenContent(
       XHideSection(state = state.xHide, actions = xHideActions)
       PrivacySection(state = state.privacy, actions = privacyActions)
       QuickHideSection(state = state.quickHide, actions = quickHideActions)
+      AutomationSection(state = state.automation, actions = automationActions)
       AppearanceSection(state = state.appearance, actions = appearanceActions)
       UpdateSection(state = state.updates, actions = updateActions)
       AboutSection(state = state.about, actions = aboutActions)

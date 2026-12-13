@@ -12,6 +12,7 @@ import deltazero.amarok.R
 import deltazero.amarok.apphider.AppHider
 import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.apphider.AppHiderOptions
+import deltazero.amarok.core.HiderStateRepository.Target
 import deltazero.amarok.filehider.FileHider
 import deltazero.amarok.filehider.FileHiderMode
 import deltazero.amarok.filehider.FileProgress
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -43,6 +45,7 @@ constructor(
 ) {
 
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+  private val automation = CommandAutomation(settingsRepo, hiderStateRepo)
   private var commandVersion = 0L
   private val removingApps = mutableSetOf<String>()
   private val removingFolders = mutableSetOf<String>()
@@ -124,8 +127,13 @@ constructor(
     }
   }
 
-  fun processAll(context: Context, action: Hider.Action, target: Hider.Scope = Hider.Scope.ALL) {
-    process(context, action, target)
+  fun processAll(
+    context: Context,
+    action: Hider.Action,
+    target: Hider.Scope = Hider.Scope.ALL,
+    external: Boolean = false,
+  ) {
+    process(context, action, target, external = external)
   }
 
   fun forceUnhide(context: Context) {
@@ -146,6 +154,7 @@ constructor(
     target: Hider.Scope,
     items: Set<String>? = null,
     force: Boolean = false,
+    external: Boolean = false,
   ) {
     val appContext = context.applicationContext
     scope.launch {
@@ -153,6 +162,19 @@ constructor(
       val managedApps = hiderStateRepo.managedApps.value - removingApps
       val managedFolders = hiderStateRepo.managedFolders.value - removingFolders
       val hide = action == Hider.Action.HIDE
+      var changed = false
+
+      // Only new batches invoke this callback. A bulk request can also join existing jobs.
+      suspend fun persist(kind: Target, keys: Set<String>) {
+        val count = hiderStateRepo.updateHidden(kind, keys, action)
+        if (count > 0) {
+          changed = true
+          automation.itemsChanged(kind, action, count, external)
+        }
+        recordActivity(action)
+      }
+
+      automation.processingStarted()
       try {
         val appJobs =
           if (target == Hider.Scope.FILES) emptyList()
@@ -167,9 +189,7 @@ constructor(
               val hider = appHider
               if (!activateAppHider(appContext, hider)) return@start false
               withContext(Dispatchers.IO) { hider.process(keys, action) }
-              if (hide) hiderStateRepo.addHiddenApps(keys)
-              else hiderStateRepo.removeHiddenApps(keys)
-              recordActivity(action)
+              persist(Target.APP, keys)
               true
             }
 
@@ -187,16 +207,19 @@ constructor(
                 val hider = fileHider
                 if (!activateFileHider(appContext, hider)) return@start false
                 withContext(Dispatchers.IO) { hider.process(keys, action) }
-                if (hide) hiderStateRepo.addHiddenFolders(keys)
-                else hiderStateRepo.removeHiddenFolders(keys)
-                recordActivity(action)
+                persist(Target.FOLDER, keys)
                 true
               } finally {
                 _folderProgress.update { it - keys }
               }
             }
 
-        val succeeded = (appJobs + folderJobs).awaitAll().all { it }
+        // awaitAll fails fast on reversal, but the other scope may still commit changes.
+        val jobs = appJobs + folderJobs
+        jobs.joinAll()
+        val succeeded = jobs.awaitAll().all { it }
+        if (succeeded && changed) automation.actionFinished(action, external)
+
         // A finished scope can be reversed while the other scope is still running.
         if (
           target == Hider.Scope.ALL &&
@@ -216,6 +239,8 @@ constructor(
         throw e
       } catch (e: Exception) {
         Log.e(TAG, "Failed to process $target: $action", e)
+      } finally {
+        automation.processingFinished()
       }
     }
   }

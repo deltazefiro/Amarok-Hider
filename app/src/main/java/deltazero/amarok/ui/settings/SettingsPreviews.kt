@@ -87,6 +87,9 @@ internal val previewQuickHideActions =
     setAutoHideDelay = {},
   )
 
+internal val previewAutomationActions =
+  AutomationActions(saveShellCommand = {}, deleteShellCommand = {})
+
 internal val previewAppearanceActions =
   AppearanceActions(
     setDynamicColor = {},
@@ -122,6 +125,7 @@ private fun SettingsScreenContentPreview() {
       xHideActions = previewXHideActions,
       privacyActions = previewPrivacyActions,
       quickHideActions = previewQuickHideActions,
+      automationActions = previewAutomationActions,
       appearanceActions = previewAppearanceActions,
       updateActions = previewUpdateActions,
       aboutActions = previewAboutActions,

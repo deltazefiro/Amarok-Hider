@@ -57,6 +57,7 @@ data class SettingsSnapshot(
   val panicButtonLeftEdge: Boolean = false,
   val autoHide: Boolean = false,
   val autoHideDelay: Int = 0,
+  val shellCommands: List<ShellCommand> = emptyList(),
   val dynamicColor: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
   val darkTheme: Int = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
   val invertTileColor: Boolean = false,
@@ -165,6 +166,23 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
 
   suspend fun setAutoHideDelay(delay: Int) = dataStore.edit { it[Keys.AUTO_HIDE_DELAY] = delay }
 
+  suspend fun saveShellCommand(command: ShellCommand) {
+    require(command.command.isNotBlank())
+    dataStore.edit { prefs ->
+      val commands = decodeCommands(prefs[Keys.SHELL_COMMANDS]).toMutableList()
+      val index = commands.indexOfFirst { it.id == command.id }
+      if (index < 0) commands.add(command) else commands[index] = command
+      prefs[Keys.SHELL_COMMANDS] = commands.encodeCommands()
+    }
+  }
+
+  suspend fun deleteShellCommand(id: String) {
+    dataStore.edit { prefs ->
+      prefs[Keys.SHELL_COMMANDS] =
+        decodeCommands(prefs[Keys.SHELL_COMMANDS]).filterNot { it.id == id }.encodeCommands()
+    }
+  }
+
   suspend fun setDynamicColor(enabled: Boolean) =
     dataStore.edit { it[Keys.DYNAMIC_COLOR] = enabled }
 
@@ -206,6 +224,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
     val PANIC_BUTTON_LEFT_EDGE = booleanPreferencesKey("panicButtonLeftEdge")
     val AUTO_HIDE = booleanPreferencesKey("enableAutoHide")
     val AUTO_HIDE_DELAY = intPreferencesKey("autoHideDelay")
+    val SHELL_COMMANDS = stringPreferencesKey("shellCommands")
     val DYNAMIC_COLOR = booleanPreferencesKey("enableDynamicColor")
     val DARK_THEME = intPreferencesKey("darkTheme")
     val INVERT_TILE_COLOR = booleanPreferencesKey("invertTileColor")
@@ -240,6 +259,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
       panicButtonLeftEdge = this[Keys.PANIC_BUTTON_LEFT_EDGE] ?: false,
       autoHide = this[Keys.AUTO_HIDE] ?: false,
       autoHideDelay = this[Keys.AUTO_HIDE_DELAY] ?: 0,
+      shellCommands = decodeCommands(this[Keys.SHELL_COMMANDS]),
       dynamicColor =
         this[Keys.DYNAMIC_COLOR] ?: (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU),
       darkTheme = this[Keys.DARK_THEME] ?: AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,

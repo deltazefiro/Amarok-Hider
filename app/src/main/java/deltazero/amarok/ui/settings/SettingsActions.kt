@@ -2,6 +2,7 @@ package deltazero.amarok.ui.settings
 
 import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.core.LockTrigger
+import deltazero.amarok.core.ShellCommand
 import deltazero.amarok.filehider.FileHiderMode
 
 class WorkmodeActions(
@@ -37,6 +38,11 @@ class QuickHideActions(
   val showColorPicker: () -> Unit,
   val setAutoHide: (Boolean) -> Unit,
   val setAutoHideDelay: (Float) -> Unit,
+)
+
+class AutomationActions(
+  val saveShellCommand: (ShellCommand) -> Unit,
+  val deleteShellCommand: (String) -> Unit,
 )
 
 class AppearanceActions(

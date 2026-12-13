@@ -146,32 +146,48 @@ class HiderStateRepository @Inject constructor(@ApplicationContext context: Cont
     }
   }
 
-  // See setHiddenApps: these mutate the persisted result of Hider operations, not configuration.
-  suspend fun addHiddenApps(apps: Set<String>) {
-    if (apps.isEmpty()) return
-    dataStore.edit {
-      val managed = it[Keys.MANAGED_APPS] ?: emptySet()
-      it[Keys.HIDDEN_APPS] = ((it[Keys.HIDDEN_APPS] ?: emptySet()) + apps).intersect(managed)
+  enum class Target {
+    APP,
+    FOLDER,
+  }
+
+  enum class Visibility {
+    HIDDEN,
+    PARTIAL,
+    VISIBLE,
+  }
+
+  // Managed lists can change during processing. Read all four sets at the same DataStore revision.
+  suspend fun visibility(): Visibility {
+    val prefs = dataStore.data.first()
+    val apps = prefs[Keys.MANAGED_APPS].orEmpty()
+    val folders = prefs[Keys.MANAGED_FOLDERS].orEmpty()
+    val hiddenApps = prefs[Keys.HIDDEN_APPS].orEmpty()
+    val hiddenFolders = prefs[Keys.HIDDEN_FOLDERS].orEmpty()
+    val hidden = apps.count { it in hiddenApps } + folders.count { it in hiddenFolders }
+    return when (hidden) {
+      0 -> Visibility.VISIBLE
+      apps.size + folders.size -> Visibility.HIDDEN
+      else -> Visibility.PARTIAL
     }
   }
 
-  suspend fun removeHiddenApps(apps: Set<String>) {
-    if (apps.isEmpty()) return
-    dataStore.edit { it[Keys.HIDDEN_APPS] = (it[Keys.HIDDEN_APPS] ?: emptySet()) - apps }
-  }
-
-  suspend fun addHiddenFolders(folders: Set<String>) {
-    if (folders.isEmpty()) return
-    dataStore.edit {
-      val managed = it[Keys.MANAGED_FOLDERS] ?: emptySet()
-      it[Keys.HIDDEN_FOLDERS] =
-        ((it[Keys.HIDDEN_FOLDERS] ?: emptySet()) + folders).intersect(managed)
+  suspend fun updateHidden(target: Target, keys: Set<String>, action: Hider.Action): Int {
+    val managedKey = if (target == Target.APP) Keys.MANAGED_APPS else Keys.MANAGED_FOLDERS
+    val hiddenKey = if (target == Target.APP) Keys.HIDDEN_APPS else Keys.HIDDEN_FOLDERS
+    var changed = 0
+    dataStore.edit { prefs ->
+      val managed = prefs[managedKey].orEmpty()
+      val before = prefs[hiddenKey].orEmpty().intersect(managed)
+      val after =
+        when (action) {
+          Hider.Action.HIDE -> before + keys.intersect(managed)
+          Hider.Action.UNHIDE -> before - keys
+        }
+      prefs[hiddenKey] = after
+      changed = kotlin.math.abs(after.size - before.size)
     }
-  }
-
-  suspend fun removeHiddenFolders(folders: Set<String>) {
-    if (folders.isEmpty()) return
-    dataStore.edit { it[Keys.HIDDEN_FOLDERS] = (it[Keys.HIDDEN_FOLDERS] ?: emptySet()) - folders }
+    return changed
   }
 
   // Preference keys

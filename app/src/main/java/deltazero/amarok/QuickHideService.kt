@@ -24,6 +24,7 @@ import deltazero.amarok.core.QuickHideController
 import deltazero.amarok.core.QuickHideController.PanicButtonState
 import deltazero.amarok.core.SettingsRepository
 import deltazero.amarok.receivers.ActionReceiver
+import deltazero.amarok.receivers.LocalActionReceiver
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -44,7 +45,7 @@ class QuickHideService : LifecycleService() {
 
   private lateinit var panicButton: EasyWindow<*>
   private lateinit var ivPanicButton: ImageView
-  private lateinit var activityPendingIntent: PendingIntent
+  private lateinit var hidePendingIntent: PendingIntent
 
   override fun onCreate() {
     super.onCreate()
@@ -57,10 +58,7 @@ class QuickHideService : LifecycleService() {
       )
     getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
 
-    val actionIntent =
-      Intent(this, ActionReceiver::class.java).apply { action = ActionReceiver.ACTION_HIDE }
-    activityPendingIntent =
-      PendingIntent.getBroadcast(this, 1, actionIntent, PendingIntent.FLAG_IMMUTABLE)
+    hidePendingIntent = LocalActionReceiver.pendingIntent(this, ActionReceiver.ACTION_HIDE)
 
     createPanicButton()
     quickHideController.onServiceCreated()
@@ -75,7 +73,7 @@ class QuickHideService : LifecycleService() {
         .setContentTitle(getText(R.string.quick_hide_notification_title))
         .setContentText(getText(R.string.quick_hide_notification_content))
         .setSmallIcon(R.drawable.ic_paw)
-        .setContentIntent(activityPendingIntent)
+        .setContentIntent(hidePendingIntent)
         .setOngoing(true)
         .build()
 

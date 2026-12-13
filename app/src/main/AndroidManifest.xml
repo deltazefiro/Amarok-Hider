@@ -127,6 +127,9 @@
             </intent-filter>
         </receiver>
         <receiver
+            android:name=".receivers.LocalActionReceiver"
+            android:exported="false" />
+        <receiver
             android:name=".widget.ToggleWidget"
             android:exported="true">
             <intent-filter>

@@ -1,6 +1,5 @@
 package deltazero.amarok.widget
 
-import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
@@ -9,12 +8,10 @@ import android.content.Intent
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
-import dagger.hilt.android.EntryPointAccessors
-import deltazero.amarok.AmarokApplication
 import deltazero.amarok.R
 import deltazero.amarok.core.Hider
-import deltazero.amarok.ui.SecurityAuthForQSActivity
-import deltazero.amarok.utils.SecurityUtil
+import deltazero.amarok.receivers.ActionReceiver
+import deltazero.amarok.receivers.LocalActionReceiver
 
 class ToggleWidget : AppWidgetProvider() {
 
@@ -31,33 +28,7 @@ class ToggleWidget : AppWidgetProvider() {
   override fun onReceive(context: Context, intent: Intent) {
     super.onReceive(context, intent)
     if (ACTION_TOGGLE == intent.action) {
-      Log.i(TAG, "Widget toggle action received.")
-
-      if (Hider.getState() == Hider.State.PROCESSING) {
-        Log.w(TAG, "Already processing. Ignoring toggle action.")
-        return
-      }
-
-      if (Hider.getState() == Hider.State.HIDDEN) {
-        val settingsRepo =
-          EntryPointAccessors.fromApplication(
-              context.applicationContext,
-              AmarokApplication.RepositoryEntryPoint::class.java,
-            )
-            .settingsRepository()
-        if (SecurityUtil.isUnlockRequired(settingsRepo)) {
-          Log.i(TAG, "Security unlock required. Launching authentication activity.")
-          context.startActivity(
-            Intent(context, SecurityAuthForQSActivity::class.java)
-              .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-          )
-        } else {
-          Hider.processAll(context, Hider.Action.UNHIDE)
-        }
-      } else if (Hider.getState() == Hider.State.VISIBLE) {
-        Hider.processAll(context, Hider.Action.HIDE)
-      }
-      // Widget will be automatically updated via state observer
+      ActionReceiver.dispatch(context, ActionReceiver.ACTION_TOGGLE, external = true)
     }
   }
 
@@ -123,17 +94,10 @@ class ToggleWidget : AppWidgetProvider() {
         views.setInt(R.id.widget_toggle_button, "setBackgroundResource", backgroundResource)
       }
 
-      // Create pending intent for widget click
-      val intent = Intent(context, ToggleWidget::class.java)
-      intent.action = ACTION_TOGGLE
-      val pendingIntent =
-        PendingIntent.getBroadcast(
-          context,
-          0,
-          intent,
-          PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-      views.setOnClickPendingIntent(R.id.widget_toggle_button, pendingIntent)
+      views.setOnClickPendingIntent(
+        R.id.widget_toggle_button,
+        LocalActionReceiver.pendingIntent(context, ActionReceiver.ACTION_TOGGLE),
+      )
 
       // Update the widget
       appWidgetManager.updateAppWidget(appWidgetId, views)
