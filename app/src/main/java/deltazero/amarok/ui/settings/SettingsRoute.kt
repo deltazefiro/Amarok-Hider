@@ -12,10 +12,9 @@ import deltazero.amarok.utils.UpdateUtil
 @Composable
 fun SettingsScreen(
   onSetPassword: (callback: (String?) -> Unit) -> Unit,
-  onShowCountdownConfirm: (onConfirm: () -> Unit, onCancel: () -> Unit) -> Unit,
+  onRequestHideIcon: () -> Unit,
   onRequestNotificationPermission: (onGranted: () -> Unit, onDenied: () -> Unit) -> Unit,
   onRequestSystemAlertPermission: (onGranted: () -> Unit, onDenied: () -> Unit) -> Unit,
-  onShowColorPicker: () -> Unit,
   viewModel: SettingsViewModel = hiltViewModel(),
 ) {
   val context = LocalContext.current
@@ -45,9 +44,8 @@ fun SettingsScreen(
         setBiometricAuth = viewModel::setBiometricAuth,
         setLockTrigger = viewModel::setLockTrigger,
         setDisguise = { viewModel.setDisguise(it, activity) },
-        confirmHideIcon = { viewModel.confirmHideIcon(activity) },
+        requestHideIcon = onRequestHideIcon,
         unhideIcon = { viewModel.unhideIcon(activity) },
-        showCountdownConfirm = onShowCountdownConfirm,
         setHideFromRecents = viewModel::setHideFromRecents,
         setBlockScreenshots = viewModel::setBlockScreenshots,
         setDisableSecurityWhenUnhidden = viewModel::setDisableSecurityWhenUnhidden,
@@ -58,7 +56,7 @@ fun SettingsScreen(
         setQuickHideService = viewModel::setQuickHideService,
         requestSystemAlertPermission = onRequestSystemAlertPermission,
         setPanicButton = viewModel::setPanicButton,
-        showColorPicker = onShowColorPicker,
+        setPanicButtonColor = viewModel::setPanicButtonColor,
         setAutoHide = viewModel::setAutoHide,
         setAutoHideDelay = viewModel::setAutoHideDelay,
       ),

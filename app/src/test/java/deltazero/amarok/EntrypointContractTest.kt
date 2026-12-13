@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import deltazero.amarok.core.SettingsRepository
 import deltazero.amarok.receivers.ActionReceiver
@@ -52,12 +53,26 @@ class EntrypointContractTest {
 
   @Test
   fun dialerReceiverLaunchesMainActivityInNewTask() {
-    DialerReceiver().onReceive(context, Intent("android.provider.Telephony.SECRET_CODE"))
+    val code =
+      Intent("android.provider.Telephony.SECRET_CODE", Uri.parse("android_secret_code://262765"))
+    DialerReceiver().onReceive(context, code)
 
     val startedIntent = shadowOf(context as Application).nextStartedActivity
 
     assertEquals(MainActivity::class.java.name, startedIntent.component?.className)
     assertTrue(startedIntent.flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
+    assertTrue(DialerReceiver.consumeLaunch(startedIntent))
+  }
+
+  @Test
+  fun blockedDialerLaunchDoesNotVerifyAnOrdinaryReopen() {
+    val code =
+      Intent("android.provider.Telephony.SECRET_CODE", Uri.parse("android_secret_code://262765"))
+    DialerReceiver().onReceive(context, code)
+    val blockedIntent = shadowOf(context as Application).nextStartedActivity
+
+    assertFalse(DialerReceiver.consumeLaunch(Intent(context, MainActivity::class.java)))
+    assertFalse(DialerReceiver.consumeLaunch(blockedIntent))
   }
 
   @Test

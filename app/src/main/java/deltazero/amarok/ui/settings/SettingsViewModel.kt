@@ -137,13 +137,12 @@ constructor(
     }
   }
 
-  fun confirmHideIcon(activity: Activity?) {
+  fun confirmHideIcon(activity: Activity) {
     viewModelScope.launch {
+      if (!LauncherIconController.isDialerVerified(application)) return@launch
       settingsRepo.setDisguise(false)
       settingsRepo.setHideAmarokIcon(true)
-    }
-    activity?.let {
-      LauncherIconController.setIconState(it, LauncherIconController.IconState.HIDDEN)
+      LauncherIconController.setIconState(activity, LauncherIconController.IconState.HIDDEN)
     }
   }
 
@@ -179,6 +178,9 @@ constructor(
       if (!enabled) settingsRepo.resetPanicButtonPosition()
     }
   }
+
+  fun setPanicButtonColor(color: Int) =
+    viewModelScope.launch { settingsRepo.setPanicButtonColor(color) }
 
   fun setAutoHide(enabled: Boolean) = viewModelScope.launch { settingsRepo.setAutoHide(enabled) }
 

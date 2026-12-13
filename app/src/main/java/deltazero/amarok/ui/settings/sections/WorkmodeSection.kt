@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -195,8 +195,8 @@ private fun AppHiderCard(state: WorkmodeSettingsState, setAppHiderMode: (AppHide
             }
           ) {
             Icon(
-              imageVector = Icons.AutoMirrored.Outlined.HelpOutline,
-              contentDescription = null,
+              imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+              contentDescription = stringResource(R.string.help),
               tint = MaterialTheme.colorScheme.error,
             )
           }

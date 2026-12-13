@@ -71,6 +71,7 @@ internal fun AppearanceSection(state: AppearanceSettingsState, actions: Appearan
     title = stringResource(R.string.participate_translation),
     summary = stringResource(R.string.participate_translation_description),
     icon = prefIcon(Icons.Outlined.Translate),
+    externalLink = true,
     onClick = {
       context.startActivity(
         Intent(Intent.ACTION_VIEW, Uri.parse("https://hosted.weblate.org/engage/amarok-hider/"))

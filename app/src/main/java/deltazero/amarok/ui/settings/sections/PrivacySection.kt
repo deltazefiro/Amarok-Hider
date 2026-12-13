@@ -90,7 +90,7 @@ internal fun PrivacySection(state: PrivacySettingsState, actions: PrivacyActions
     checked = state.hideIcon,
     onCheckedChange = { checked ->
       if (checked) {
-        actions.showCountdownConfirm(actions.confirmHideIcon, {})
+        actions.requestHideIcon()
       } else {
         actions.unhideIcon()
       }

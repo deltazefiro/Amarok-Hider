@@ -9,11 +9,16 @@ import androidx.compose.material.icons.outlined.LockClock
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import deltazero.amarok.R
 import deltazero.amarok.ui.settings.ClickPreferenceItem
+import deltazero.amarok.ui.settings.PanicButtonColorDialog
 import deltazero.amarok.ui.settings.PreferenceGroupHeader
 import deltazero.amarok.ui.settings.QuickHideActions
 import deltazero.amarok.ui.settings.QuickHideSettingsState
@@ -27,6 +32,18 @@ import deltazero.amarok.ui.settings.previewState
 @Composable
 internal fun QuickHideSection(state: QuickHideSettingsState, actions: QuickHideActions) {
   val context = LocalContext.current
+  var showPicker by rememberSaveable { mutableStateOf(false) }
+
+  if (showPicker) {
+    PanicButtonColorDialog(
+      initialColor = state.panicButtonColor,
+      onConfirm = {
+        actions.setPanicButtonColor(it)
+        showPicker = false
+      },
+      onDismiss = { showPicker = false },
+    )
+  }
 
   PreferenceGroupHeader(stringResource(R.string.quick_hide))
   SwitchPreferenceItem(
@@ -70,7 +87,7 @@ internal fun QuickHideSection(state: QuickHideSettingsState, actions: QuickHideA
     summary = stringResource(R.string.panic_button_color_description),
     icon = prefIcon(Icons.Outlined.Colorize),
     enabled = state.quickHideService && state.panicButton,
-    onClick = actions.showColorPicker,
+    onClick = { showPicker = true },
   )
   SwitchPreferenceItem(
     title = stringResource(R.string.auto_hide),

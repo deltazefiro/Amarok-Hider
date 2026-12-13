@@ -64,6 +64,7 @@ data class PrivacySettingsState(
 data class QuickHideSettingsState(
   val quickHideService: Boolean = false,
   val panicButton: Boolean = false,
+  val panicButtonColor: Int = SettingsSnapshot().panicButtonColor,
   val autoHide: Boolean = false,
   val autoHideDelay: Float = 0f,
 ) {
@@ -72,6 +73,7 @@ data class QuickHideSettingsState(
   ) : this(
     quickHideService = settings.quickHideService,
     panicButton = settings.panicButton,
+    panicButtonColor = settings.panicButtonColor,
     autoHide = settings.autoHide,
     autoHideDelay = settings.autoHideDelay.toFloat(),
   )

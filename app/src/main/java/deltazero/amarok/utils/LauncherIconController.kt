@@ -2,8 +2,13 @@ package deltazero.amarok.utils
 
 import android.app.Activity
 import android.content.ComponentName
+import android.content.Context
 import android.content.pm.PackageManager
 import deltazero.amarok.BuildConfig
+import java.io.File
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 object LauncherIconController {
   private const val LAUNCHER_DEFAULT = "deltazero.amarok.launcher.default"
@@ -14,6 +19,21 @@ object LauncherIconController {
     DISGUISED, // Calendar icon visible (disguised)
     HIDDEN, // No icon visible
   }
+
+  // A restored backup must not vouch for a different phone or ROM.
+  private fun verificationFile(context: Context) = File(context.noBackupFilesDir, "dialer-verified")
+
+  suspend fun isDialerVerified(context: Context): Boolean =
+    withContext(Dispatchers.IO) { verificationFile(context).isFile }
+
+  suspend fun recordDialerLaunch(context: Context): Boolean =
+    withContext(Dispatchers.IO) {
+      try {
+        verificationFile(context).createNewFile()
+      } catch (_: IOException) {
+        false
+      }
+    }
 
   @JvmStatic
   fun setIconState(activity: Activity, state: IconState) {

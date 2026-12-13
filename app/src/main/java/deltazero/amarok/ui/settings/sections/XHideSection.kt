@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
@@ -189,7 +189,7 @@ private fun ModuleStatusTile(status: XHideStatus, modifier: Modifier = Modifier)
           }
         ) {
           Icon(
-            imageVector = Icons.Outlined.Download,
+            imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
             contentDescription = stringResource(R.string.xhide_download),
           )
         }
