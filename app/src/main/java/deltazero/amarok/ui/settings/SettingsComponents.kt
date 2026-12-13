@@ -196,9 +196,10 @@ fun DropdownPreferenceItem(
   options: List<Pair<String, String>>, // (value, label) pairs
   // When false, the secondary line stays `summary` instead of reflecting the selected option.
   showSelectedValue: Boolean = true,
+  enabled: Boolean = true,
   onValueChange: (String) -> Unit,
 ) {
-  var expanded by remember { mutableStateOf(false) }
+  var expanded by remember(enabled) { mutableStateOf(false) }
   val selectedLabel =
     if (showSelectedValue) options.find { it.first == selectedValue }?.second else null
 
@@ -207,6 +208,7 @@ fun DropdownPreferenceItem(
       title = title,
       summary = selectedLabel ?: summary,
       icon = icon,
+      enabled = enabled,
       onClick = { expanded = true },
     )
     Box(Modifier.matchParentSize().padding(end = 16.dp).wrapContentWidth(Alignment.End)) {

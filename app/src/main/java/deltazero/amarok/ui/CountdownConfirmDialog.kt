@@ -13,7 +13,7 @@ import deltazero.amarok.R
 class CountdownConfirmDialog private constructor(builder: Builder) {
   private val context: Context = builder.context
   private val title: String = builder.title
-  private val message: String = builder.message
+  private val message: CharSequence = builder.message
   private val contentLayout = builder.contentLayout
   private val countdownSeconds: Int = builder.countdownSeconds
   private val onConfirmAction: Runnable? = builder.onConfirmAction
@@ -60,7 +60,7 @@ class CountdownConfirmDialog private constructor(builder: Builder) {
 
   class Builder internal constructor(internal val context: Context) {
     internal var title: String = ""
-    internal var message: String = ""
+    internal var message: CharSequence = ""
     @LayoutRes internal var contentLayout: Int? = null
     internal var countdownSeconds: Int = 5
     internal var onConfirmAction: Runnable? = null
@@ -76,13 +76,13 @@ class CountdownConfirmDialog private constructor(builder: Builder) {
       return this
     }
 
-    fun setMessage(message: String): Builder {
+    fun setMessage(message: CharSequence): Builder {
       this.message = message
       return this
     }
 
     fun setMessage(messageResId: Int): Builder {
-      message = context.getString(messageResId)
+      message = context.getText(messageResId)
       return this
     }
 

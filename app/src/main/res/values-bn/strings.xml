@@ -351,7 +351,7 @@
     <string name="dialer_test_success_title">কোডটি কাজ করেছে</string>
     <string name="dialer_test_success_message">আইকনটি এখনও দেখা যাচ্ছে। এখন আর পরীক্ষা না করেই সেটিংস থেকে এটি লুকাতে পারবেন।</string>
     <string name="hide_amarok_icon_dialog_title">Amarok-এর আইকন লুকাবেন?</string>
-    <string name="hide_amarok_icon_dialog_message">আইকন লুকানোর পর Amarok খুলতে ফোন অ্যাপে %1$s লিখুন।\n\nকিছু লঞ্চারে অ্যাপের তালিকা সঙ্গে সঙ্গে আপডেট হয় না। আইকনটি তখনও দেখা গেলে সেটিতে ট্যাপ করলে সিস্টেম সেটিংসে Amarok-এর অ্যাপের তথ্য পৃষ্ঠা খুলতে পারে। ফোন রিস্টার্ট করলে সাধারণত আইকনটি আর দেখা যায় না।</string>
+    <string name="hide_amarok_icon_dialog_message">আইকন লুকানোর পর Amarok খুলতে <b>ফোন অ্যাপে ^1 লিখুন</b>।\n\nকিছু লঞ্চারে অ্যাপের তালিকা সঙ্গে সঙ্গে আপডেট হয় না। আইকনটি তখনও দেখা গেলে সেটিতে ট্যাপ করলে সিস্টেম সেটিংসে Amarok-এর অ্যাপের তথ্য পৃষ্ঠা খুলতে পারে। ফোন রিস্টার্ট করলে সাধারণত আইকনটি আর দেখা যায় না।</string>
     <string name="no_managed_apps">কোন অ্যাপগুলো লুকাবেন তা বেছে নিতে পেনসিল আইকনে ট্যাপ করুন।</string>
     <string name="no_managed_folders">লুকানোর জন্য ফোল্ডার বেছে নিতে + চিহ্নে ট্যাপ করুন।</string>
 </resources>

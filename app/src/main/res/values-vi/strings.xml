@@ -347,7 +347,7 @@
     <string name="dialer_test_success_title">Thử mã thành công</string>
     <string name="dialer_test_success_message">Biểu tượng vẫn hiển thị. Giờ bạn có thể ẩn biểu tượng trong phần Cài đặt mà không cần thử lại.</string>
     <string name="hide_amarok_icon_dialog_title">Ẩn biểu tượng Amarok?</string>
-    <string name="hide_amarok_icon_dialog_message">Sau khi ẩn biểu tượng, hãy nhập %1$s trong ứng dụng Điện thoại để mở Amarok.\n\nMột số trình khởi chạy không cập nhật danh sách ứng dụng ngay. Nếu biểu tượng vẫn hiển thị, việc nhấn vào biểu tượng có thể mở trang Thông tin ứng dụng của Amarok trong phần cài đặt hệ thống. Biểu tượng thường sẽ biến mất sau khi bạn khởi động lại điện thoại.</string>
+    <string name="hide_amarok_icon_dialog_message">Sau khi ẩn biểu tượng, hãy <b>nhập ^1 trong ứng dụng Điện thoại</b> để mở Amarok.\n\nMột số trình khởi chạy không cập nhật danh sách ứng dụng ngay. Nếu biểu tượng vẫn hiển thị, việc nhấn vào biểu tượng có thể mở trang Thông tin ứng dụng của Amarok trong phần cài đặt hệ thống. Biểu tượng thường sẽ biến mất sau khi bạn khởi động lại điện thoại.</string>
     <string name="no_managed_apps">Nhấn vào biểu tượng bút chì để chọn ứng dụng cần ẩn.</string>
     <string name="no_managed_folders">Nhấn vào dấu + để chọn thư mục cần ẩn.</string>
 </resources>

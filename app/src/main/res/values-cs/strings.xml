@@ -359,7 +359,7 @@
     <string name="dialer_test_success_title">Kód funguje</string>
     <string name="dialer_test_success_message">Ikona je stále viditelná. Teď ji můžete v nastavení skrýt bez dalšího testování.</string>
     <string name="hide_amarok_icon_dialog_title">Skrýt ikonu aplikace Amarok?</string>
-    <string name="hide_amarok_icon_dialog_message">Po skrytí ikony otevřete Amarok zadáním kódu %1$s v aplikaci Telefon.\n\nNěkteré spouštěče neaktualizují seznam aplikací hned. Pokud ikona zůstane viditelná, klepnutím na ni se mohou otevřít informace o aplikaci Amarok v nastavení systému. Po restartování telefonu ikona obvykle zmizí.</string>
+    <string name="hide_amarok_icon_dialog_message">Po skrytí ikony otevřete Amarok <b>zadáním kódu ^1 v aplikaci Telefon</b>.\n\nNěkteré spouštěče neaktualizují seznam aplikací hned. Pokud ikona zůstane viditelná, klepnutím na ni se mohou otevřít informace o aplikaci Amarok v nastavení systému. Po restartování telefonu ikona obvykle zmizí.</string>
     <string name="no_managed_apps">Klepnutím na ikonu tužky vyberte aplikace ke skrytí.</string>
     <string name="no_managed_folders">Klepnutím na + vyberte složku ke skrytí.</string>
 </resources>

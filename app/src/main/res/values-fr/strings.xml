@@ -229,7 +229,7 @@
     <string name="hide_from_recents">Masquer dans les applications récentes</string>
     <string name="hide_from_recents_description">Masquer Amarok de l’écran des applications récentes.</string>
     <string name="hide_amarok_icon_dialog_title">Masquer l’icône d’Amarok ?</string>
-    <string name="hide_amarok_icon_dialog_message">Une fois l’icône masquée, saisissez %1$s dans l’application Téléphone pour ouvrir Amarok.\n\nCertains lanceurs ne mettent pas immédiatement à jour leur liste d’applications. Si vous appuyez sur l’icône encore visible, la page d’informations sur Amarok peut s’ouvrir dans les paramètres système. Il suffit généralement de redémarrer le téléphone pour que l’icône disparaisse.</string>
+    <string name="hide_amarok_icon_dialog_message">Une fois l’icône masquée, <b>saisissez ^1 dans l’application Téléphone</b> pour ouvrir Amarok.\n\nCertains lanceurs ne mettent pas immédiatement à jour leur liste d’applications. Si vous appuyez sur l’icône encore visible, la page d’informations sur Amarok peut s’ouvrir dans les paramètres système. Il suffit généralement de redémarrer le téléphone pour que l’icône disparaisse.</string>
     <string name="hide_all">Tout masquer</string>
     <string name="reveal_all">Tout révéler</string>
     <string name="hide_apps">Masquer les applis</string>

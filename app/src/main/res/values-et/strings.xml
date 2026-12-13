@@ -351,7 +351,7 @@
     <string name="dialer_test_success_title">Kood töötas</string>
     <string name="dialer_test_success_message">Ikoon on endiselt nähtav. Nüüd saad selle seadetes peita, ilma et peaksid koodi uuesti katsetama.</string>
     <string name="hide_amarok_icon_dialog_title">Kas peita Amaroki ikoon?</string>
-    <string name="hide_amarok_icon_dialog_message">Pärast ikooni peitmist sisesta Amaroki avamiseks rakenduses Telefon kood %1$s.\n\nMõni rakenduste käivitaja ei värskenda rakenduste loendit kohe. Kui ikoon jääb nähtavale, võib selle puudutamisel avaneda süsteemiseadetes Amaroki teabeleht. Telefoni taaskäivitamisel kaob ikoon tavaliselt ära.</string>
+    <string name="hide_amarok_icon_dialog_message">Pärast ikooni peitmist sisesta Amaroki avamiseks <b>rakenduses Telefon kood ^1</b>.\n\nMõni rakenduste käivitaja ei värskenda rakenduste loendit kohe. Kui ikoon jääb nähtavale, võib selle puudutamisel avaneda süsteemiseadetes Amaroki teabeleht. Telefoni taaskäivitamisel kaob ikoon tavaliselt ära.</string>
     <string name="no_managed_apps">Peidetavate rakenduste valimiseks puuduta pliiatsiikooni.</string>
     <string name="no_managed_folders">Peidetava kausta valimiseks puuduta nuppu +.</string>
 </resources>

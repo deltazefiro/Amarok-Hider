@@ -294,7 +294,7 @@
     <string name="dialer_test_success_title">拨号码测试成功</string>
     <string name="dialer_test_success_message">图标仍然可见。现在可以在设置中隐藏图标，以后无需再次测试。</string>
     <string name="hide_amarok_icon_dialog_title">隐藏 Amarok 图标？</string>
-    <string name="hide_amarok_icon_dialog_message">隐藏图标后，在拨号盘输入 %1$s 即可打开 Amarok。\n\n部分手机的启动器不会立即刷新应用列表。如果图标仍然可见，点击它可能会打开系统设置中 Amarok 的「应用信息」页面。重启手机后，残留的图标通常就会消失。</string>
+    <string name="hide_amarok_icon_dialog_message">隐藏图标后，<b>在拨号盘输入 ^1</b> 即可打开 Amarok。\n\n部分手机的启动器不会立即刷新应用列表。如果图标仍然可见，点击它可能会打开系统设置中 Amarok 的「应用信息」页面。重启手机后，残留的图标通常就会消失。</string>
     <string name="hide_all">全部隐藏</string>
     <string name="reveal_all">全部取消隐藏</string>
     <string name="hide_apps">隐藏应用</string>

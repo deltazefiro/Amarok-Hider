@@ -229,7 +229,7 @@
     <string name="hide_from_recents_description">Nie pokazuj aplikacji Amarok na liście ostatnich aplikacji.</string>
     <string name="confirm_with_countdown">Potwierdź (%1$ds)</string>
     <string name="hide_amarok_icon_dialog_title">Ukryć ikonę aplikacji Amarok?</string>
-    <string name="hide_amarok_icon_dialog_message">Po ukryciu ikony wpisz %1$s w aplikacji Telefon, aby otworzyć aplikację Amarok.\n\nNiektóre programy uruchamiające nie odświeżają od razu listy aplikacji. Jeśli ikona nadal jest widoczna, jej dotknięcie może otworzyć stronę z informacjami o aplikacji Amarok w ustawieniach systemu. Ponowne uruchomienie telefonu zwykle usuwa tę ikonę.</string>
+    <string name="hide_amarok_icon_dialog_message">Po ukryciu ikony <b>wpisz ^1 w aplikacji Telefon</b>, aby otworzyć aplikację Amarok.\n\nNiektóre programy uruchamiające nie odświeżają od razu listy aplikacji. Jeśli ikona nadal jest widoczna, jej dotknięcie może otworzyć stronę z informacjami o aplikacji Amarok w ustawieniach systemu. Ponowne uruchomienie telefonu zwykle usuwa tę ikonę.</string>
     <string name="hide_all">Ukryj wszystko</string>
     <string name="reveal_all">Odkryj wszystko</string>
     <string name="hide_apps">Ukryj aplikacje</string>

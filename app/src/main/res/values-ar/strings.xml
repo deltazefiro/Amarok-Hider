@@ -229,7 +229,7 @@
     <string name="hide_from_recents">الإخفاء من قائمة التطبيقات الحديثة</string>
     <string name="hide_from_recents_description">قم بإخفاء تطبيق Amarok من قائمة التطبيقات الحديثة.</string>
     <string name="hide_amarok_icon_dialog_title">هل تريد إخفاء أيقونة Amarok؟</string>
-    <string name="hide_amarok_icon_dialog_message">بعد إخفاء الأيقونة، أدخل الرمز \u2066%1$s\u2069 في تطبيق الهاتف لفتح Amarok.\n\nلا تحدّث بعض مشغّلات التطبيقات قائمة التطبيقات فورًا. إذا بقيت الأيقونة ظاهرة، فقد يؤدي النقر عليها إلى فتح صفحة «معلومات التطبيق» الخاصة بـ Amarok في إعدادات النظام. عادةً ما تختفي الأيقونة عند إعادة تشغيل الهاتف.</string>
+    <string name="hide_amarok_icon_dialog_message">بعد إخفاء الأيقونة، <b>أدخل الرمز \u2066^1\u2069 في تطبيق الهاتف</b> لفتح Amarok.\n\nلا تحدّث بعض مشغّلات التطبيقات قائمة التطبيقات فورًا. إذا بقيت الأيقونة ظاهرة، فقد يؤدي النقر عليها إلى فتح صفحة «معلومات التطبيق» الخاصة بـ Amarok في إعدادات النظام. عادةً ما تختفي الأيقونة عند إعادة تشغيل الهاتف.</string>
     <string name="hide_all">إخفاء الكل</string>
     <string name="reveal_all">إظهار الكل</string>
     <string name="hide_apps">إخفاء التطبيقات</string>

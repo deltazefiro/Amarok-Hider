@@ -1,6 +1,7 @@
 package deltazero.amarok.ui.calendar
 
 import android.text.format.DateFormat
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -22,8 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
@@ -49,7 +50,12 @@ internal fun CalendarScreen(
   initialDate: LocalDate,
   onReminder: () -> Unit,
   onDismissDisguise: () -> Unit,
+  showYearHint: Boolean,
+  onDisableYearHint: () -> Unit,
 ) {
+  var hintVisible by rememberSaveable { mutableStateOf(showYearHint) }
+  var yearCenter by remember { mutableFloatStateOf(0f) }
+  BackHandler(enabled = hintVisible) { hintVisible = false }
   val locale = LocalConfiguration.current.locales[0]
   val firstDay = remember(locale) { WeekFields.of(locale).firstDayOfWeek }
   val today by
@@ -114,29 +120,39 @@ internal fun CalendarScreen(
             Modifier.clip(MaterialTheme.shapes.small)
               .combinedClickable(
                 onClickLabel = stringResource(R.string.calendar_jump),
-                onClick = { showJump = true },
+                onClick = {
+                  hintVisible = false
+                  showJump = true
+                },
                 onLongClick = onDismissDisguise,
               )
               .heightIn(min = 48.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
-            Text(
-              month.atDay(1).format(monthFormat),
-              Modifier.weight(1f, fill = false),
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis,
+            CalendarTitle(
+              label = month.atDay(1).format(monthFormat),
+              year = month.year.toString(),
+              highlight = hintVisible,
+              onYearCenter = { yearCenter = it },
+              modifier = Modifier.weight(1f, fill = false),
             )
             Icon(Icons.Default.ArrowDropDown, null)
           }
         },
         actions = {
-          TextButton(onClick = { jump(LocalDate.now()) }) {
+          TextButton(
+            onClick = {
+              hintVisible = false
+              jump(LocalDate.now())
+            }
+          ) {
             Text(stringResource(R.string.calendar_today))
           }
         },
       )
     },
     floatingActionButton = {
+      if (hintVisible) return@Scaffold
       FloatingActionButton(
         onClick = {
           val start =
@@ -152,7 +168,10 @@ internal fun CalendarScreen(
   ) { padding ->
     LazyColumn(
       state = list,
-      modifier = Modifier.padding(padding).fillMaxSize(),
+      modifier =
+        Modifier.padding(padding).fillMaxSize().then(
+          if (hintVisible) Modifier.clearAndSetSemantics {} else Modifier
+        ),
       contentPadding = PaddingValues(bottom = 96.dp),
     ) {
       item {
@@ -201,6 +220,17 @@ internal fun CalendarScreen(
         }
       }
       items(agenda, key = { it.id }) { event -> AgendaItem(event) { model.editing.value = event } }
+    }
+    if (hintVisible) {
+      CalendarYearHint(
+        yearCenter = yearCenter,
+        onDismiss = { hintVisible = false },
+        onDontShowAgain = {
+          hintVisible = false
+          onDisableYearHint()
+        },
+        modifier = Modifier.padding(top = padding.calculateTopPadding()),
+      )
     }
   }
 

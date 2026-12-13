@@ -347,7 +347,7 @@
     <string name="dialer_test_success_title">撥號代碼測試成功</string>
     <string name="dialer_test_success_message">Amarok 圖示仍然可見。現在可以在「設定」中隱藏圖示，無須再次測試。</string>
     <string name="hide_amarok_icon_dialog_title">要隱藏 Amarok 圖示嗎？</string>
-    <string name="hide_amarok_icon_dialog_message">隱藏圖示後，在「電話」應用程式中輸入 %1$s 即可開啟 Amarok。\n\n部分啟動器不會立即重新整理應用程式清單。如果圖示仍然可見，輕觸圖示可能會開啟系統設定中的 Amarok「應用程式資訊」頁面。重新啟動手機通常就能讓圖示消失。</string>
+    <string name="hide_amarok_icon_dialog_message">隱藏圖示後，<b>在「電話」應用程式中輸入 ^1</b> 即可開啟 Amarok。\n\n部分啟動器不會立即重新整理應用程式清單。如果圖示仍然可見，輕觸圖示可能會開啟系統設定中的 Amarok「應用程式資訊」頁面。重新啟動手機通常就能讓圖示消失。</string>
     <string name="no_managed_apps">輕觸鉛筆圖示，選擇要隱藏的應用程式。</string>
     <string name="no_managed_folders">輕觸 +，選擇要隱藏的資料夾。</string>
 </resources>

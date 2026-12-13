@@ -33,6 +33,7 @@ import deltazero.amarok.utils.HashUtil
 @Composable
 internal fun PrivacySection(state: PrivacySettingsState, actions: PrivacyActions) {
   val context = LocalContext.current
+  val lockEnabled = state.hasPassword || state.disguise
 
   PreferenceGroupHeader(stringResource(R.string.security))
   SwitchPreferenceItem(
@@ -69,7 +70,6 @@ internal fun PrivacySection(state: PrivacySettingsState, actions: PrivacyActions
         CountdownConfirmDialog.Builder(context)
           .setTitle(R.string.disguise)
           .setContentLayout(R.layout.dialog_calendar_disguise)
-          .setCountdownSeconds(10)
           .setOnConfirmAction { actions.setDisguise(true) }
           .show()
       } else {
@@ -81,6 +81,7 @@ internal fun PrivacySection(state: PrivacySettingsState, actions: PrivacyActions
     title = stringResource(R.string.lock_when),
     icon = prefIcon(Icons.Outlined.LockClock),
     selectedValue = state.lockTrigger.key,
+    enabled = lockEnabled,
     options =
       listOf(
         LockTrigger.APP_BACKGROUND.key to stringResource(R.string.lock_when_app_background),
@@ -94,6 +95,7 @@ internal fun PrivacySection(state: PrivacySettingsState, actions: PrivacyActions
     summary = stringResource(R.string.disable_security_when_unhidden_description),
     icon = prefIcon(Icons.Outlined.NoEncryption),
     checked = state.disableSecurityWhenUnhidden,
+    enabled = lockEnabled,
     onCheckedChange = actions.setDisableSecurityWhenUnhidden,
   )
   SwitchPreferenceItem(

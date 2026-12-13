@@ -229,7 +229,7 @@
     <string name="hide_from_recents">Skryť z nedávnych</string>
     <string name="hide_from_recents_description">Skryť Amarok z obrazovky nedávno použitých aplikácií.</string>
     <string name="hide_amarok_icon_dialog_title">Skryť ikonu aplikácie Amarok?</string>
-    <string name="hide_amarok_icon_dialog_message">Po skrytí ikony otvoríte Amarok zadaním kódu %1$s v aplikácii Telefón.\n\nNiektoré spúšťače neobnovia zoznam aplikácií hneď. Ak ikona zostane viditeľná, klepnutím na ňu sa môžu otvoriť informácie o aplikácii Amarok v systémových nastaveniach. Po reštartovaní telefónu ikona zvyčajne zmizne.</string>
+    <string name="hide_amarok_icon_dialog_message">Po skrytí ikony otvoríte Amarok <b>zadaním kódu ^1 v aplikácii Telefón</b>.\n\nNiektoré spúšťače neobnovia zoznam aplikácií hneď. Ak ikona zostane viditeľná, klepnutím na ňu sa môžu otvoriť informácie o aplikácii Amarok v systémových nastaveniach. Po reštartovaní telefónu ikona zvyčajne zmizne.</string>
     <string name="hide_all">Skryť všetko</string>
     <string name="reveal_all">Odkryť všetko</string>
     <string name="hide_apps">Skryť aplikácie</string>

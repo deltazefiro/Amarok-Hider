@@ -355,7 +355,7 @@
     <string name="dialer_test_success_title">Kods darbojās</string>
     <string name="dialer_test_success_message">Ikona joprojām ir redzama. Tagad varat to paslēpt iestatījumos, vēlreiz nepārbaudot kodu.</string>
     <string name="hide_amarok_icon_dialog_title">Vai paslēpt Amarok ikonu?</string>
-    <string name="hide_amarok_icon_dialog_message">Kad ikona ir paslēpta, ievadiet %1$s lietotnē Tālrunis, lai atvērtu Amarok.\n\nDaži palaidēji neatjaunina lietotņu sarakstu uzreiz. Ja ikona joprojām ir redzama, pieskaroties tai, sistēmas iestatījumos var tikt atvērta informācija par lietotni Amarok. Pēc tālruņa restartēšanas ikona parasti pazūd.</string>
+    <string name="hide_amarok_icon_dialog_message">Kad ikona ir paslēpta, <b>ievadiet ^1 lietotnē Tālrunis</b>, lai atvērtu Amarok.\n\nDaži palaidēji neatjaunina lietotņu sarakstu uzreiz. Ja ikona joprojām ir redzama, pieskaroties tai, sistēmas iestatījumos var tikt atvērta informācija par lietotni Amarok. Pēc tālruņa restartēšanas ikona parasti pazūd.</string>
     <string name="no_managed_apps">Lai izvēlētos paslēpjamās lietotnes, pieskarieties zīmuļa ikonai.</string>
     <string name="no_managed_folders">Lai izvēlētos paslēpjamo mapi, pieskarieties pogai +.</string>
 </resources>

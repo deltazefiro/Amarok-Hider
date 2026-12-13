@@ -15,7 +15,6 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
@@ -73,32 +72,11 @@ class CalendarActivity : AppCompatActivity() {
             if (isTaskRoot) startActivity(Intent(this, MainActivity::class.java))
             finish()
           },
+          showYearHint = settings.doShowQuitDisguiseInstruct,
+          onDisableYearHint = {
+            lifecycleScope.launch { settingsRepo.setDoShowQuitDisguiseInstruct(false) }
+          },
         )
-        var showInstruction by rememberSaveable {
-          mutableStateOf(settings.doShowQuitDisguiseInstruct)
-        }
-        if (showInstruction) {
-          AlertDialog(
-            onDismissRequest = { showInstruction = false },
-            title = { Text(stringResource(R.string.app_name_calendar)) },
-            text = { Text(stringResource(R.string.close_disguise_spotlight_tip)) },
-            confirmButton = {
-              TextButton(onClick = { showInstruction = false }) {
-                Text(stringResource(R.string.ok))
-              }
-            },
-            dismissButton = {
-              TextButton(
-                onClick = {
-                  showInstruction = false
-                  lifecycleScope.launch { settingsRepo.setDoShowQuitDisguiseInstruct(false) }
-                }
-              ) {
-                Text(stringResource(R.string.spotlight_do_not_show_again))
-              }
-            },
-          )
-        }
         if (notificationsOff) {
           AlertDialog(
             onDismissRequest = { notificationsOff = false },

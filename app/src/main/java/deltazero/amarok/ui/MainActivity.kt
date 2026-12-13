@@ -3,6 +3,7 @@ package deltazero.amarok.ui
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.TextUtils
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -221,9 +222,11 @@ class MainActivity : AmarokActivity() {
       CountdownConfirmDialog.Builder(this@MainActivity)
         .setTitle(R.string.hide_amarok_icon_dialog_title)
         .setMessage(
-          getString(R.string.hide_amarok_icon_dialog_message, DialerReceiver.DIAL_SEQUENCE)
+          TextUtils.expandTemplate(
+            getText(R.string.hide_amarok_icon_dialog_message),
+            DialerReceiver.DIAL_SEQUENCE,
+          )
         )
-        .setCountdownSeconds(10)
         .setOnConfirmAction(settingsViewModel::confirmHideIcon)
         .show()
     }

@@ -355,7 +355,7 @@
     <string name="dialer_test_success_title">O código funcionou</string>
     <string name="dialer_test_success_message">O ícone continua visível. Já pode ocultá-lo nas Definições sem repetir o teste.</string>
     <string name="hide_amarok_icon_dialog_title">Ocultar o ícone do Amarok?</string>
-    <string name="hide_amarok_icon_dialog_message">Depois de ocultar o ícone, introduza %1$s na app Telefone para abrir o Amarok.\n\nAlguns iniciadores não atualizam a lista de apps de imediato. Se o ícone continuar visível, tocar nele pode abrir a página de informações do Amarok nas definições do sistema. Normalmente, basta reiniciar o telemóvel para o ícone desaparecer.</string>
+    <string name="hide_amarok_icon_dialog_message">Depois de ocultar o ícone, <b>introduza ^1 na app Telefone</b> para abrir o Amarok.\n\nAlguns iniciadores não atualizam a lista de apps de imediato. Se o ícone continuar visível, tocar nele pode abrir a página de informações do Amarok nas definições do sistema. Normalmente, basta reiniciar o telemóvel para o ícone desaparecer.</string>
     <string name="no_managed_apps">Toque no lápis para escolher as apps a ocultar.</string>
     <string name="no_managed_folders">Toque em + para escolher uma pasta a ocultar.</string>
 </resources>

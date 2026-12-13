@@ -347,7 +347,7 @@
     <string name="dialer_test_success_title">코드가 정상적으로 작동합니다</string>
     <string name="dialer_test_success_message">아이콘은 아직 표시되어 있습니다. 이제 다시 테스트하지 않고도 설정에서 아이콘을 숨길 수 있습니다.</string>
     <string name="hide_amarok_icon_dialog_title">Amarok 아이콘을 숨기시겠습니까?</string>
-    <string name="hide_amarok_icon_dialog_message">아이콘을 숨긴 후 Amarok을 열려면 전화 앱에서 %1$s 코드를 입력하세요.\n\n일부 런처는 앱 목록을 바로 새로고침하지 않습니다. 아이콘이 계속 보이는 경우 탭하면 시스템 설정에서 Amarok의 앱 정보 화면이 열릴 수 있습니다. 보통 휴대전화를 다시 시작하면 남아 있던 아이콘이 사라집니다.</string>
+    <string name="hide_amarok_icon_dialog_message">아이콘을 숨긴 후 Amarok을 열려면 <b>전화 앱에서 ^1 코드를 입력하세요</b>.\n\n일부 런처는 앱 목록을 바로 새로고침하지 않습니다. 아이콘이 계속 보이는 경우 탭하면 시스템 설정에서 Amarok의 앱 정보 화면이 열릴 수 있습니다. 보통 휴대전화를 다시 시작하면 남아 있던 아이콘이 사라집니다.</string>
     <string name="no_managed_apps">연필 아이콘을 탭해 숨길 앱을 선택하세요.</string>
     <string name="no_managed_folders">+를 탭해 숨길 폴더를 선택하세요.</string>
 </resources>

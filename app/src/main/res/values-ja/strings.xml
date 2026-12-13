@@ -347,7 +347,7 @@
     <string name="dialer_test_success_title">コードで起動できました</string>
     <string name="dialer_test_success_message">アイコンはまだ表示されています。これで、再テストせずに「設定」からアイコンを非表示にできます。</string>
     <string name="hide_amarok_icon_dialog_title">Amarok のアイコンを非表示にしますか？</string>
-    <string name="hide_amarok_icon_dialog_message">アイコンを非表示にした後は、電話アプリで %1$s と入力すると Amarok が開きます。\n\nランチャーによっては、アプリ一覧がすぐに更新されません。残ったアイコンをタップすると、システム設定で Amarok の「アプリ情報」画面が開く場合があります。通常はスマートフォンを再起動するとアイコンが消えます。</string>
+    <string name="hide_amarok_icon_dialog_message">アイコンを非表示にした後は、<b>電話アプリで ^1 と入力</b>すると Amarok が開きます。\n\nランチャーによっては、アプリ一覧がすぐに更新されません。残ったアイコンをタップすると、システム設定で Amarok の「アプリ情報」画面が開く場合があります。通常はスマートフォンを再起動するとアイコンが消えます。</string>
     <string name="no_managed_apps">鉛筆アイコンをタップして、非表示にするアプリを選択してください。</string>
     <string name="no_managed_folders">「+」をタップして、非表示にするフォルダを選択してください。</string>
 </resources>

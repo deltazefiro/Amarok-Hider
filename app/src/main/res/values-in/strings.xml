@@ -347,7 +347,7 @@
     <string name="dialer_test_success_title">Kode berfungsi</string>
     <string name="dialer_test_success_message">Ikon Amarok masih terlihat. Sekarang Anda dapat menyembunyikannya di Pengaturan tanpa menguji kode lagi.</string>
     <string name="hide_amarok_icon_dialog_title">Sembunyikan ikon Amarok?</string>
-    <string name="hide_amarok_icon_dialog_message">Setelah ikon disembunyikan, masukkan %1$s di aplikasi Telepon untuk membuka Amarok.\n\nBeberapa peluncur tidak langsung memperbarui daftar aplikasi. Jika ikon masih terlihat, mengetuknya mungkin akan membuka halaman Info aplikasi Amarok di pengaturan sistem. Biasanya, ikon yang tersisa akan hilang setelah ponsel dimulai ulang.</string>
+    <string name="hide_amarok_icon_dialog_message">Setelah ikon disembunyikan, <b>masukkan ^1 di aplikasi Telepon</b> untuk membuka Amarok.\n\nBeberapa peluncur tidak langsung memperbarui daftar aplikasi. Jika ikon masih terlihat, mengetuknya mungkin akan membuka halaman Info aplikasi Amarok di pengaturan sistem. Biasanya, ikon yang tersisa akan hilang setelah ponsel dimulai ulang.</string>
     <string name="no_managed_apps">Ketuk ikon pensil untuk memilih aplikasi yang akan disembunyikan.</string>
     <string name="no_managed_folders">Ketuk + untuk memilih folder yang akan disembunyikan.</string>
 </resources>

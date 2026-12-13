@@ -355,7 +355,7 @@
     <string name="dialer_test_success_title">הקוד עבד</string>
     <string name="dialer_test_success_message">הסמל עדיין גלוי. עכשיו אפשר להסתיר אותו בהגדרות בלי לבדוק שוב את הקוד.</string>
     <string name="hide_amarok_icon_dialog_title">להסתיר את הסמל של Amarok?</string>
-    <string name="hide_amarok_icon_dialog_message">לאחר הסתרת הסמל, יש להקיש \u200E%1$s\u200E ביישום הטלפון כדי לפתוח את Amarok.\n\nחלק ממפעילי היישומים לא מרעננים את רשימת היישומים מיד. אם הסמל עדיין גלוי, הקשה עליו עשויה לפתוח את דף פרטי היישום של Amarok בהגדרות המערכת. הפעלה מחדש של הטלפון בדרך כלל מסירה את הסמל שנותר.</string>
+    <string name="hide_amarok_icon_dialog_message">לאחר הסתרת הסמל, יש <b>להקיש \u200E^1\u200E ביישום הטלפון</b> כדי לפתוח את Amarok.\n\nחלק ממפעילי היישומים לא מרעננים את רשימת היישומים מיד. אם הסמל עדיין גלוי, הקשה עליו עשויה לפתוח את דף פרטי היישום של Amarok בהגדרות המערכת. הפעלה מחדש של הטלפון בדרך כלל מסירה את הסמל שנותר.</string>
     <string name="no_managed_apps">הקישו על סמל העיפרון כדי לבחור יישומים להסתרה.</string>
     <string name="no_managed_folders">הקישו על הסימן + כדי לבחור תיקייה להסתרה.</string>
 </resources>

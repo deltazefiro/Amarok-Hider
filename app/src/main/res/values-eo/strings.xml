@@ -351,7 +351,7 @@
     <string name="dialer_test_success_title">La kodo funkciis</string>
     <string name="dialer_test_success_message">Via piktogramo ankoraŭ videblas. Nun vi povas kaŝi ĝin en Agordoj sen denove provi la kodon.</string>
     <string name="hide_amarok_icon_dialog_title">Ĉu kaŝi la piktogramon de Amarok?</string>
-    <string name="hide_amarok_icon_dialog_message">Post kaŝo de la piktogramo, enigu %1$s en la aplikaĵo Telefono por malfermi Amarok.\n\nIuj lanĉiloj ne tuj aktualigas sian liston de aplikaĵoj. Se la piktogramo restas videbla, tuŝeto sur ĝi eble malfermos la paĝon «Informoj pri la aplikaĵo» de Amarok en la sistemaj agordoj. Restartigo de la telefono kutime forigas la restintan piktogramon.</string>
+    <string name="hide_amarok_icon_dialog_message">Post kaŝo de la piktogramo, <b>enigu ^1 en la aplikaĵo Telefono</b> por malfermi Amarok.\n\nIuj lanĉiloj ne tuj aktualigas sian liston de aplikaĵoj. Se la piktogramo restas videbla, tuŝeto sur ĝi eble malfermos la paĝon «Informoj pri la aplikaĵo» de Amarok en la sistemaj agordoj. Restartigo de la telefono kutime forigas la restintan piktogramon.</string>
     <string name="no_managed_apps">Tuŝetu la krajonon por elekti kaŝotajn aplikaĵojn.</string>
     <string name="no_managed_folders">Tuŝetu + por elekti kaŝotan dosierujon.</string>
 </resources>

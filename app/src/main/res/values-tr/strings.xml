@@ -351,7 +351,7 @@
     <string name="dialer_test_success_title">Kod çalıştı</string>
     <string name="dialer_test_success_message">Amarok\'un simgesi hâlâ görünüyor. Artık kodu tekrar denemeden simgeyi Ayarlar\'dan gizleyebilirsiniz.</string>
     <string name="hide_amarok_icon_dialog_title">Amarok\'un simgesi gizlensin mi?</string>
-    <string name="hide_amarok_icon_dialog_message">Simgeyi gizledikten sonra Amarok\'u açmak için Telefon uygulamasına %1$s kodunu girin.\n\nBazı başlatıcılar uygulama listesini hemen yenilemez. Simge hâlâ görünüyorsa simgeye dokunduğunuzda sistem ayarlarında Amarok\'un Uygulama bilgileri sayfası açılabilir. Telefonunuzu yeniden başlattığınızda simge genellikle kaybolur.</string>
+    <string name="hide_amarok_icon_dialog_message">Simgeyi gizledikten sonra Amarok\'u açmak için <b>Telefon uygulamasına ^1 kodunu girin</b>.\n\nBazı başlatıcılar uygulama listesini hemen yenilemez. Simge hâlâ görünüyorsa simgeye dokunduğunuzda sistem ayarlarında Amarok\'un Uygulama bilgileri sayfası açılabilir. Telefonunuzu yeniden başlattığınızda simge genellikle kaybolur.</string>
     <string name="no_managed_apps">Gizlenecek uygulamaları seçmek için kalem simgesine dokunun.</string>
     <string name="no_managed_folders">Gizlenecek klasörü seçmek için + simgesine dokunun.</string>
 </resources>
