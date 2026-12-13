@@ -13,7 +13,7 @@
 
 Amarok is a lightweight Android privacy tool that shields your files and apps from prying eyes without the overhead of encryption.
 
-Traditional encryption tools are secure but slow — decrypting a large movie file or unlocking an app takes time. Amarok acts instantly. It conceals files by obfuscating signatures or adjusting permissions, and hides apps by disabling them or using Xposed hooks. This makes your content invisible to casual snoopers without any performance penalty.  
+By default, file obfuscation changes names without touching file contents. You can also opt to scramble file headers or text. Amarok can hide apps from the launcher using Shizuku, Dhizuku, or root access.
 
 > [!WARNING]
 > **Amarok is NOT an encryption tool.**  
@@ -22,9 +22,9 @@ Traditional encryption tools are secure but slow — decrypting a large movie fi
 ## Features
 
 * **One-Click Privacy**: Instantly hide or unhide your selected files and apps.
-* **High-Speed Performance**: Hides large files instantly by altering signatures (Non-root) or adjusting file permissions (Root).
+* **Large files**: Hide files without rewriting their contents in filename-only mode.
 * **Versatile App Hiding**:
-  * **Root-Free Support**: Hides apps from the launcher (supports Shizuku, Dhizuku, and DSM modes).
+  * **Root-Free Support**: Hides apps from the launcher using Shizuku or Dhizuku.
   * **Root Support**: Leverages Xposed to *thoroughly* scrub apps from system menus and 3rd-party detection.
 * **Panic Button**: A discreet floating button to instantly hide everything.
 * **Quick Settings Tile**: Toggle visibility directly from your control center without opening the main app.
@@ -54,9 +54,9 @@ Traditional encryption tools are secure but slow — decrypting a large movie fi
 
 ## Documentation & Usage
 
-New to Amarok? Check out our documentation for setup guides on Root, Shizuku, Dhizuku, and other app hiders.
+New to Amarok? Check out our documentation for setup guides on Root, Shizuku, and Dhizuku.
 
-[![](https://img.shields.io/badge/AmarokDocs-ClickToView-brightgreen)](https://deltazefiro.github.io/Amarok-doc/en-US/)  
+[![](https://img.shields.io/badge/AmarokDocs-ClickToView-brightgreen)](https://deltazefiro.github.io/Amarok-Hider/)
 
 ## Contributing
 

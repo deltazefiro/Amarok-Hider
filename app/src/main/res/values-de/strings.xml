@@ -74,7 +74,6 @@
     <string name="obfuscate_filename_description">Macht den Dateinamen für Menschen unlesbar. Eine Grundfunktion zum Verstecken von Dateien, die nicht deaktiviert werden kann.</string>
     <string name="security">Sicherheit</string>
     <string name="obfuscate_text_file_description_enhanced">Nicht empfohlen. Eine erweiterte Version von \"Vollständige Verschleierung von Textdateien\". Verwenden Sie diese Option nur, wenn sich die Standardmethode als unwirksam erweist. Sie verlangsamt den Verbergungsprozess drastisch.</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
     <string name="workmode">Arbeitsmodus</string>
     <string name="processing">Verarbeite…</string>
     <string name="misc">Sonst.</string>
@@ -93,8 +92,6 @@
     <string name="obfuscate_text_file_description">Das Verschleiern von Dateiheadern hat keine Auswirkungen auf Textdateien. Wenn Sie diese Funktion aktivieren, werden Textdateien vollständig verschleiert.</string>
     <string name="obfuscate_text_file_enhanced">Textdatei vollständig verschleiern - Erweitert</string>
     <string name="join_developer_channel">Entwickler-Kanal beitreten</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="alert_permission_denied">Display-over-apps-Erlaubnis verweigert.</string>
     <string name="alert_permission_request_title">Erlaubnis für Popup-Fenster erforderlich</string>
     <string name="alert_permission_request_message">Der Schwebe-Button benötigt die Berechtigung \"Popout-Fenster\", um zu funktionieren. Bitte finden Sie Amarok im Einstellungsmenü und erteilen Sie die Erlaubnis.</string>

@@ -65,8 +65,6 @@
     <string name="obfuscate_text_file_enhanced">Metin dosyalarını tamamen gizle - Gelişmiş</string>
     <string name="join_developer_channel">Telegram grubu</string>
     <string name="processing">İşleniyor…</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="alert_permission_denied">Diğer uygulamaların üzerinde gösterme izni reddedildi.</string>
     <string name="alert_permission_request_title">Açılır pencereler oluşturmak için izin gerekli</string>
     <string name="workmode">Çalışma yöntemi</string>
@@ -105,7 +103,6 @@
     <string name="panic_button_description">Acil durumlarda uygulamaları ve dosyaları gizlemek için kullanılan yüzen bir buton görüntüler. Amarok gizli değilken diğer tüm uygulamaların üzerinde gösterilir.</string>
     <string name="obfuscate_file_header_description">Dosyayı “bozulmuş” olarak göstermek için dosya başlığındaki imzayı gizler. Dosyanın “birlikte aç” ile açılmasını engellemeye yarar ancak dosya gizleme işlemini yavaşlatabilir.</string>
     <string name="obfuscate_text_file_description_enhanced">Tavsiye edilmez. “Metin dosyalarını tamamen gizle”nin geliştirilmiş halidir. Bu seçeneği yalnızca normal yöntem hiçbir işe yaramazsa kullanın. Gizleme işlemini önemli ölçüde yavaşlatır.</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="alert_permission_request_message">Yüzen butonun açılır pencereler oluşturması için izne ihtiyacı var. Lütfen ayarlar menüsünden Amarok’u bulun ve izin verin.</string>
     <string name="notification">Bildirim</string>
     <string name="notification_permission_denied">Bildirim izni reddedildi.</string>

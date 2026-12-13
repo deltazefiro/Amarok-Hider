@@ -50,7 +50,6 @@
     <string name="filehider_chmod_description">Zmení oprávnenia k súborom tak, aby boli nečitateľné. Vyžaduje sa root prístup. Proces je okamžitý.</string>
     <string name="dhizuku_permission_denied">Dhizuku: Povolenie zamietnuté</string>
     <string name="misc">Rôzne.</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="close_disguise_spotlight_tip">Dlho stlačte tlačidlo <font fgcolor="#FCCA3E"><b>Číslo roku</b></font>na prístup do aplikácie Amarok.</string>
     <string name="shizuku_service_not_running">Shizuku: Služba nie je spustená.</string>
     <string name="panic_button_description">Zobrazí plávajúce tlačidlo pre rýchle skrytie aplikácií a súborov v núdzovej situácii. Toto tlačidlo sa zobrazí nad všetkými ostatnými aplikáciami, keď je Amarok odkrytý.</string>
@@ -63,7 +62,6 @@
     <string name="dhizuku_pre_v5">Dhizuku: Nepodporovaná verzia Dhizuku. Aktualizujte Dhizuku na verziu 5 alebo vyššiu.</string>
     <string name="filename_only">Len názvy súborov</string>
     <string name="more_settings">Viac nastavení</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="join_developer_channel">Telegramová skupina</string>
     <string name="current_mode">Aktuálny režim: %s</string>
     <string name="filehider_obfuscate_description">Zakrývanie názvov súborov a podpisov súborov. Nie je potrebný prístup root. Spracovanie môže trvať určitý čas.</string>
@@ -131,7 +129,6 @@
     <string name="confirm">Potvrdiť</string>
     <string name="follow_system">(Sledovanie systému)</string>
     <string name="apphider_dhizuku">Režim Dhizuku</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
     <string name="password_incorrect">Nesprávne heslo.</string>
     <string name="language">Jazyk</string>
     <string name="alert_permission_request_message">Plávajúce tlačidlo potrebuje povolenie na vytváranie vyskakovacích okien. Toto povolenie udeľte v ponuke nastavení v časti Amarok.</string>

@@ -61,8 +61,6 @@
     <string name="obfuscate_text_file_description_enhanced">Не рекомендується. Покращена версія «Повної обфускації текстових файлів». Використовуйте цей варіант, лише якщо стандартний метод виявиться неефективним. Істотно уповільнює процес укриття.</string>
     <string name="join_developer_channel">Telegram група</string>
     <string name="processing">Обробка…</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="alert_permission_denied">Дозвіл на відображення поверх інших застосунків заборонено.</string>
     <string name="alert_permission_request_title">Потрібен дозвіл на створення спливаючих вікон</string>
     <string name="workmode">Режим роботи</string>
@@ -106,7 +104,6 @@
     <string name="apphider_shizuku_description">Приховування застосунків за допомогою Shizuku (або Sui).
 \nРекомендується, якщо ваш пристрій працює на Android 11+ або має фреймворк Xposed. Потрібен встановлений та активний Shizuku або Sui.
 \n</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="panic_button_description">Відображає плаваючу кнопку, щоб швидко приховати програми та файли в екстреній ситуації. Ця кнопка відображається над усіма іншими програмами, коли Amarok відкрито.</string>
     <string name="failed_to_open_doc_tree_description">Ой! У вашій системі відсутній файловий менеджер за замовчуванням. Натисніть і утримуйте кнопку «Додати приховану папку» та вручну введіть шлях.</string>
     <string name="alert_permission_request_message">Плаваюча кнопка потребує дозволу на створення спливаючих вікон. Будь ласка, надайте цей дозвіл у меню налаштувань Amarok.</string>

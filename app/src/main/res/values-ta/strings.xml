@@ -73,9 +73,6 @@
     <string name="obfuscate_text_file_description_enhanced">பரிந்துரைக்கப்படவில்லை. \"முழுமையாக ஒடுக்கப்பட்ட உரை கோப்புகள்\" இன் மேம்பட்ட பதிப்பு. நிலையான முறை பயனற்றதாக நிரூபிக்கப்பட்டால் மட்டுமே இந்த விருப்பத்தைப் பயன்படுத்தவும். மறைக்கும் செயல்முறையை கணிசமாகக் குறைக்கிறது.</string>
     <string name="join_developer_channel">தந்தி குழு</string>
     <string name="processing">செயலாக்கம்…</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="alert_permission_denied">மறுக்கப்பட்ட பிற பயன்பாடுகளைக் காண்பிக்க இசைவு.</string>
     <string name="alert_permission_request_title">பாப்-அப் சாளரங்களை உருவாக்க இசைவு தேவை</string>
     <string name="alert_permission_request_message">மிதக்கும் பொத்தானை பாப்-அப் சாளரங்களை உருவாக்க இசைவு தேவை. அமரோக்கின் கீழ் உள்ள அமைப்புகள் பட்டியலில் இந்த அனுமதியை வழங்கவும்.</string>

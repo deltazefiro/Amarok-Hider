@@ -46,7 +46,6 @@
     <string name="app_lock_description">Захтевајтe лозинку за приступ Amarok-у.</string>
     <string name="dhizuku_permission_denied">Dhizuku: Дозвола одбијена</string>
     <string name="misc">Разно</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="close_disguise_spotlight_tip">Притисните и задржите <font fgcolor="#FCCA3E"><b>број године</b></font> да бисте приступили Amarok-у.</string>
     <string name="shizuku_service_not_running">Shizuku: Услуга не ради.</string>
     <string name="panic_button_description">Приказује плутајуће дугме за брзо сакривање апликација и фајлова у хитним случајевима. Ово дугме се појављује изнад свих других апликација када је Amarok нескривен.</string>
@@ -59,7 +58,6 @@
     <string name="dhizuku_pre_v5">Dhizuku: Неподржана верзија Dhizuku-а. Ажурирајте Dhizuku на верзију 5 или новију.</string>
     <string name="filename_only">Само имена фајлова</string>
     <string name="more_settings">Више подешавања</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="join_developer_channel">Telegram група</string>
     <string name="current_mode">Тренутни режим: %s</string>
     <string name="update">Ажурирање</string>
@@ -116,7 +114,6 @@
     <string name="confirm">Потврди</string>
     <string name="follow_system">(Прати систем)</string>
     <string name="apphider_dhizuku">Dhizuku режим</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
     <string name="password_incorrect">Нетачна лозинка.</string>
     <string name="language">Језик</string>
     <string name="alert_permission_request_message">Плутајућем дугмету је потребна дозвола за покретање искачућих прозора. Дајте ову дозволу у менију подешавања за Amarok.</string>

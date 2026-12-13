@@ -11,10 +11,8 @@
     <string name="show_about">Pokaż informacje</string>
     <string name="processing">Przetwarzanie…</string>
     <string name="misc">Różne</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="apphider_none">Wyłączono</string>
     <string name="more_settings">Więcej ustawień</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="update">Aktualizacja</string>
     <string name="notification">Powiadomienie</string>
     <string name="check_update_on_start">Automatyczna aktualizacja</string>
@@ -27,7 +25,6 @@
     <string name="cancel">Anuluj</string>
     <string name="usage">Strona domowa</string>
     <string name="confirm">Potwierdź</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
     <string name="language">Język</string>
     <string name="search">Szukaj</string>
     <string name="enable_analytics">Anonimowa analityka</string>

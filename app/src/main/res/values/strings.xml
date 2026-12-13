@@ -131,9 +131,9 @@
     <string name="dashboard_revealing_progress">Revealing %1$d%%</string>
     <string name="dashboard_processing_progress">Processing %1$d%%</string>
     <string name="processing">Processing…</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
+    <string name="doc_url">https://deltazefiro.github.io/Amarok-Hider/</string>
+    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-Hider/hideapp.html#common-errors</string>
+    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-Hider/hideapp.html</string>
     <string name="alert_permission_denied">The floating button needs permission to appear over other apps.</string>
     <string name="alert_permission_request_title">Display over other apps?</string>
     <string name="alert_permission_request_message">Allow Amarok to display over other apps so you can use the floating button.</string>
