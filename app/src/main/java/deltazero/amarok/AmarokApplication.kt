@@ -98,7 +98,7 @@ class AmarokApplication : Application() {
     AppCenterUtil.startAppCenter(this, settings.autoUpdate) {
       appScope.launch { settingsRepo.setAutoUpdate(false) }
     }
-    Dhizuku.init()
+    Dhizuku.init(this)
     Once.initialise(this)
   }
 

@@ -23,7 +23,7 @@ class DhizukuAppHider(private val context: Context, private val options: AppHide
     context.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
 
   override suspend fun activate(): ActivationResult {
-    if (!Dhizuku.init()) {
+    if (!Dhizuku.init(context.applicationContext)) {
       Log.w("DhizukuHider", "Dhizuku not init.")
       return ActivationResult(false, R.string.dhizuku_not_init)
     }

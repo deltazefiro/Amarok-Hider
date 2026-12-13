@@ -107,7 +107,6 @@ private fun CalendarScreen(settingsRepo: SettingsRepository, onDismissDisguise: 
     mutableStateOf(settingsRepo.settings.value.doShowQuitDisguiseInstruct)
   }
 
-  // Instruction dialog (replaces Spotlight overlay)
   if (showInstruction) {
     AlertDialog(
       onDismissRequest = { showInstruction = false },
