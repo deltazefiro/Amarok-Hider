@@ -14,6 +14,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.filehider.FileHiderMode
 import deltazero.amarok.utils.UpdateUtil
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
@@ -24,6 +25,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+
+data class IntentApiSettings(val enabled: Boolean = false, val key: String? = null) {
+  fun accepts(providedKey: String?): Boolean =
+    enabled && (key == null || (key.isNotBlank() && key == providedKey))
+
+  override fun toString() = "IntentApiSettings(enabled=$enabled, requiresKey=${key != null})"
+}
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore("settings")
 
@@ -57,6 +65,7 @@ data class SettingsSnapshot(
   val panicButtonLeftEdge: Boolean = false,
   val autoHide: Boolean = false,
   val autoHideDelay: Int = 0,
+  val intentApi: IntentApiSettings? = null,
   val shellCommands: List<ShellCommand> = emptyList(),
   val dynamicColor: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
   val darkTheme: Int = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
@@ -89,6 +98,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
   // settings.value. Without this, callers would briefly see defaults.
   suspend fun awaitLoaded() {
     dataStore.data.first()
+    settings.first { it.intentApi != null }
   }
 
   // Setters
@@ -166,6 +176,15 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
 
   suspend fun setAutoHideDelay(delay: Int) = dataStore.edit { it[Keys.AUTO_HIDE_DELAY] = delay }
 
+  suspend fun setIntentApiEnabled(enabled: Boolean) =
+    dataStore.edit { it[Keys.INTENT_API_ENABLED] = enabled }
+
+  suspend fun setIntentApiKeyRequired(required: Boolean) =
+    dataStore.edit {
+      if (required) it[Keys.INTENT_API_KEY] = UUID.randomUUID().toString()
+      else it.remove(Keys.INTENT_API_KEY)
+    }
+
   suspend fun saveShellCommand(command: ShellCommand) {
     require(command.command.isNotBlank())
     dataStore.edit { prefs ->
@@ -224,6 +243,8 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
     val PANIC_BUTTON_LEFT_EDGE = booleanPreferencesKey("panicButtonLeftEdge")
     val AUTO_HIDE = booleanPreferencesKey("enableAutoHide")
     val AUTO_HIDE_DELAY = intPreferencesKey("autoHideDelay")
+    val INTENT_API_ENABLED = booleanPreferencesKey("intentApiEnabled")
+    val INTENT_API_KEY = stringPreferencesKey("intentApiKey")
     val SHELL_COMMANDS = stringPreferencesKey("shellCommands")
     val DYNAMIC_COLOR = booleanPreferencesKey("enableDynamicColor")
     val DARK_THEME = intPreferencesKey("darkTheme")
@@ -259,6 +280,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
       panicButtonLeftEdge = this[Keys.PANIC_BUTTON_LEFT_EDGE] ?: false,
       autoHide = this[Keys.AUTO_HIDE] ?: false,
       autoHideDelay = this[Keys.AUTO_HIDE_DELAY] ?: 0,
+      intentApi = IntentApiSettings(this[Keys.INTENT_API_ENABLED] ?: true, this[Keys.INTENT_API_KEY]),
       shellCommands = decodeCommands(this[Keys.SHELL_COMMANDS]),
       dynamicColor =
         this[Keys.DYNAMIC_COLOR] ?: (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU),

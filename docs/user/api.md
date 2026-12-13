@@ -18,6 +18,16 @@ The Amarok API cannot be triggered by an Implicit Intent. Please use an Explicit
 
 You can use ADB or automation tools like MacroDroid to broadcast intents to trigger hidings. Here are some examples.
 
+## Access settings
+
+Open **Settings → Automation → Intent API**. The API is on by default. Turn it off to ignore external broadcasts without disabling Amarok’s own widget or notification controls.
+
+With **Require API key** off, any app can send requests. Turn it on to generate a key. Use **Copy key** to configure a trusted automation app with a string extra named `api_key`. For ADB, append `--es api_key YOUR_KEY` to each example below. Commands copied from Amarok already include the key. Keep them private.
+
+**Reset key** invalidates the old key. Update your automations afterwards. Turning the API off preserves the key; turning off the key requirement removes it.
+
+Actions apply to all managed items. Amarok ignores requests during processing. Toggle hides everything if any item is visible and reveals everything otherwise. Revealing still requires unlocking when Amarok is locked. Shell commands only run for external requests if you allow them on the individual command.
+
 ## Shell (ADB)
 
 Run `adb shell pm list packages deltazero.amarok` and use the installed Amarok package name without the `package:` prefix. Stable builds use `deltazero.amarok`, `deltazero.amarok.foss` (FOSS), or `deltazero.amarok.app` (Play Store). Alpha builds insert `.alpha` after `amarok`, for example `deltazero.amarok.alpha.foss`.

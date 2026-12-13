@@ -15,7 +15,7 @@ import deltazero.amarok.utils.SecurityUtil
 
 class ActionReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
-    dispatch(context, intent.action, external = true)
+    dispatch(context, intent.action, externalIntent = intent)
   }
 
   companion object {
@@ -23,12 +23,20 @@ class ActionReceiver : BroadcastReceiver() {
     const val ACTION_UNHIDE = "deltazero.amarok.UNHIDE"
     const val ACTION_TOGGLE = "deltazero.amarok.TOGGLE"
 
-    internal fun dispatch(context: Context, action: String?, external: Boolean) {
+    const val EXTRA_API_KEY = "api_key"
+
+    internal fun dispatch(context: Context, action: String?, externalIntent: Intent?) {
       if (action !in setOf(ACTION_HIDE, ACTION_UNHIDE, ACTION_TOGGLE)) {
         Log.w("ActionReceiver", "Invalid action: $action")
         val message = context.getString(R.string.invalid_action, action)
         Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         return
+      }
+
+      val external = externalIntent != null
+      if (externalIntent != null) {
+        val api = settingsRepo(context).settings.value.intentApi ?: return
+        if (!api.accepts(externalIntent.getStringExtra(EXTRA_API_KEY))) return
       }
 
       val state = Hider.getState()
@@ -58,7 +66,7 @@ class ActionReceiver : BroadcastReceiver() {
 
 class LocalActionReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
-    ActionReceiver.dispatch(context, intent.action, external = false)
+    ActionReceiver.dispatch(context, intent.action, externalIntent = null)
   }
 
   companion object {

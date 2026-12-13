@@ -87,7 +87,12 @@ internal val previewQuickHideActions =
   )
 
 internal val previewAutomationActions =
-  AutomationActions(saveShellCommand = {}, deleteShellCommand = {})
+  AutomationActions(
+    setIntentApiEnabled = {},
+    setIntentApiKeyRequired = {},
+    saveShellCommand = {},
+    deleteShellCommand = {},
+  )
 
 internal val previewAppearanceActions =
   AppearanceActions(
