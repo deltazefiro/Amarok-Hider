@@ -86,6 +86,9 @@
     <string name="obfuscate_text_file_description">由于仅混淆文件头对文本文件无效，启用此选项将会对文本文件进行完全混淆。会影响隐藏速度。</string>
     <string name="obfuscate_text_file_description_enhanced">不建议使用。增强版本的混淆文本文件，对许多疑似文本的文件也进行混淆。可能明显减慢隐藏速度。</string>
     <string name="join_developer_channel">开发群组</string>
+    <string name="dashboard_hiding_progress">正在隐藏 %1$d%%</string>
+    <string name="dashboard_revealing_progress">正在取消隐藏 %1$d%%</string>
+    <string name="dashboard_processing_progress">正在处理 %1$d%%</string>
     <string name="processing">运行中…</string>
     <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/</string>
     <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>

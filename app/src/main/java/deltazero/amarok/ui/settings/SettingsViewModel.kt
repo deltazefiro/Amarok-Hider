@@ -205,7 +205,6 @@ constructor(
   }
 
   fun forceUnhide() {
-    Hider.cancelProcess()
-    Hider.processAll(application, Hider.Action.UNHIDE)
+    Hider.forceUnhide(application)
   }
 }

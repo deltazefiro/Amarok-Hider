@@ -195,18 +195,19 @@ class MainActivity : AmarokActivity() {
     }
   }
 
-  private fun processAll(action: Hider.Action) {
-    val appErr = Hider.appHiderError.value
-    if (appErr != 0) {
-      showNoHiderDialog(appErr)
-      return
+  private fun processAll(action: Hider.Action, target: Hider.Scope) {
+    if (
+      target == Hider.Scope.ALL &&
+        Hider.appActions.value.isEmpty() &&
+        Hider.folderActions.value.isEmpty()
+    ) {
+      val error = Hider.appHiderError.value.takeIf { it != 0 } ?: Hider.fileHiderError.value
+      if (error != 0) {
+        showNoHiderDialog(error)
+        return
+      }
     }
-    val fileErr = Hider.fileHiderError.value
-    if (fileErr != 0) {
-      showNoHiderDialog(fileErr)
-      return
-    }
-    Hider.processAll(this, action)
+    Hider.processAll(this, action, target)
   }
 
   private fun navigateToSettings() {

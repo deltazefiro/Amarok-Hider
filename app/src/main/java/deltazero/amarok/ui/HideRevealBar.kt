@@ -1,10 +1,7 @@
 package deltazero.amarok.ui
 
 import android.content.res.Configuration
-import android.os.SystemClock
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -12,9 +9,6 @@ import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,7 +38,6 @@ import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,6 +48,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -64,7 +59,6 @@ import deltazero.amarok.ui.theme.AmarokTheme
 import kotlinx.coroutines.delay
 
 private const val PROCESSING_SHOW_DELAY_MS = 200L
-private const val PROCESSING_MIN_SHOW_MS = 400L
 
 private val ButtonSize = 44.dp
 private val ButtonSpacing = 4.dp
@@ -72,87 +66,40 @@ private val ButtonSpacing = 4.dp
 internal val HideRevealBarClearance = 128.dp
 
 @Composable
-private fun rememberProcessingIndicator(isProcessing: Boolean): Boolean {
-  var shownAt by remember { mutableStateOf<Long?>(null) }
-  LaunchedEffect(isProcessing) {
-    val start = shownAt
-    if (isProcessing && start == null) {
-      delay(PROCESSING_SHOW_DELAY_MS)
-      shownAt = SystemClock.uptimeMillis()
-    } else if (!isProcessing && start != null) {
-      delay(PROCESSING_MIN_SHOW_MS - (SystemClock.uptimeMillis() - start))
-      shownAt = null
-    }
+internal fun rememberProcessingVisible(busy: Boolean, scopeKey: Any? = null): Boolean {
+  var visible by remember(scopeKey) { mutableStateOf(busy) }
+  LaunchedEffect(scopeKey, busy) {
+    if (busy && !visible) delay(PROCESSING_SHOW_DELAY_MS)
+    visible = busy
   }
-  return shownAt != null
+  return busy && visible
 }
 
 @Composable
 internal fun HideRevealBar(
   counts: VisibilityCounts,
-  scope: AmarokRoute,
+  scope: Hider.Scope,
   isProcessing: Boolean,
   enabled: Boolean,
   onAction: (Hider.Action) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val showProcessing = rememberProcessingIndicator(isProcessing)
-
-  // Apps and folders may commit separately. Hold the highlight until both settle.
-  var settled by remember(scope) { mutableStateOf(counts) }
-  if (!isProcessing) SideEffect { settled = counts }
-
-  HideRevealPill(
-    counts = if (isProcessing) settled else counts,
-    showProcessing = showProcessing,
-    enabled = enabled && !isProcessing && !showProcessing,
-    onAction = onAction,
-    modifier = modifier,
-  )
-}
-
-@Composable
-private fun HideRevealPill(
-  counts: VisibilityCounts,
-  showProcessing: Boolean,
-  enabled: Boolean,
-  onAction: (Hider.Action) -> Unit,
-  modifier: Modifier = Modifier,
-) {
-  val scheme = MaterialTheme.colorScheme
+  val processing =
+    when {
+      !isProcessing -> null
+      !counts.canHide -> Hider.Action.HIDE
+      !counts.canReveal -> Hider.Action.UNHIDE
+      else -> null
+    }
+  val showSpinner = rememberProcessingVisible(processing != null, scope)
   Surface(
     modifier = modifier,
     shape = CircleShape,
-    color = scheme.surfaceContainerHigh,
+    color = MaterialTheme.colorScheme.surfaceContainerHigh,
     shadowElevation = 3.dp,
   ) {
-    AnimatedContent(
-      targetState = showProcessing,
-      transitionSpec = {
-        (fadeIn(tween(180, delayMillis = 60)) togetherWith fadeOut(tween(120))).using(
-          SizeTransform(
-            clip = false,
-            sizeAnimationSpec = { _, _ ->
-              spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessMediumLow)
-            },
-          )
-        )
-      },
-      contentAlignment = Alignment.Center,
-      modifier = Modifier.padding(6.dp),
-      label = "hide-reveal-toolbar",
-    ) { processing ->
-      if (processing) {
-        Box(modifier = Modifier.size(ButtonSize), contentAlignment = Alignment.Center) {
-          CircularProgressIndicator(
-            modifier = Modifier.size(20.dp),
-            strokeWidth = 2.dp,
-            color = scheme.primary,
-          )
-        }
-      } else {
-        HideRevealActions(counts, enabled, onAction)
-      }
+    Box(Modifier.padding(6.dp)) {
+      HideRevealActions(counts, scope, processing, showSpinner, enabled, onAction)
     }
   }
 }
@@ -160,11 +107,15 @@ private fun HideRevealPill(
 @Composable
 private fun HideRevealActions(
   counts: VisibilityCounts,
+  scope: Hider.Scope,
+  processing: Hider.Action?,
+  showSpinner: Boolean,
   enabled: Boolean,
   onAction: (Hider.Action) -> Unit,
 ) {
   val prominent =
     when {
+      processing != null -> processing
       counts.canHide -> Hider.Action.HIDE
       counts.canReveal -> Hider.Action.UNHIDE
       else -> null
@@ -201,7 +152,13 @@ private fun HideRevealActions(
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
       ToolbarIconAction(
         icon = Icons.Outlined.VisibilityOff,
-        labelRes = R.string.hide_all,
+        labelRes =
+          when (scope) {
+            Hider.Scope.ALL -> R.string.hide_all
+            Hider.Scope.APPS -> R.string.hide_apps
+            Hider.Scope.FILES -> R.string.hide_files
+          },
+        processing = showSpinner && processing == Hider.Action.HIDE,
         available = counts.canHide,
         enabled = enabled,
         prominent = prominent == Hider.Action.HIDE,
@@ -210,7 +167,13 @@ private fun HideRevealActions(
       Spacer(Modifier.height(ButtonSpacing))
       ToolbarIconAction(
         icon = Icons.Outlined.Visibility,
-        labelRes = R.string.reveal_all,
+        labelRes =
+          when (scope) {
+            Hider.Scope.ALL -> R.string.reveal_all
+            Hider.Scope.APPS -> R.string.unhide_apps
+            Hider.Scope.FILES -> R.string.unhide_files
+          },
+        processing = showSpinner && processing == Hider.Action.UNHIDE,
         available = counts.canReveal,
         enabled = enabled,
         prominent = prominent == Hider.Action.UNHIDE,
@@ -226,6 +189,7 @@ private fun ToolbarIconAction(
   icon: ImageVector,
   @StringRes labelRes: Int,
   available: Boolean,
+  processing: Boolean,
   enabled: Boolean,
   prominent: Boolean,
   onClick: () -> Unit,
@@ -261,7 +225,15 @@ private fun ToolbarIconAction(
           disabledContentColor = contentColor,
         ),
     ) {
-      Icon(icon, contentDescription = label, modifier = Modifier.size(20.dp))
+      if (processing) {
+        CircularProgressIndicator(
+          modifier = Modifier.size(20.dp).semantics { contentDescription = label },
+          strokeWidth = 2.dp,
+          color = scheme.onPrimaryContainer,
+        )
+      } else {
+        Icon(icon, contentDescription = label, modifier = Modifier.size(20.dp))
+      }
     }
   }
 }
@@ -278,19 +250,10 @@ private fun HideRevealBarStatesPreview() {
         verticalAlignment = Alignment.CenterVertically,
       ) {
         for (hidden in 0..2) {
-          HideRevealPill(
-            counts = VisibilityCounts(total = 2, hidden = hidden),
-            showProcessing = false,
-            enabled = true,
-            onAction = {},
-          )
+          HideRevealBar(VisibilityCounts(2, hidden), Hider.Scope.ALL, false, true, {})
         }
-        HideRevealPill(
-          counts = VisibilityCounts(),
-          showProcessing = true,
-          enabled = false,
-          onAction = {},
-        )
+        HideRevealBar(VisibilityCounts(2, 2), Hider.Scope.ALL, true, true, {})
+        HideRevealBar(VisibilityCounts(2, 0), Hider.Scope.ALL, true, true, {})
       }
     }
   }

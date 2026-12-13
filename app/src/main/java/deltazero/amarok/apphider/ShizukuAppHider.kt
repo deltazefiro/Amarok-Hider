@@ -11,7 +11,9 @@ import deltazero.amarok.R
 import deltazero.amarok.core.ActivationResult
 import deltazero.amarok.core.Hider
 import java.lang.reflect.Method
+import kotlin.coroutines.coroutineContext
 import kotlin.coroutines.resume
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuBinderWrapper
@@ -98,7 +100,7 @@ class ShizukuAppHider(private val context: Context, private val options: AppHide
   }
 
   @SuppressLint("PrivateApi")
-  private fun setAppDisabled(disabled: Boolean, pkgNames: Set<String>) {
+  private suspend fun setAppDisabled(disabled: Boolean, pkgNames: Set<String>) {
     val mSetApplicationEnabledSetting: Method
     val iPmInstance: Any
 
@@ -126,6 +128,7 @@ class ShizukuAppHider(private val context: Context, private val options: AppHide
     }
 
     for (p in pkgNames) {
+      coroutineContext.ensureActive()
       try {
         mSetApplicationEnabledSetting.invoke(
           iPmInstance,
@@ -144,7 +147,7 @@ class ShizukuAppHider(private val context: Context, private val options: AppHide
   }
 
   @SuppressLint("PrivateApi")
-  private fun setAppHidden(hidden: Boolean, pkgNames: Set<String>) {
+  private suspend fun setAppHidden(hidden: Boolean, pkgNames: Set<String>) {
     val mSetApplicationHiddenSettingAsUser: Method
     val iPmInstance: Any
 
@@ -170,6 +173,7 @@ class ShizukuAppHider(private val context: Context, private val options: AppHide
     }
 
     for (p in pkgNames) {
+      coroutineContext.ensureActive()
       try {
         mSetApplicationHiddenSettingAsUser.invoke(iPmInstance, p, hidden, Os.getuid() / 100000)
         Log.i("ShizukuHider", "Set app hidden=$hidden: $p")

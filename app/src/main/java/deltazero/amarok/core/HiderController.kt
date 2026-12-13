@@ -14,20 +14,14 @@ import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.apphider.AppHiderOptions
 import deltazero.amarok.filehider.FileHider
 import deltazero.amarok.filehider.FileHiderMode
-import java.util.Collections
-import java.util.concurrent.ConcurrentHashMap
+import deltazero.amarok.filehider.FileProgress
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,7 +29,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -50,18 +43,19 @@ constructor(
 ) {
 
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-  private val currentJobs = Collections.newSetFromMap(ConcurrentHashMap<Job, Boolean>())
+  private var commandVersion = 0L
+  private val removingApps = mutableSetOf<String>()
+  private val removingFolders = mutableSetOf<String>()
+  private val apps = HiderOperations(scope)
+  private val folders = HiderOperations(scope)
+  val appActions = apps.actions
+  val folderActions = folders.actions
+
   private lateinit var appHider: AppHider
   private lateinit var fileHider: FileHider
 
-  private val _processingFolders = MutableStateFlow<Set<String>>(emptySet())
-  private val _folderProgress = MutableStateFlow<Map<String, Int>>(emptyMap())
+  private val _folderProgress = MutableStateFlow<Map<String, FileProgress>>(emptyMap())
   val folderProgress = _folderProgress.asStateFlow()
-  private val _processingApps = MutableStateFlow<Set<String>>(emptySet())
-  private val processingFolderCounts = mutableMapOf<String, Int>()
-  private val processingAppCounts = mutableMapOf<String, Int>()
-  private val removingApps = mutableSetOf<String>()
-  private val removingFolders = mutableSetOf<String>()
   private val _folderStates = MutableStateFlow<Map<String, Hider.State>>(emptyMap())
   private val _appStates = MutableStateFlow<Map<String, Hider.State>>(emptyMap())
   private val _state = MutableStateFlow(Hider.State.VISIBLE)
@@ -106,17 +100,17 @@ constructor(
   fun getState(): Hider.State = _state.value
 
   fun removeManagedApp(pkgName: String) {
-    removeVisible(pkgName, _processingApps, removingApps, hiderStateRepo::removeManagedApp)
+    removeVisible(pkgName, appActions, removingApps, hiderStateRepo::removeManagedApp)
   }
 
   fun removeManagedFolder(path: String) {
-    removeVisible(path, _processingFolders, removingFolders, hiderStateRepo::removeManagedFolder)
+    removeVisible(path, folderActions, removingFolders, hiderStateRepo::removeManagedFolder)
   }
 
   // Reserve on the same main dispatcher as target selection, before the DataStore edit suspends.
   private fun removeVisible(
     key: String,
-    processing: StateFlow<Set<String>>,
+    processing: StateFlow<Map<String, Hider.Action>>,
     removing: MutableSet<String>,
     remove: suspend (String) -> Unit,
   ) {
@@ -130,175 +124,107 @@ constructor(
     }
   }
 
-  fun processAll(context: Context, action: Hider.Action) {
-    val appContext = context.applicationContext
-    launchTrackedProcess("processAll") {
-      val appHider = appHider
-      val fileHider = fileHider
-      val hide = action == Hider.Action.HIDE
-      val managedApps = hiderStateRepo.managedApps.value - removingApps
-      val managedFolders = hiderStateRepo.managedFolders.value - removingFolders
-      val cancelledJobs = cancelledJobsToJoin()
-      val premarkedApps = if (cancelledJobs.isEmpty()) emptySet() else managedApps
-      val premarkedFolders = if (cancelledJobs.isEmpty()) emptySet() else managedFolders
-      var appsToProcess = emptySet<String>()
-      var foldersToProcess = emptySet<String>()
+  fun processAll(context: Context, action: Hider.Action, target: Hider.Scope = Hider.Scope.ALL) {
+    process(context, action, target)
+  }
 
-      Log.i(TAG, "Process '${if (hide) "hide" else "unhide"}' start.")
-      addProcessing(_processingApps, processingAppCounts, premarkedApps)
-      addProcessing(_processingFolders, processingFolderCounts, premarkedFolders)
-      try {
-        cancelledJobs.joinAll()
-        appsToProcess =
-          if (cancelledJobs.isEmpty()) {
-            targetsForAction(
-              managed = managedApps,
-              states = _appStates.value,
-              processing = _processingApps.value,
-              action = action,
-            )
-          } else {
-            cancelledTargetsForAction(managedApps, hiderStateRepo.hiddenApps.value, action)
-          }
-        foldersToProcess =
-          if (cancelledJobs.isEmpty()) {
-            targetsForAction(
-              managed = managedFolders,
-              states = _folderStates.value,
-              processing = _processingFolders.value,
-              action = action,
-            )
-          } else {
-            cancelledTargetsForAction(managedFolders, hiderStateRepo.hiddenFolders.value, action)
-          }
-        val changed = appsToProcess.isNotEmpty() || foldersToProcess.isNotEmpty()
-        addProcessing(_processingApps, processingAppCounts, appsToProcess - premarkedApps)
-        addProcessing(
-          _processingFolders,
-          processingFolderCounts,
-          foldersToProcess - premarkedFolders,
-        )
-        removeProcessing(_processingApps, processingAppCounts, premarkedApps - appsToProcess)
-        removeProcessing(
-          _processingFolders,
-          processingFolderCounts,
-          premarkedFolders - foldersToProcess,
-        )
-        if (!activateAppHider(appContext, appHider)) return@launchTrackedProcess
-        if (!activateFileHider(appContext, fileHider)) return@launchTrackedProcess
-        coroutineScope {
-          awaitAll(
-            async {
-              if (appsToProcess.isEmpty()) return@async
-              withContext(Dispatchers.IO) { appHider.process(appsToProcess, action) }
-              if (hide) hiderStateRepo.addHiddenApps(appsToProcess)
-              else hiderStateRepo.removeHiddenApps(appsToProcess)
-            },
-            async {
-              if (foldersToProcess.isEmpty()) return@async
-              withContext(Dispatchers.IO) { fileHider.process(foldersToProcess, action) }
-              if (hide) hiderStateRepo.addHiddenFolders(foldersToProcess)
-              else hiderStateRepo.removeHiddenFolders(foldersToProcess)
-            },
-          )
-        }
-        recordActivity(action, changed)
-      } finally {
-        removeProcessing(_processingApps, processingAppCounts, appsToProcess)
-        removeProcessing(_processingFolders, processingFolderCounts, foldersToProcess)
-        removeProcessing(_processingApps, processingAppCounts, premarkedApps - appsToProcess)
-        removeProcessing(
-          _processingFolders,
-          processingFolderCounts,
-          premarkedFolders - foldersToProcess,
-        )
-      }
-
-      Log.i(TAG, "Process '${if (hide) "hide" else "unhide"}' finish.")
-      if (!settingsRepo.settings.value.disableToasts) {
-        // Keyed on "nothing managed", not "nothing changed": hiding when everything is already
-        // hidden still reports the normal Hidden/Unhidden result.
-        val msgRes =
-          when {
-            managedApps.isEmpty() && managedFolders.isEmpty() -> R.string.nothing_to_hide_toast
-            hide -> R.string.hidden_toast
-            else -> R.string.unhidden_toast
-          }
-        Toast.makeText(appContext, msgRes, Toast.LENGTH_SHORT).show()
-      }
-    }
+  fun forceUnhide(context: Context) {
+    process(context, Hider.Action.UNHIDE, Hider.Scope.ALL, force = true)
   }
 
   fun processApps(context: Context, pkgNames: Set<String>, action: Hider.Action) {
-    if (pkgNames.isEmpty()) return
-    val appContext = context.applicationContext
-    launchTrackedProcess("processApps") {
-      val appHider = appHider
-      val appsToProcess =
-        targetsForAction(
-          managed = pkgNames.intersect(hiderStateRepo.managedApps.value) - removingApps,
-          states = _appStates.value,
-          processing = _processingApps.value,
-          action = action,
-        )
-      val changed =
-        processTargets(
-          processingFlow = _processingApps,
-          keys = appsToProcess,
-          persist = { apps ->
-            if (action == Hider.Action.HIDE) hiderStateRepo.addHiddenApps(apps)
-            else hiderStateRepo.removeHiddenApps(apps)
-          },
-        ) {
-          if (!activateAppHider(appContext, appHider)) return@processTargets false
-          withContext(Dispatchers.IO) { appHider.process(appsToProcess, action) }
-          true
-        }
-      recordActivity(action, changed)
-    }
+    process(context, action, Hider.Scope.APPS, pkgNames)
   }
 
   fun processFolders(context: Context, paths: Set<String>, action: Hider.Action) {
-    if (paths.isEmpty()) return
+    process(context, action, Hider.Scope.FILES, paths)
+  }
+
+  private fun process(
+    context: Context,
+    action: Hider.Action,
+    target: Hider.Scope,
+    items: Set<String>? = null,
+    force: Boolean = false,
+  ) {
     val appContext = context.applicationContext
-    launchTrackedProcess("processFolders") {
-      val fileHider = fileHider
-      val foldersToProcess =
-        targetsForAction(
-          managed = paths.intersect(hiderStateRepo.managedFolders.value) - removingFolders,
-          states = _folderStates.value,
-          processing = _processingFolders.value,
-          action = action,
-        )
-      val changed =
-        processTargets(
-          processingFlow = _processingFolders,
-          keys = foldersToProcess,
-          persist = { folders ->
-            if (action == Hider.Action.HIDE) hiderStateRepo.addHiddenFolders(folders)
-            else hiderStateRepo.removeHiddenFolders(folders)
-          },
+    scope.launch {
+      val version = ++commandVersion
+      val managedApps = hiderStateRepo.managedApps.value - removingApps
+      val managedFolders = hiderStateRepo.managedFolders.value - removingFolders
+      val hide = action == Hider.Action.HIDE
+      try {
+        val appJobs =
+          if (target == Hider.Scope.FILES) emptyList()
+          else
+            apps.start(
+              managed = items?.intersect(managedApps) ?: managedApps,
+              hidden = hiderStateRepo.hiddenApps.value,
+              action = action,
+              bulk = items == null,
+              force = force,
+            ) { keys ->
+              val hider = appHider
+              if (!activateAppHider(appContext, hider)) return@start false
+              withContext(Dispatchers.IO) { hider.process(keys, action) }
+              if (hide) hiderStateRepo.addHiddenApps(keys)
+              else hiderStateRepo.removeHiddenApps(keys)
+              recordActivity(action)
+              true
+            }
+
+        val folderJobs =
+          if (target == Hider.Scope.APPS) emptyList()
+          else
+            folders.start(
+              managed = items?.intersect(managedFolders) ?: managedFolders,
+              hidden = hiderStateRepo.hiddenFolders.value,
+              action = action,
+              bulk = items == null,
+              force = force,
+            ) { keys ->
+              try {
+                val hider = fileHider
+                if (!activateFileHider(appContext, hider)) return@start false
+                withContext(Dispatchers.IO) { hider.process(keys, action) }
+                if (hide) hiderStateRepo.addHiddenFolders(keys)
+                else hiderStateRepo.removeHiddenFolders(keys)
+                recordActivity(action)
+                true
+              } finally {
+                _folderProgress.update { it - keys }
+              }
+            }
+
+        val succeeded = (appJobs + folderJobs).awaitAll().all { it }
+        // A finished scope can be reversed while the other scope is still running.
+        if (
+          target == Hider.Scope.ALL &&
+            version == commandVersion &&
+            succeeded &&
+            !settingsRepo.settings.value.disableToasts
         ) {
-          if (!activateFileHider(appContext, fileHider)) return@processTargets false
-          withContext(Dispatchers.IO) { fileHider.process(foldersToProcess, action) }
-          true
+          val msgRes =
+            when {
+              managedApps.isEmpty() && managedFolders.isEmpty() -> R.string.nothing_to_hide_toast
+              hide -> R.string.hidden_toast
+              else -> R.string.unhidden_toast
+            }
+          Toast.makeText(appContext, msgRes, Toast.LENGTH_SHORT).show()
         }
-      recordActivity(action, changed)
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        Log.e(TAG, "Failed to process $target: $action", e)
+      }
     }
   }
 
-  // Records hide/unhide activity for the dashboard. Only stamps when something was actually
-  // processed, so a no-op toggle (already in the target state) doesn't count as a reveal.
-  private suspend fun recordActivity(action: Hider.Action, changed: Boolean) {
-    if (!changed) return
+  private suspend fun recordActivity(action: Hider.Action) {
     when (action) {
       Hider.Action.HIDE -> activityRepo.recordHide()
       Hider.Action.UNHIDE -> activityRepo.recordReveal()
     }
-  }
-
-  fun cancelProcess() {
-    for (job in currentJobs.toList()) job.cancel()
   }
 
   suspend fun switchAppHider(mode: AppHiderMode) {
@@ -344,18 +270,18 @@ constructor(
       deriveStates(
         hiderStateRepo.managedFolders.value,
         hiderStateRepo.hiddenFolders.value,
-        _processingFolders.value,
+        folderActions.value,
       )
     _appStates.value =
       deriveStates(
         hiderStateRepo.managedApps.value,
         hiderStateRepo.hiddenApps.value,
-        _processingApps.value,
+        appActions.value,
       )
     _state.value = computeState(_folderStates.value, _appStates.value)
 
     scope.launch {
-      combine(hiderStateRepo.managedFolders, hiderStateRepo.hiddenFolders, _processingFolders) {
+      combine(hiderStateRepo.managedFolders, hiderStateRepo.hiddenFolders, folderActions) {
           managed,
           hidden,
           processing ->
@@ -365,7 +291,7 @@ constructor(
     }
 
     scope.launch {
-      combine(hiderStateRepo.managedApps, hiderStateRepo.hiddenApps, _processingApps) {
+      combine(hiderStateRepo.managedApps, hiderStateRepo.hiddenApps, appActions) {
           managed,
           hidden,
           processing ->
@@ -420,7 +346,7 @@ constructor(
   private fun deriveStates(
     managed: Set<String>,
     hidden: Set<String>,
-    processing: Set<String>,
+    processing: Map<String, Hider.Action>,
   ): Map<String, Hider.State> =
     managed.associateWith { key ->
       when (key) {
@@ -430,97 +356,8 @@ constructor(
       }
     }
 
-  private fun launchTrackedProcess(name: String, block: suspend () -> Unit) {
-    val job =
-      scope.launch(start = CoroutineStart.LAZY) {
-        try {
-          block()
-        } catch (e: CancellationException) {
-          Log.w(TAG, "'$name' cancelled.")
-          throw e
-        } catch (e: Exception) {
-          Log.e(TAG, "'$name' failed.", e)
-        }
-      }
-
-    currentJobs += job
-    job.invokeOnCompletion { scope.launch { currentJobs -= job } }
-    job.start()
-  }
-
-  private suspend fun cancelledJobsToJoin(): List<Job> {
-    val currentJob = coroutineContext[Job]
-    return currentJobs.filter { it !== currentJob && it.isCancelled }
-  }
-
-  private fun cancelledTargetsForAction(
-    managed: Set<String>,
-    hidden: Set<String>,
-    action: Hider.Action,
-  ): Set<String> = cancelledTargetsForActionForTest(managed, hidden, action)
-
-  private fun targetsForAction(
-    managed: Set<String>,
-    states: Map<String, Hider.State>,
-    processing: Set<String>,
-    action: Hider.Action,
-  ): Set<String> = targetsForActionForTest(managed, states, processing, action)
-
-  private suspend fun processTargets(
-    processingFlow: MutableStateFlow<Set<String>>,
-    keys: Set<String>,
-    persist: suspend (Set<String>) -> Unit,
-    process: suspend () -> Boolean,
-  ): Boolean {
-    if (keys.isEmpty()) return false
-    addProcessing(processingFlow, processingCounters(processingFlow), keys)
-
-    try {
-      val processed = process()
-      if (processed) persist(keys)
-      return processed
-    } finally {
-      removeProcessing(processingFlow, processingCounters(processingFlow), keys)
-    }
-  }
-
-  private fun processingCounters(
-    processingFlow: MutableStateFlow<Set<String>>
-  ): MutableMap<String, Int> =
-    when (processingFlow) {
-      _processingApps -> processingAppCounts
-      _processingFolders -> processingFolderCounts
-      else -> error("Unknown processing flow")
-    }
-
-  private fun addProcessing(
-    processingFlow: MutableStateFlow<Set<String>>,
-    counts: MutableMap<String, Int>,
-    keys: Set<String>,
-  ) {
-    if (keys.isEmpty()) return
-    for (key in keys) counts[key] = (counts[key] ?: 0) + 1
-    processingFlow.value = counts.keys.toSet()
-  }
-
-  private fun reportFolderProgress(path: String, percent: Int) {
-    _folderProgress.update { it + (path to percent) }
-  }
-
-  private fun removeProcessing(
-    processingFlow: MutableStateFlow<Set<String>>,
-    counts: MutableMap<String, Int>,
-    keys: Set<String>,
-  ) {
-    if (keys.isEmpty()) return
-    for (key in keys) {
-      val count = (counts[key] ?: continue) - 1
-      if (count > 0) counts[key] = count else counts.remove(key)
-    }
-    processingFlow.value = counts.keys.toSet()
-    if (processingFlow === _processingFolders) {
-      _folderProgress.update { it - keys }
-    }
+  private fun reportFolderProgress(path: String, progress: FileProgress) {
+    _folderProgress.update { it + (path to progress) }
   }
 
   private fun buildAppHider(context: Context, mode: AppHiderMode): AppHider {
@@ -593,30 +430,5 @@ constructor(
 
       return if (allAppsHidden && allFoldersHidden) Hider.State.HIDDEN else Hider.State.VISIBLE
     }
-
-    internal fun targetsForActionForTest(
-      managed: Set<String>,
-      states: Map<String, Hider.State>,
-      processing: Set<String>,
-      action: Hider.Action,
-    ): Set<String> =
-      managed.filterTo(mutableSetOf()) { key ->
-        if (key in processing) return@filterTo false
-        val state = states[key] ?: Hider.State.VISIBLE
-        when (action) {
-          Hider.Action.HIDE -> state != Hider.State.HIDDEN
-          Hider.Action.UNHIDE -> state == Hider.State.HIDDEN
-        }
-      }
-
-    internal fun cancelledTargetsForActionForTest(
-      managed: Set<String>,
-      hidden: Set<String>,
-      action: Hider.Action,
-    ): Set<String> =
-      when (action) {
-        Hider.Action.HIDE -> managed.filterTo(mutableSetOf()) { it !in hidden }
-        Hider.Action.UNHIDE -> managed
-      }
   }
 }

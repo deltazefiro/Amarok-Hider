@@ -17,6 +17,7 @@ import deltazero.amarok.core.HiderStateRepository
 import deltazero.amarok.core.SettingsRepository
 import deltazero.amarok.filehider.FileHider
 import deltazero.amarok.filehider.FileHiderMode
+import deltazero.amarok.filehider.FileProgress
 import java.text.NumberFormat
 import java.time.LocalDate
 import javax.inject.Inject
@@ -106,6 +107,16 @@ constructor(
   val uiState: StateFlow<DashboardUiState> =
     combine(coreFlow, activityFlow, previewsFlow) { core, activity, previews ->
         buildUiState(core, activity, previews)
+      }
+      .combine(Hider.state) { state, hider -> state.copy(processing = hider == Hider.State.PROCESSING) }
+      .combine(Hider.folderProgress) { state, folders ->
+        val progress = folders.values
+        val total = progress.sumOf { it.total }
+        if (total == 0L) state
+        else {
+          val action = progress.map { it.action }.distinct().singleOrNull()
+          state.copy(fileProgress = FileProgress(action, progress.sumOf { it.completed }, total))
+        }
       }
       .stateIn(
         viewModelScope,

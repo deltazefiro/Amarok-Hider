@@ -9,7 +9,9 @@ import com.rosan.dhizuku.api.DhizukuRequestPermissionListener
 import deltazero.amarok.R
 import deltazero.amarok.core.ActivationResult
 import deltazero.amarok.core.Hider
+import kotlin.coroutines.coroutineContext
 import kotlin.coroutines.resume
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 class DhizukuAppHider(private val context: Context, private val options: AppHiderOptions) :
@@ -67,6 +69,7 @@ class DhizukuAppHider(private val context: Context, private val options: AppHide
     setDelegatedScopes()
     val hidden = action == Hider.Action.HIDE
     for (pkgName in pkgNames) {
+      coroutineContext.ensureActive()
       devicePolicyManager.setApplicationHidden(null, pkgName, hidden)
     }
   }
