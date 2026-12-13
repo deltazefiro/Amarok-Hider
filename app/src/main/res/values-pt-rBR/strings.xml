@@ -82,7 +82,6 @@
     <string name="filehider_chmod_description">Alterar permissões de arquivos para torná-los ilegíveis. É necessário acesso root. O procedimento é imediato.</string>
     <string name="dhizuku_permission_denied">Dhizuku: Permissão negada</string>
     <string name="misc">Outros.</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="close_disguise_spotlight_tip">Mantenha pressionado o <font fgcolor="#FCCA3E"><b>Número do Ano</b></font> para acessar o Amarok.</string>
     <string name="shizuku_service_not_running">Shizuku: Serviço não em execução.</string>
     <string name="panic_button_description">Exibe um botão flutuante para ocultar rapidamente aplicativos e arquivos em caso de emergência. Este botão aparece sobre todos os outros aplicativos quando o Amarok está visível.</string>
@@ -91,7 +90,6 @@
     <string name="failed_to_open_doc_tree">Não foi possível abrir o seletor de arquivos do sistema</string>
     <string name="root_not_ava">Não foi possível obter acesso root.</string>
     <string name="dhizuku_pre_v5">Dhizuku: Versão do Dhizuku não suportada. Por favor, atualize o Dhizuku para a versão 5 ou superior.</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="filehider_obfuscate_description">Oculta nomes e assinaturas de arquivos. Não requer acesso root. O processamento pode demorar um pouco.</string>
     <string name="confirm_password">Confirme a senha</string>
     <string name="obfuscate_text_file_enhanced">Ofuscar completamente arquivos de texto - Aprimorado</string>
@@ -140,7 +138,6 @@
     <string name="notification_permission_request_message">O serviço QuickHide precisa de permissão de notificação para funcionar.</string>
     <string name="follow_system">(Seguir o sistema)</string>
     <string name="apphider_dhizuku">Modo Dhizuku</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
     <string name="password_incorrect">Senha incorreta.</string>
     <string name="language">Idioma</string>
     <string name="alert_permission_request_message">O botão flutuante precisa de permissão para abrir janelas pop-up. Conceda essa permissão no menu de configurações do Amarok.</string>

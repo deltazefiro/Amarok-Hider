@@ -65,6 +65,4 @@
     <string name="apphider_root_description">Skrývání aplikací s přístupem k rootu.\nDoporučeno, pokud je vaše zařízení rootováno, ale postrádá Xposed framework. Je vyžadováno oprávnění root.</string>
     <string name="apphider_shizuku">Režim Shizuku (Sui)</string>
     <string name="apphider_shizuku_description">Skrývání aplikací s Shizuku (nebo Sui).\nDoporučeno, pokud vaše zařízení běží na Androidu 11+ nebo má Xposed framework. Vyžaduje nainstalovaný a aktivní Shizuku nebo Sui.\n</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
 </resources>

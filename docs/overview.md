@@ -1,5 +1,16 @@
 # Amarok Project Overview
 
+## User documentation
+
+The VuePress site lives in `docs/user/`. Keep the [English](user/README.md) and
+[简体中文](user/zh-CN/README.md) page filenames in sync so the language switcher
+opens the matching page.
+
+From `docs/user/` with Node.js 22, run `corepack pnpm install --frozen-lockfile`,
+then `corepack pnpm docs:dev` to preview or `corepack pnpm docs:build` to build.
+On pushes to `main`, the [Pages workflow](../.github/workflows/docs.yml) publishes
+only `docs/user/.vuepress/dist/`.
+
 ## Hiding Management
 
 **Files:** `app/src/main/java/deltazero/amarok/core/Hider.kt`, `HiderController.kt`, `HiderStateRepository.kt`, `SettingsRepository.kt`, `ActivityRepository.kt`

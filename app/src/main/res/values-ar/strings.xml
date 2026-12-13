@@ -55,7 +55,6 @@
     <string name="app_lock_description">طلب كلمة مرور للوصول إلى Amarok.</string>
     <string name="dhizuku_permission_denied">Dhizuku: تم رفض الإذن</string>
     <string name="misc">متفرقات.</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="close_disguise_spotlight_tip">اضغط لفترة طويلة على <font fgcolor="#FCCA3E"> <b>رقم السنة</b></font> للوصول إلى Amarok.</string>
     <string name="shizuku_service_not_running">Shizuku: الخدمة لا تعمل.</string>
     <string name="panic_button_description">يعرض زرًا عائمًا لإخفاء التطبيقات والملفات بسرعة في حالات الطوارئ. يظهر هذا الزر فوق جميع التطبيقات الأخرى عندما يكون Amarok غير مخفي.</string>
@@ -68,7 +67,6 @@
     <string name="dhizuku_pre_v5">Dhizuku: إصدار Dhizuku غير مدعوم. يرجى تحديث Dhizuku إلى الإصدار 5 أو أعلى.</string>
     <string name="filename_only">أسماء الملفات فقط</string>
     <string name="more_settings">المزيد من الإعدادات</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="join_developer_channel">مجموعة Telegram</string>
     <string name="current_mode">الوضع الحالي: %s</string>
     <string name="update">تحديث</string>
@@ -118,7 +116,6 @@
     <string name="confirm">تأكيد</string>
     <string name="follow_system">(اتبع النظام)</string>
     <string name="apphider_dhizuku">وضع Dhizuku</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
     <string name="password_incorrect">كلمة المرور غير صحيحة.</string>
     <string name="language">اللغة</string>
     <string name="alert_permission_request_message">الزر العائم يحتاج إلى إذن لإنشاء نوافذ منبثقة. يرجى منح هذا الإذن في قائمة الإعدادات تحت قسم Amarok.</string>

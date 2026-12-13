@@ -62,8 +62,6 @@
     <string name="obfuscate_text_file_description_enhanced">不建議使用。增強版本的混淆文字文件，對許多疑似文字的文件也進行混淆。可能明顯減慢隱藏速度。</string>
     <string name="join_developer_channel">Telegram 群組</string>
     <string name="processing">運行中…</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="alert_permission_denied">懸浮窗權限取得失敗。</string>
     <string name="alert_permission_request_title">懸浮窗權限請求</string>
     <string name="alert_permission_request_message">需要懸浮窗權限。請在設定中找到 Amarok 並授予其權限。</string>
@@ -163,7 +161,6 @@
     <string name="filename_only">僅混淆檔案名稱</string>
     <string name="option_unava_when_hidden">請先取消隱藏以變更此設定。</string>
     <string name="obfuscate_filename_description">混淆檔案名稱以及檔案後綴使檔案無法打開，但若指定開啟方式後仍可開啟。此為檔案隱藏的基礎功能，無法停用。</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="quick_hide_notification_content">您的隱私未隱藏。點擊進行隱藏。</string>
     <string name="workmode">工作模式</string>
     <string name="in_app_update_failed">新更新可用但自動更新失敗。請手動更新。</string>

@@ -110,9 +110,6 @@
     <string name="set_password">Установить пароль</string>
     <string name="show_about">Показать о</string>
     <string name="option_unava_when_hidden">Настройки доступны только после отключения скрытия.</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="force_unhide">Принудительно убрать скрытие</string>
     <string name="performing_force_unhide">Производится принудительное удаление скрытия. Сядьте поудобнее.</string>
     <string name="filter">Фильтр</string>

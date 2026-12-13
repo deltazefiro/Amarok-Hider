@@ -78,7 +78,6 @@
     <string name="filehider_chmod_description">Ubah izin berkas agar tidak dapat dibaca. Diperlukan akses root. Prosedur langsung.</string>
     <string name="dhizuku_permission_denied">Dhizuku: Izin ditolak</string>
     <string name="misc">Lain-lain.</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="close_disguise_spotlight_tip">Tekan lama <font fgcolor="#FCCA3E"><b>Angka Tahun</b></font>- untuk mengakses Amarok.</string>
     <string name="shizuku_service_not_running">Shizuku: Layanan tidak berjalan.</string>
     <string name="panic_button_description">Menampilkan tombol mengambang untuk menyembunyikan aplikasi dan file dengan cepat dalam keadaan darurat. Tombol ini muncul di atas semua aplikasi lain saat kondisi Amarok \"Terlihat\".</string>
@@ -89,7 +88,6 @@
     <string name="failed_to_open_doc_tree">Tidak dapat membuka pemilih file sistem</string>
     <string name="dhizuku_pre_v5">Dhizuku: Versi tidak didukung. Silahkan perbarui Dhizuku ke versi 5 atau versi yang lebih baru.</string>
     <string name="filename_only">Hanya nama file</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="join_developer_channel">Grup Telegram</string>
     <string name="filehider_obfuscate_description">Mengaburkan nama dan signatur berkas. Tidak perlu akses root. Proses ini membutuhkan waktu selama beberapa saat.</string>
     <string name="update">Perbarui</string>
@@ -129,7 +127,6 @@
     <string name="notification_permission_request_message">Layanan Semubyi Cepat membutuhkan izin notifikasi agar dapat berfungsi.</string>
     <string name="follow_system">(Ikuti Sistem)</string>
     <string name="apphider_dhizuku">Mode Dhizuku</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
     <string name="password_incorrect">Kata sandi salah.</string>
     <string name="language">Bahasa</string>
     <string name="alert_permission_request_message">Tombol mengambang memerlukan izin untuk memunculkan jendela pop-up. Harap berikan izin ini untuk Amarok di menu pengaturan.</string>

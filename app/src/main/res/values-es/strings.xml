@@ -24,8 +24,6 @@
     <string name="obfuscate_text_file_description_enhanced">No recomendado. Una versión mejorada de \"Ofuscar completamente los archivos de texto\". Utilice esta opción solo si el método estándar resulta ineficaz. Ralentiza significativamente el proceso de ocultación.</string>
     <string name="join_developer_channel">Grupo de Telegram</string>
     <string name="processing">Procesando…</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="alert_permission_denied">Permiso para mostrar sobre otras apps denegado.</string>
     <string name="alert_permission_request_title">Se requiere permiso para generar ventanas emergentes</string>
     <string name="workmode">Modo de trabajo</string>
@@ -111,7 +109,6 @@
     <string name="obfuscate_filename">Ofuscar nombres de archivo</string>
     <string name="cancel">Cancelar</string>
     <string name="failed_to_open_doc_tree_description">¡Ups! Tu sistema no tiene un administrador de archivos predeterminado. Mantén presionado el botón \"Agregar carpeta oculta\" e ingresa la ruta manualmente.</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="alert_permission_request_message">El botón flotante necesita permiso para generar ventanas emergentes. Concede este permiso en el menú de configuración de Amarok.</string>
     <string name="quick_hide_notification_content">Tu privacidad no está oculta. Haz clic para ocultarla.</string>
     <string name="unlock">Desbloquear</string>

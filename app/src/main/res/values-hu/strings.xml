@@ -116,9 +116,6 @@
     <string name="obfuscate_filename_description">A fájlnevet ember által olvashatatlanná teszi. A fájlrejtés alapvető funkciója, ami nem kapcsolható ki.</string>
     <string name="obfuscate_file_header_description">A fejlécben lévő fájlaláírás elfedése, hogy a fájl sérültnek látsszon. Megakadályozza, hogy a fájlt a \"Nyitás ezzel\" manuálisan megnyissák, de lassíthatja a fájlrejtés folyamatát.</string>
     <string name="processing">Feldolgozás…</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="alert_permission_denied">Más alkalmazások feletti megjelenítés engedély megtagadva.</string>
     <string name="alert_permission_request_title">Engedély szükséges a felugró ablakok létrehozásához</string>
     <string name="misc">Egyéb</string>

@@ -24,7 +24,6 @@
     <string name="password_incorrect">Vale salasõna.</string>
     <string name="usage">Kasutus</string>
     <string name="manually_set_path">Vali käsitsi</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/</string>
     <string name="filter">Filtreeri</string>
     <string name="obfuscate_filename">Häma failinimedega</string>
     <string name="workmode">Töörežiim</string>
@@ -53,7 +52,6 @@
     <string name="obfuscate_filename_description">Failinimed muutuvad inimese jaoks loetamatuteks. See on failide peitmise baasfunktsionaalsus, mida ei saa välja lülitada.</string>
     <string name="obfuscate_file_header">Häma failide päisetega</string>
     <string name="filename_and_header">Failinimi + päis</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html</string>
     <string name="in_app_update_failed">Uus versioon on saadaval, aga allalaadimine ei õnnestunud. Palun uuenda käsitsi.</string>
     <string name="failed_to_open_doc_tree">Süsteemi failivalija avamine ei õnnestunud</string>
     <string name="search">Otsi</string>
@@ -72,7 +70,6 @@
     <string name="notification_channel_name">Kiirpeitmise teenus</string>
     <string name="processing">Töötleme…</string>
     <string name="more_settings">Lisaseadistused</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="misc">Varia</string>
     <string name="set_password">Lisa salasõna</string>
     <string name="filehider_none">Pole kasutusel</string>

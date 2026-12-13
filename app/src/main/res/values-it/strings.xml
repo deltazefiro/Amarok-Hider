@@ -75,8 +75,6 @@
     <string name="obfuscate_text_file_description_enhanced">Non raccomandato. Una versione migliorata di \"Offusca completamente i file di testo\". Utilizzate questa opzione solo se il metodo standard si rivela inefficace. Rallenta notevolmente il processo di nascondimento.</string>
     <string name="join_developer_channel">Gruppo Telegram</string>
     <string name="processing">Elaborazione…</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/it-IT/</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
     <string name="alert_permission_denied">Permesso sulla visualizzazione su altre applicazioni negata.</string>
     <string name="alert_permission_request_title">È richiesta l\'autorizzazione delle finestre pop-up</string>
     <string name="workmode">Modalità di lavoro</string>
@@ -121,7 +119,6 @@
     <string name="apphider_shizuku_description">Nascondere le app con Shizuku (o Sui).
 \nConsigliato se il dispositivo è dotato di Android 11 o del framework Xposed. È necessario che Shizuku o Sui siano installati e attivi.
 \n</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/it-IT/hideapp.html</string>
     <string name="alert_permission_request_message">Il pulsante fluttuante ha bisogno di un permesso per le finestre pop-up. Cerca Amarok nel menu delle impostazioni e concedi il permesso.</string>
     <string name="panic_button_description">Mostra un pulsante fluttuante per nascondere rapidamente app e file in caso di emergenza. Questo pulsante appare sopra tutte le altre app quando Amarok non è nascosto.</string>
     <string name="failed_to_open_doc_tree_description">Oops! Il sistema non dispone di un gestore di file predefinito. Premere a lungo il pulsante \"Aggiungi cartella nascosta\" e inserisci manualmente il percorso.</string>

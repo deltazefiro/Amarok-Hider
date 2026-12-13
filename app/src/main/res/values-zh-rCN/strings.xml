@@ -90,9 +90,9 @@
     <string name="dashboard_revealing_progress">正在取消隐藏 %1$d%%</string>
     <string name="dashboard_processing_progress">正在处理 %1$d%%</string>
     <string name="processing">运行中…</string>
-    <string name="doc_url">https://deltazefiro.github.io/Amarok-doc/</string>
-    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-doc/en-US/hideapp.html#common-errors</string>
-    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-doc/hideapp.html</string>
+    <string name="doc_url">https://deltazefiro.github.io/Amarok-Hider/zh-CN/</string>
+    <string name="common_error_doc_url">https://deltazefiro.github.io/Amarok-Hider/zh-CN/hideapp.html#常见错误</string>
+    <string name="hideapp_doc_url">https://deltazefiro.github.io/Amarok-Hider/zh-CN/hideapp.html</string>
     <string name="alert_permission_denied">悬浮窗权限获取失败。</string>
     <string name="alert_permission_request_title">悬浮窗权限请求</string>
     <string name="alert_permission_request_message">需要悬浮窗权限。请在设置中找到 Amarok 并授予其权限。</string>
