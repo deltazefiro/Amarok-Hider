@@ -12,6 +12,7 @@ import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.core.Hider
 import deltazero.amarok.core.LockTrigger
 import deltazero.amarok.core.SettingsRepository
+import deltazero.amarok.core.ShellCommand
 import deltazero.amarok.filehider.FileHider
 import deltazero.amarok.filehider.FileHiderMode
 import deltazero.amarok.utils.AppCenterUtil
@@ -74,6 +75,7 @@ constructor(
           xHide = XHideSettingsState(settings, xHideStatus),
           privacy = PrivacySettingsState(settings),
           quickHide = QuickHideSettingsState(settings),
+          automation = AutomationSettingsState(settings.shellCommands),
           appearance = AppearanceSettingsState(settings),
           updates = UpdateSettingsState(settings, appVersionName),
           about = AboutSettingsState(),
@@ -182,6 +184,11 @@ constructor(
 
   fun setAutoHideDelay(delay: Float) =
     viewModelScope.launch { settingsRepo.setAutoHideDelay(delay.toInt()) }
+
+  fun saveShellCommand(command: ShellCommand) =
+    viewModelScope.launch { settingsRepo.saveShellCommand(command) }
+
+  fun deleteShellCommand(id: String) = viewModelScope.launch { settingsRepo.deleteShellCommand(id) }
 
   fun setDynamicColor(enabled: Boolean) =
     viewModelScope.launch { settingsRepo.setDynamicColor(enabled) }

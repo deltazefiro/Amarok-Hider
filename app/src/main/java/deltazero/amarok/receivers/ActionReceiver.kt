@@ -1,5 +1,6 @@
 package deltazero.amarok.receivers
 
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -14,56 +15,7 @@ import deltazero.amarok.utils.SecurityUtil
 
 class ActionReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
-    Log.i("ActionReceiver", "New action received.")
-
-    if (intent.action !in setOf(ACTION_HIDE, ACTION_UNHIDE, ACTION_TOGGLE)) {
-      Log.w("ActionReceiver", "Invalid action: " + intent.action)
-      Toast.makeText(
-          context,
-          context.getString(R.string.invalid_action, intent.action),
-          Toast.LENGTH_LONG,
-        )
-        .show()
-      return
-    }
-
-    if (Hider.getState() == Hider.State.PROCESSING) {
-      Log.w("ActionReceiver", "Already processing. Ignore the new action.")
-      return
-    }
-
-    when (intent.action) {
-      ACTION_HIDE -> {
-        Hider.processAll(context, Hider.Action.HIDE)
-        return
-      }
-      ACTION_UNHIDE -> {
-        if (SecurityUtil.isUnlockRequired(settingsRepo(context))) {
-          context.startActivity(
-            Intent(context, SecurityAuthForQSActivity::class.java)
-              .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-          )
-        } else {
-          Hider.processAll(context, Hider.Action.UNHIDE)
-        }
-        return
-      }
-      ACTION_TOGGLE -> {
-        if (Hider.getState() == Hider.State.VISIBLE) {
-          Hider.processAll(context, Hider.Action.HIDE)
-        } else {
-          if (SecurityUtil.isUnlockRequired(settingsRepo(context))) {
-            context.startActivity(
-              Intent(context, SecurityAuthForQSActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            )
-          } else {
-            Hider.processAll(context, Hider.Action.UNHIDE)
-          }
-        }
-        return
-      }
-    }
+    dispatch(context, intent.action, external = true)
   }
 
   companion object {
@@ -71,11 +23,51 @@ class ActionReceiver : BroadcastReceiver() {
     const val ACTION_UNHIDE = "deltazero.amarok.UNHIDE"
     const val ACTION_TOGGLE = "deltazero.amarok.TOGGLE"
 
+    internal fun dispatch(context: Context, action: String?, external: Boolean) {
+      if (action !in setOf(ACTION_HIDE, ACTION_UNHIDE, ACTION_TOGGLE)) {
+        Log.w("ActionReceiver", "Invalid action: $action")
+        val message = context.getString(R.string.invalid_action, action)
+        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        return
+      }
+
+      val state = Hider.getState()
+      if (state == Hider.State.PROCESSING) {
+        Log.w("ActionReceiver", "Already processing. Ignore the new action.")
+        return
+      }
+
+      val hide = action == ACTION_HIDE || (action == ACTION_TOGGLE && state == Hider.State.VISIBLE)
+      if (hide) {
+        Hider.processAll(context, Hider.Action.HIDE, external = external)
+      } else if (SecurityUtil.isUnlockRequired(settingsRepo(context))) {
+        SecurityAuthForQSActivity.start(context, external)
+      } else {
+        Hider.processAll(context, Hider.Action.UNHIDE, external = external)
+      }
+    }
+
     private fun settingsRepo(context: Context) =
       EntryPointAccessors.fromApplication(
           context.applicationContext,
           AmarokApplication.RepositoryEntryPoint::class.java,
         )
         .settingsRepository()
+  }
+}
+
+class LocalActionReceiver : BroadcastReceiver() {
+  override fun onReceive(context: Context, intent: Intent) {
+    ActionReceiver.dispatch(context, intent.action, external = false)
+  }
+
+  companion object {
+    fun pendingIntent(context: Context, action: String): PendingIntent =
+      PendingIntent.getBroadcast(
+        context,
+        0,
+        Intent(context, LocalActionReceiver::class.java).setAction(action),
+        PendingIntent.FLAG_IMMUTABLE,
+      )
   }
 }

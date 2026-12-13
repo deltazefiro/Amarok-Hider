@@ -62,6 +62,11 @@ fun SettingsScreen(
         setAutoHide = viewModel::setAutoHide,
         setAutoHideDelay = viewModel::setAutoHideDelay,
       ),
+    automationActions =
+      AutomationActions(
+        saveShellCommand = viewModel::saveShellCommand,
+        deleteShellCommand = viewModel::deleteShellCommand,
+      ),
     appearanceActions =
       AppearanceActions(
         setDynamicColor = viewModel::setDynamicColor,

@@ -75,8 +75,12 @@ object Hider {
   @JvmStatic fun getState(): State = controller.getState()
 
   @JvmStatic
-  fun processAll(context: Context, action: Action, target: Scope = Scope.ALL) =
-    controller.processAll(context, action, target)
+  fun processAll(
+    context: Context,
+    action: Action,
+    target: Scope = Scope.ALL,
+    external: Boolean = false,
+  ) = controller.processAll(context, action, target, external)
 
   @JvmStatic
   fun processApps(context: Context, pkgNames: Set<String>, action: Action) =

@@ -17,10 +17,10 @@ only `docs/user/.vuepress/dist/`.
 
 DataStore holds settings (`SettingsRepository`), managed and hidden sets (`HiderStateRepository`), and dashboard activity (`ActivityRepository`). The Hilt singleton `HiderController` owns active strategies, errors, and transient processing state. `Hider` is its static facade.
 
-- **Recorded outcomes:** Managed sets are user selections. Hidden sets and History record controller outcomes, not verified success for every target. Obfuscate can log a folder failure and continue. `recordActivity()` skips no-op actions.
+- **Recorded outcomes:** Managed sets are user selections. Hidden sets and History record controller outcomes, not verified success for every target. Obfuscate can log a folder failure and continue. [Automation commands](quick-hide.md#shell-commands) skip actions without a recorded visibility change.
 - **History:** `ActivityRepository` keeps `lastHiddenAt`, `lastRevealedAt`, and distinct `revealDays` over 371 days. Timestamp-only writes do not reparse the dates. `MainViewModel` computes the weekly rate as distinct reveal days in the last 30 days × 7/30, formatted locally with at most one decimal.
 - **State:** `Hider.state: StateFlow<State>` — derived from repository-backed app/folder state plus transient per-item processing sets. Aggregate state stays `PROCESSING` until all active targets finish. The Dashboard pill uses this state; the hero reads persisted counts instead.
-- **Unified process:** `Hider.processAll(context, Hider.Action)` computes all managed app/folder targets, marks them processing up front, then runs app and folder hider work concurrently; blocking I/O runs on `Dispatchers.IO`.
+- **Unified process:** `Hider.processAll` targets all items, apps, or files. Each scope has a `HiderOperations` queue. Bulk actions join work in the same direction or reverse it, waiting for cancelled writers before processing replacements. Blocking I/O runs on `Dispatchers.IO`.
 - **Targeted operations:** `Hider.processApps()` and `Hider.processFolders()` handle explicit app/folder sets. They ignore keys already processing, but no longer block different keys.
 - **Removal:** The picker and Files request removal through `HiderController`. It reserves the key against targeted and bulk actions until the managed set reflects the write. DataStore checks hidden membership inside the edit so a completed hide cannot be lost to a stale UI snapshot.
 - **Per-item state:** `Hider.appStates` and `Hider.folderStates` are `StateFlow<Map<String, Hider.State>>`, derived from managed sets, hidden sets, and transient processing sets.
@@ -74,7 +74,7 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 
 **Navigation setup:** `AmarokNavigation.kt` defines routes and the bottom nav bar; `MainActivity.kt` hosts the `NavHost`. Tab transitions follow bottom-bar order using layout-relative start/end slides, including RTL layouts. Non-tab routes use fade-through transitions. The host consumes its scaffold padding's window insets so tab scaffolds do not add system-bar spacing twice.
 
-**Bulk actions:** The scaffold’s `HideRevealBar` targets everything on Dashboard, apps on Apps, and folders on Files. It disappears on empty lists, Settings, and the picker. Partial visibility enables both actions. Processing blocks input immediately; the spinner delay continues across tabs only while the selected scope stays busy.
+**Bulk actions:** The scaffold’s `HideRevealBar` targets everything on Dashboard, apps on Apps, and folders on Files. It disappears on empty app or file lists, Settings, and the picker. It counts in-flight items by destination so the opposite action is available immediately. Automation uses committed outcomes, not those projected counts.
 
 **ViewModels:**
 - `MainViewModel.kt` — managed and hidden counts, hider mode names, and activity labels for `DashboardScreen`.
@@ -104,7 +104,7 @@ The app uses a single `MainActivity` that hosts a bottom-navigation `NavHost` wi
 ## Preference Categories
 
 Settings sections are defined in `settings/sections/`:
-- Workmode, XHide, Privacy, Quick Hide, Appearance, Update, About
+- Workmode, XHide, Privacy, Quick Hide, [Automation](quick-hide.md#actionreceiver-intent-api), Appearance, Update, About
 
 ### To Add a New Setting
 

@@ -3,6 +3,7 @@ package deltazero.amarok.ui.settings
 import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.core.LockTrigger
 import deltazero.amarok.core.SettingsSnapshot
+import deltazero.amarok.core.ShellCommand
 import deltazero.amarok.filehider.FileHiderMode
 import deltazero.amarok.utils.AppCenterUtil
 import deltazero.amarok.utils.XHideModuleBridge
@@ -76,6 +77,8 @@ data class QuickHideSettingsState(
   )
 }
 
+data class AutomationSettingsState(val shellCommands: List<ShellCommand> = emptyList())
+
 data class AppearanceSettingsState(
   val dynamicColor: Boolean = false,
   val darkThemeMode: Int = -1,
@@ -117,6 +120,7 @@ data class SettingsUiState(
   val xHide: XHideSettingsState = XHideSettingsState(),
   val privacy: PrivacySettingsState = PrivacySettingsState(),
   val quickHide: QuickHideSettingsState = QuickHideSettingsState(),
+  val automation: AutomationSettingsState = AutomationSettingsState(),
   val appearance: AppearanceSettingsState = AppearanceSettingsState(),
   val updates: UpdateSettingsState = UpdateSettingsState(),
   val about: AboutSettingsState = AboutSettingsState(),
