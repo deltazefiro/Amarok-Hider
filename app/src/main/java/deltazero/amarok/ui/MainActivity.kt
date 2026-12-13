@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavBackStackEntry
@@ -29,17 +31,19 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.hjq.permissions.OnPermissionCallback
-import com.skydoves.colorpickerview.ColorPickerDialog
-import com.skydoves.colorpickerview.listeners.ColorEnvelopeListener
 import dagger.hilt.android.AndroidEntryPoint
 import deltazero.amarok.AmarokActivity
 import deltazero.amarok.R
 import deltazero.amarok.core.Hider
 import deltazero.amarok.core.HiderStateRepository
+import deltazero.amarok.receivers.DialerReceiver
+import deltazero.amarok.ui.settings.DialerTestDialog
 import deltazero.amarok.ui.settings.SettingsScreen
 import deltazero.amarok.ui.settings.SettingsViewModel
 import deltazero.amarok.ui.theme.AmarokTheme
+import deltazero.amarok.utils.LauncherIconController
 import deltazero.amarok.utils.PermissionUtil
+import deltazero.amarok.utils.SecurityUtil
 import deltazero.amarok.utils.UpdateUtil
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
@@ -51,6 +55,8 @@ class MainActivity : AmarokActivity() {
   @Inject lateinit var hiderStateRepo: HiderStateRepository
   private val settingsViewModel: SettingsViewModel by viewModels()
   private lateinit var navController: NavHostController
+  private var openedByDialer = false
+  private var showDialerTest by mutableStateOf(false)
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
@@ -59,6 +65,12 @@ class MainActivity : AmarokActivity() {
       val settings by settingsRepo.settings.collectAsState()
 
       AmarokTheme(dynamicColor = settings.dynamicColor) {
+        if (showDialerTest) {
+          DialerTestDialog(
+            onDismiss = { showDialerTest = false },
+            onCloseAmarok = { finishAndRemoveTask() },
+          )
+        }
         navController = rememberNavController()
         val backStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = backStackEntry?.destination?.route
@@ -103,15 +115,7 @@ class MainActivity : AmarokActivity() {
                     .setCallback { password -> callback(password) }
                     .show(supportFragmentManager, null)
                 },
-                onShowCountdownConfirm = { onConfirm, onCancel ->
-                  CountdownConfirmDialog.Builder(this@MainActivity)
-                    .setTitle(R.string.hide_amarok_icon_dialog_title)
-                    .setMessage(R.string.hide_amarok_icon_dialog_message)
-                    .setCountdownSeconds(10)
-                    .setOnConfirmAction(onConfirm)
-                    .setOnCancelAction(onCancel)
-                    .show()
-                },
+                onRequestHideIcon = ::requestHideIcon,
                 onRequestNotificationPermission = { onGranted, onDenied ->
                   PermissionUtil.requestNotificationPermission(
                     this@MainActivity,
@@ -139,30 +143,6 @@ class MainActivity : AmarokActivity() {
                       }
                     },
                   )
-                },
-                onShowColorPicker = {
-                  val builder =
-                    ColorPickerDialog.Builder(this@MainActivity)
-                      .setTitle(R.string.panic_button_color)
-                      .setPreferenceName("PanicButtonColorPicker")
-                      .setPositiveButton(
-                        getString(android.R.string.ok),
-                        ColorEnvelopeListener { envelope, _ ->
-                          lifecycleScope.launch(Dispatchers.IO) {
-                            settingsRepo.setPanicButtonColor(envelope.color)
-                          }
-                        },
-                      )
-                      .setNegativeButton(getString(android.R.string.cancel)) { dialog, _ ->
-                        dialog.dismiss()
-                      }
-                      .attachAlphaSlideBar(true)
-                      .attachBrightnessSlideBar(true)
-                      .setBottomSpace(12)
-                  builder.colorPickerView.setInitialColor(
-                    settingsRepo.settings.value.panicButtonColor
-                  )
-                  builder.show()
                 },
                 viewModel = settingsViewModel,
               )
@@ -192,6 +172,53 @@ class MainActivity : AmarokActivity() {
     }
     if (settingsRepo.settings.value.autoUpdate) {
       UpdateUtil.checkAndNotify(this, true)
+    }
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    setIntent(intent)
+  }
+
+  override fun onResume() {
+    super.onResume()
+    if (DialerReceiver.consumeLaunch(intent)) openedByDialer = true
+    if (
+      !openedByDialer ||
+        SecurityUtil.isDisguiseNeeded(settingsRepo) ||
+        SecurityUtil.isUnlockRequired(settingsRepo)
+    )
+      return
+
+    openedByDialer = false
+    lifecycleScope.launch {
+      if (
+        LauncherIconController.recordDialerLaunch(this@MainActivity) &&
+          !settingsRepo.settings.value.hideAmarokIcon
+      ) {
+        MaterialAlertDialogBuilder(this@MainActivity)
+          .setTitle(R.string.dialer_test_success_title)
+          .setMessage(R.string.dialer_test_success_message)
+          .setPositiveButton(R.string.more_settings) { _, _ -> navigateToSettings() }
+          .setNegativeButton(R.string.ok, null)
+          .show()
+      }
+    }
+  }
+
+  private fun requestHideIcon() {
+    lifecycleScope.launch {
+      if (!LauncherIconController.isDialerVerified(this@MainActivity)) {
+        showDialerTest = true
+        return@launch
+      }
+
+      CountdownConfirmDialog.Builder(this@MainActivity)
+        .setTitle(R.string.hide_amarok_icon_dialog_title)
+        .setMessage(R.string.hide_amarok_icon_dialog_message)
+        .setCountdownSeconds(10)
+        .setOnConfirmAction { settingsViewModel.confirmHideIcon(this@MainActivity) }
+        .show()
     }
   }
 

@@ -83,6 +83,7 @@ internal fun AboutSection(state: AboutSettingsState, actions: AboutActions) {
     title = stringResource(R.string.view_github_repo),
     summary = stringResource(R.string.view_github_repo_description),
     icon = prefIcon(Icons.Outlined.Code),
+    externalLink = true,
     onClick = {
       context.startActivity(
         Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/deltazefiro/Amarok-Hider"))
@@ -93,6 +94,7 @@ internal fun AboutSection(state: AboutSettingsState, actions: AboutActions) {
     title = stringResource(R.string.join_developer_channel),
     summary = stringResource(R.string.developer_channel_telegram),
     icon = prefIcon(R.drawable.ic_telegram),
+    externalLink = true,
     onClick = {
       context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/amarok_dev")))
     },
@@ -101,6 +103,7 @@ internal fun AboutSection(state: AboutSettingsState, actions: AboutActions) {
     title = stringResource(R.string.usage),
     summary = stringResource(R.string.usage_description),
     icon = prefIcon(Icons.AutoMirrored.Outlined.HelpOutline),
+    externalLink = true,
     onClick = {
       context.startActivity(
         Intent(Intent.ACTION_VIEW, Uri.parse(context.getString(R.string.doc_url)))

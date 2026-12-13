@@ -4,6 +4,8 @@ import android.content.res.Configuration
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,6 +46,7 @@ fun ClickPreferenceItem(
   summary: String? = null,
   icon: (@Composable () -> Unit)? = null,
   enabled: Boolean = true,
+  externalLink: Boolean = false,
   onClick: () -> Unit,
 ) {
   Row(
@@ -67,6 +70,15 @@ fun ClickPreferenceItem(
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
       }
+    }
+    if (externalLink) {
+      Spacer(Modifier.width(16.dp))
+      Icon(
+        imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+        contentDescription = null,
+        modifier = Modifier.width(52.dp).wrapContentWidth().size(20.dp),
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
     }
   }
 }
@@ -172,38 +184,27 @@ fun DropdownPreferenceItem(
   onValueChange: (String) -> Unit,
 ) {
   var expanded by remember { mutableStateOf(false) }
+  val selectedLabel =
+    if (showSelectedValue) options.find { it.first == selectedValue }?.second else null
 
-  Row(
-    modifier =
-      Modifier.fillMaxWidth()
-        .clickable { expanded = true }
-        .padding(horizontal = 16.dp, vertical = 16.dp),
-    verticalAlignment = Alignment.CenterVertically,
-  ) {
-    if (icon != null) {
-      Box(modifier = Modifier.size(20.dp)) { icon() }
-      Spacer(Modifier.width(16.dp))
-    }
-    Column(modifier = Modifier.weight(1f)) {
-      Text(text = title, style = MaterialTheme.typography.bodyMedium)
-      val selectedLabel =
-        if (showSelectedValue) options.find { it.first == selectedValue }?.second ?: summary ?: ""
-        else summary ?: ""
-      Text(
-        text = selectedLabel,
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-      )
-    }
-    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-      options.forEach { (value, label) ->
-        DropdownMenuItem(
-          text = { Text(label) },
-          onClick = {
-            onValueChange(value)
-            expanded = false
-          },
-        )
+  Box {
+    ClickPreferenceItem(
+      title = title,
+      summary = selectedLabel ?: summary,
+      icon = icon,
+      onClick = { expanded = true },
+    )
+    Box(Modifier.matchParentSize().padding(end = 16.dp).wrapContentWidth(Alignment.End)) {
+      DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        options.forEach { (value, label) ->
+          DropdownMenuItem(
+            text = { Text(label) },
+            onClick = {
+              onValueChange(value)
+              expanded = false
+            },
+          )
+        }
       }
     }
   }
