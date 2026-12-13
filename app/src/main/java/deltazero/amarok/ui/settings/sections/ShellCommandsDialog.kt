@@ -1,23 +1,37 @@
 package deltazero.amarok.ui.settings.sections
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,15 +42,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import deltazero.amarok.R
 import deltazero.amarok.core.CommandTrigger
 import deltazero.amarok.core.ShellCommand
 import deltazero.amarok.ui.settings.AutomationActions
-import deltazero.amarok.ui.settings.DropdownPreferenceItem
-import deltazero.amarok.ui.settings.SwitchPreferenceItem
 import java.util.UUID
 
 @Composable
@@ -70,11 +84,7 @@ internal fun ShellCommandsDialog(
       title = { Text(stringResource(R.string.command_delete_confirm)) },
       text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
-          Text(
-            stringResource(deleting.trigger.label()),
-            style = MaterialTheme.typography.titleSmall,
-          )
-          Text(deleting.command, fontFamily = FontFamily.Monospace)
+          CommandSummary(deleting)
         }
       },
       confirmButton = {
@@ -98,47 +108,93 @@ internal fun ShellCommandsDialog(
     onDismissRequest = onDismiss,
     title = { Text(stringResource(R.string.shell_commands)) },
     text = {
-      LazyColumn(state = listState) {
-        item { Text(stringResource(R.string.shell_commands_help)) }
-        items(commands, key = { it.id }) { command ->
-          Row(verticalAlignment = Alignment.CenterVertically) {
+      LazyColumn(state = listState, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (commands.isEmpty()) {
+          item {
             Column(
-              Modifier.weight(1f)
-                .clickable(onClickLabel = stringResource(R.string.command_edit)) {
-                  editId = command.id
-                }
-                .padding(vertical = 12.dp)
+              modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+              horizontalAlignment = Alignment.CenterHorizontally,
+              verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-              Text(
-                stringResource(command.trigger.label()),
-                style = MaterialTheme.typography.titleSmall,
-              )
-              Text(
-                command.command,
-                fontFamily = FontFamily.Monospace,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-              )
-              if (command.allowExternal) {
-                Text(
-                  stringResource(R.string.command_external_enabled),
-                  style = MaterialTheme.typography.labelSmall,
-                  color = MaterialTheme.colorScheme.primary,
-                )
+              Surface(
+                shape = MaterialTheme.shapes.large,
+                color = MaterialTheme.colorScheme.primaryContainer,
+              ) {
+                Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
+                  Icon(Icons.Outlined.Terminal, contentDescription = null)
+                }
               }
+              Text(
+                stringResource(R.string.shell_commands_empty),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+              )
+              Text(stringResource(R.string.shell_commands_description), textAlign = TextAlign.Center)
             }
-            IconButton(onClick = { deleteId = command.id }) {
-              Icon(Icons.Outlined.Delete, stringResource(R.string.command_delete))
+          }
+        } else {
+          item { Text(stringResource(R.string.shell_commands_help)) }
+          items(commands, key = { it.id }) { command ->
+            Surface(
+              onClick = { editId = command.id },
+              shape = MaterialTheme.shapes.medium,
+              color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                CommandSummary(command, Modifier.weight(1f).padding(vertical = 12.dp), maxLines = 2)
+                IconButton(onClick = { deleteId = command.id }) {
+                  Icon(
+                    Icons.Outlined.Delete,
+                    contentDescription = stringResource(R.string.command_delete),
+                    modifier = Modifier.size(18.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                  )
+                }
+              }
             }
           }
         }
       }
     },
     confirmButton = {
-      TextButton(onClick = { adding = true }) { Text(stringResource(R.string.command_add)) }
+      Button(onClick = { adding = true }) {
+        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(stringResource(R.string.command_add))
+      }
     },
-    dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },
+    dismissButton = {
+      TextButton(onClick = onDismiss) { Text(stringResource(R.string.shell_commands_close)) }
+    },
   )
+}
+
+@Composable
+private fun CommandSummary(command: ShellCommand, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
+  Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Text(
+      stringResource(command.trigger.label()),
+      style = MaterialTheme.typography.labelLarge,
+      color = MaterialTheme.colorScheme.primary,
+    )
+    Text(
+      command.command,
+      style = MaterialTheme.typography.bodySmall,
+      fontFamily = FontFamily.Monospace,
+      maxLines = maxLines,
+      overflow = TextOverflow.Ellipsis,
+    )
+    if (command.allowExternal) {
+      Text(
+        stringResource(R.string.command_external_enabled),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.error,
+      )
+    }
+  }
 }
 
 @Composable
@@ -159,42 +215,50 @@ private fun CommandEditorDialog(
       Text(stringResource(if (existing == null) R.string.command_add else R.string.command_edit))
     },
     text = {
-      Column(Modifier.verticalScroll(rememberScrollState())) {
-        DropdownPreferenceItem(
-          title = stringResource(R.string.command_trigger),
-          selectedValue = trigger.name,
-          options = CommandTrigger.entries.map { it.name to stringResource(it.label()) },
-          onValueChange = { trigger = CommandTrigger.valueOf(it) },
-        )
+      Column(
+        modifier = Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+      ) {
+        TriggerPicker(trigger) { trigger = it }
         OutlinedTextField(
           value = command,
           onValueChange = { command = it },
           modifier = Modifier.fillMaxWidth(),
           label = { Text(stringResource(R.string.command_text)) },
+          shape = MaterialTheme.shapes.medium,
           textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-          minLines = 2,
+          minLines = 3,
           maxLines = 5,
         )
-        Text(
-          stringResource(R.string.command_permissions),
-          modifier = Modifier.padding(top = 8.dp),
-          style = MaterialTheme.typography.bodySmall,
-        )
-        Text(
-          stringResource(R.string.command_external_warning),
-          modifier = Modifier.padding(top = 12.dp),
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.error,
-        )
-        SwitchPreferenceItem(
-          title = stringResource(R.string.command_allow_external),
-          checked = allowExternal,
-          onCheckedChange = { allowExternal = it },
-        )
+        Text(stringResource(R.string.command_permissions), style = MaterialTheme.typography.bodySmall)
+        Surface(
+          shape = MaterialTheme.shapes.medium,
+          color = if (allowExternal) MaterialTheme.colorScheme.errorContainer
+            else MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
+          Column(
+            Modifier.toggleable(allowExternal, role = Role.Switch) { allowExternal = it }
+              .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+          ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Text(
+                stringResource(R.string.command_allow_external),
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
+                style = MaterialTheme.typography.titleSmall,
+              )
+              Switch(checked = allowExternal, onCheckedChange = null)
+            }
+            Text(
+              stringResource(R.string.command_external_warning),
+              style = MaterialTheme.typography.bodySmall,
+            )
+          }
+        }
       }
     },
     confirmButton = {
-      TextButton(
+      Button(
         enabled = command.isNotBlank(),
         onClick = {
           val id = existing?.id ?: UUID.randomUUID().toString()
@@ -207,6 +271,42 @@ private fun CommandEditorDialog(
     },
     dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
   )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun TriggerPicker(trigger: CommandTrigger, onSelect: (CommandTrigger) -> Unit) {
+  var expanded by rememberSaveable { mutableStateOf(false) }
+  ExposedDropdownMenuBox(expanded, onExpandedChange = { expanded = it }) {
+    OutlinedTextField(
+      value = stringResource(trigger.label()),
+      onValueChange = {},
+      readOnly = true,
+      modifier = Modifier.fillMaxWidth().menuAnchor(androidx.compose.material3.ExposedDropdownMenuAnchorType.PrimaryNotEditable),
+      label = { Text(stringResource(R.string.command_trigger)) },
+      textStyle = MaterialTheme.typography.bodyMedium,
+      shape = MaterialTheme.shapes.medium,
+      trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
+    )
+    ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+      CommandTrigger.entries.forEach { option ->
+        DropdownMenuItem(
+          text = {
+            Text(
+              stringResource(option.label()),
+              style = MaterialTheme.typography.bodyMedium,
+              color = if (option == trigger) MaterialTheme.colorScheme.primary
+                else MaterialTheme.colorScheme.onSurface,
+            )
+          },
+          onClick = {
+            onSelect(option)
+            expanded = false
+          },
+        )
+      }
+    }
+  }
 }
 
 @StringRes

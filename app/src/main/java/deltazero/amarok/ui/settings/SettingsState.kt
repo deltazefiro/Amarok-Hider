@@ -1,6 +1,7 @@
 package deltazero.amarok.ui.settings
 
 import deltazero.amarok.apphider.AppHiderMode
+import deltazero.amarok.core.IntentApiSettings
 import deltazero.amarok.core.LockTrigger
 import deltazero.amarok.core.SettingsSnapshot
 import deltazero.amarok.core.ShellCommand
@@ -79,7 +80,13 @@ data class QuickHideSettingsState(
   )
 }
 
-data class AutomationSettingsState(val shellCommands: List<ShellCommand> = emptyList())
+data class AutomationSettingsState(
+  val shellCommands: List<ShellCommand> = emptyList(),
+  val intentApi: IntentApiSettings = IntentApiSettings(),
+) {
+  constructor(settings: SettingsSnapshot) :
+    this(settings.shellCommands, settings.intentApi ?: IntentApiSettings())
+}
 
 data class AppearanceSettingsState(
   val dynamicColor: Boolean = false,

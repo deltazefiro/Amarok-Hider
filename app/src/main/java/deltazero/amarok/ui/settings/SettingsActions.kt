@@ -40,6 +40,8 @@ class QuickHideActions(
 )
 
 class AutomationActions(
+  val setIntentApiEnabled: (Boolean) -> Unit,
+  val setIntentApiKeyRequired: (Boolean) -> Unit,
   val saveShellCommand: (ShellCommand) -> Unit,
   val deleteShellCommand: (String) -> Unit,
 )

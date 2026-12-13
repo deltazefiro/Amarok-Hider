@@ -75,7 +75,7 @@ constructor(
           xHide = XHideSettingsState(settings, xHideStatus),
           privacy = PrivacySettingsState(settings),
           quickHide = QuickHideSettingsState(settings),
-          automation = AutomationSettingsState(settings.shellCommands),
+          automation = AutomationSettingsState(settings),
           appearance = AppearanceSettingsState(settings),
           updates = UpdateSettingsState(settings, appVersionName),
           about = AboutSettingsState(),
@@ -186,6 +186,12 @@ constructor(
 
   fun setAutoHideDelay(delay: Float) =
     viewModelScope.launch { settingsRepo.setAutoHideDelay(delay.toInt()) }
+
+  fun setIntentApiEnabled(enabled: Boolean) =
+    viewModelScope.launch { settingsRepo.setIntentApiEnabled(enabled) }
+
+  fun setIntentApiKeyRequired(required: Boolean) =
+    viewModelScope.launch { settingsRepo.setIntentApiKeyRequired(required) }
 
   fun saveShellCommand(command: ShellCommand) =
     viewModelScope.launch { settingsRepo.saveShellCommand(command) }

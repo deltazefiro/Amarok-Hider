@@ -62,6 +62,8 @@ fun SettingsScreen(
       ),
     automationActions =
       AutomationActions(
+        setIntentApiEnabled = viewModel::setIntentApiEnabled,
+        setIntentApiKeyRequired = viewModel::setIntentApiKeyRequired,
         saveShellCommand = viewModel::saveShellCommand,
         deleteShellCommand = viewModel::deleteShellCommand,
       ),

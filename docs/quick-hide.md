@@ -15,6 +15,10 @@ See [Hiding Management](overview.md#hiding-management) for how targets are selec
 ## ActionReceiver (Intent API)
 
 In **Settings → Automation → Intent API**, copy the ADB example for the installed build.
+The API defaults to enabled. Disabling it blocks external actions, including direct widget
+broadcasts, but not local taps. With **Require API key** enabled, send a string extra named
+`api_key`. Copied commands include the key; add `--es api_key YOUR_KEY` to the examples below.
+
 These examples target the FOSS alpha build. Other builds use the same actions but different
 package names after `-p`.
 
