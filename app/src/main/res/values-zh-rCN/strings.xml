@@ -119,8 +119,8 @@
     <string name="search">搜索</string>
     <string name="notification_channel_name">快速隐藏</string>
     <string name="quick_hide">快速隐藏</string>
-    <string name="notification">快速隐藏服务</string>
-    <string name="quick_hide_notification_description">快速隐藏服务需要显示通知才能持续运行。点击通知即可隐藏所有项目。</string>
+    <string name="notification">快速隐藏</string>
+    <string name="quick_hide_notification_description">显示一个悬浮球，点按即可隐藏所有项目，需要悬浮窗权限。</string>
     <string name="notification_permission_request_title">允许发送通知吗？</string>
     <string name="notification_permission_request_message">Amarok 需要通知权限来显示快速隐藏通知。</string>
     <string name="notification_permission_denied">快速隐藏需要通知权限。</string>

@@ -30,7 +30,6 @@ class PrivacyActions(
 )
 
 class QuickHideActions(
-  val requestNotificationPermission: (onGranted: () -> Unit, onDenied: () -> Unit) -> Unit,
   val setQuickHideService: (Boolean) -> Unit,
   val requestSystemAlertPermission: (onGranted: () -> Unit, onDenied: () -> Unit) -> Unit,
   val setPanicButton: (Boolean) -> Unit,

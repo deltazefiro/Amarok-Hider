@@ -75,7 +75,6 @@ internal val previewPrivacyActions =
 
 internal val previewQuickHideActions =
   QuickHideActions(
-    requestNotificationPermission = { _, _ -> },
     setQuickHideService = {},
     requestSystemAlertPermission = { _, _ -> },
     setPanicButton = {},

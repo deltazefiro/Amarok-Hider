@@ -16,8 +16,6 @@
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -100,12 +98,7 @@
         </service>
         <service
             android:name=".QuickHideService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="deltazero.amarok.SPECIAL_USE_QUICK_HIDE"
-                android:value="For the display of a system-wide panic button" />
-        </service>
+            android:exported="false" />
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
             android:enabled="false"

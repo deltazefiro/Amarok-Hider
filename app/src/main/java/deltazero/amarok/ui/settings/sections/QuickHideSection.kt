@@ -51,26 +51,13 @@ internal fun QuickHideSection(state: QuickHideSettingsState, actions: QuickHideA
     summary = stringResource(R.string.quick_hide_notification_description),
     icon = prefIcon(Icons.Outlined.Notifications),
     checked = state.quickHideService,
-    onCheckedChange = { checked ->
-      if (checked) {
-        actions.requestNotificationPermission(
-          { actions.setQuickHideService(true) },
-          {
-            Toast.makeText(context, R.string.notification_permission_denied, Toast.LENGTH_LONG)
-              .show()
-          },
-        )
-      } else {
-        actions.setQuickHideService(false)
-      }
-    },
+    onCheckedChange = actions.setQuickHideService,
   )
   SwitchPreferenceItem(
     title = stringResource(R.string.panic_button),
     summary = stringResource(R.string.panic_button_description),
     icon = prefIcon(Icons.Outlined.CrisisAlert),
     checked = state.panicButton,
-    enabled = state.quickHideService,
     onCheckedChange = { checked ->
       if (checked) {
         actions.requestSystemAlertPermission(
@@ -86,7 +73,7 @@ internal fun QuickHideSection(state: QuickHideSettingsState, actions: QuickHideA
     title = stringResource(R.string.panic_button_color),
     summary = stringResource(R.string.panic_button_color_description),
     icon = prefIcon(Icons.Outlined.Colorize),
-    enabled = state.quickHideService && state.panicButton,
+    enabled = state.panicButton,
     onClick = { showPicker = true },
   )
   SwitchPreferenceItem(
