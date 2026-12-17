@@ -14,15 +14,15 @@
     <string name="dhizuku_not_init">لا يمكن لـ Amarok الاتصال بخدمة Dhizuku. تأكد من تثبيتها وتفعيلها.</string>
     <string name="unhidden_toast">تم الإظهار</string>
     <string name="performing_force_unhide">نحاول إظهار جميع العناصر…</string>
-    <string name="debug_info_description">يعرض معلومات للمساعدة في استكشاف المشكلات وإصلاحها.</string>
+    <string name="debug_info_description">عرض التفاصيل لإصلاح الأعطال.</string>
     <string name="app_name_calendar">تقويم</string>
-    <string name="about_description">عرض معلومات حول التطبيق.</string>
+    <string name="about_description">المزيد حول تطبيق أماروك Amarok.</string>
     <string name="hidden_toast">مخفي</string>
     <string name="obfuscate_filename_description">تغيير أسماء الملفات والمجلدات دون تغيير محتويات الملفات.</string>
     <string name="quick_hide_notification_title">إخفاء سريع</string>
     <string name="apphider_shizuku">Shizuku</string>
     <string name="notification_permission_request_title">هل تسمح بإرسال الإشعارات؟</string>
-    <string name="update_ava">نسخة جديدة متاحة</string>
+    <string name="update_ava">تحديث متاح</string>
     <string name="no_apphider">اختر طريقة لإخفاء التطبيقات في الإعدادات.</string>
     <string name="not_local_storage">اختر مجلدًا على هذا الجهاز.</string>
     <string name="filter">فلتر</string>
@@ -116,7 +116,7 @@
     <string name="force_unhide">فرض الإظهار</string>
     <string name="apphider_dhizuku_description">إخفاء التطبيقات دون صلاحيات الروت. ثبّت Dhizuku وفعّله أولًا.</string>
     <string name="alert_permission_request_title">هل تسمح بالظهور فوق التطبيقات الأخرى؟</string>
-    <string name="password_length_error">يجب أن تكون كلمة المرور بين 3 و 15 حرفا.</string>
+    <string name="password_length_error">استعمل من 3 الى 15 حرفا.</string>
     <string name="usage_description">تعرّف على كيفية إخفاء التطبيقات والملفات وإظهارها.</string>
     <string name="never">أبداً</string>
     <string name="in_app_update_failed">تعذّر تنزيل التحديث. نزّله يدويًا بدلًا من ذلك.</string>
@@ -129,7 +129,7 @@
     <string name="security">الأمن</string>
     <string name="app_lock">قفل التطبيق</string>
     <string name="obfuscate_text_file_description_enhanced">استخدام ميزة التعرّف على أنواع الملفات في Android لاكتشاف الملفات النصية التي لا يتجاوز حجمها 10 ميغابايت وتشويش محتواها. قد يبطئ ذلك عملية الإخفاء.</string>
-    <string name="check_update">تحقق من وجود تحديث</string>
+    <string name="check_update">تحقق من وجود تحديثات</string>
     <string name="remove_hide_path">هل تريد إزالة المجلد من Amarok؟</string>
     <string name="obfuscate_text_file_description">تشويش محتوى الملفات النصية أيضًا إذا لم يتجاوز حجمها 30 ميغابايت. يُتعرّف على هذه الملفات من امتداداتها.</string>
     <string name="remove_hide_path_description">لن يخفي Amarok هذا المجلد بعد الآن. لن تُحذف ملفاتك.\n\n%s</string>
@@ -298,7 +298,7 @@
     <string name="panic_color_mint">أخضر نعناعي</string>
     <string name="panic_color_blue">أزرق</string>
     <string name="panic_color_violet">بنفسجي</string>
-    <string name="lock_when">قفل Amarok</string>
+    <string name="lock_when">قفل Amarok عندما</string>
     <string name="lock_when_app_background">عند مغادرة Amarok</string>
     <string name="lock_when_screen_off">عند انطفاء الشاشة</string>
     <string name="lock_when_reopen">عند تشغيل Amarok</string>
