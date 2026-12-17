@@ -1,6 +1,12 @@
 package deltazero.amarok.ui
 
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
 import android.content.res.Configuration
+import android.os.Handler
+import android.os.Looper
+import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -33,9 +39,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import deltazero.amarok.R
+import deltazero.amarok.core.AppKey
 import deltazero.amarok.core.Hider
 import deltazero.amarok.ui.theme.AmarokTheme
 import deltazero.amarok.utils.AppInfoUtil.AppInfo
+import deltazero.amarok.utils.ShellChannel
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -57,11 +65,58 @@ fun AppsScreen(onOpenEditor: () -> Unit = {}, viewModel: AppsViewModel = hiltVie
     onOpenEditor = onOpenEditor,
     onHideApp = { viewModel.hideApp(it) },
     onUnhideApp = { viewModel.unhideApp(it) },
-    onLaunchApp = {
-      context.packageManager.getLaunchIntentForPackage(it)?.let(context::startActivity)
+    onLaunchApp = { key ->
+      val parsed = AppKey.parse(key)
+      if (parsed.userId == AppKey.PRIMARY_USER_ID) {
+        context.packageManager
+          .getLaunchIntentForPackage(parsed.packageName)
+          ?.let(context::startActivity)
+      } else {
+        launchCloneApp(context, key)
+      }
     },
   )
 }
+
+/**
+ * Opens a launcher app that belongs to another user (clone profile). An app cannot start another
+ * user's activity directly, so this goes through the shell's `am start --user` service; the
+ * primary-user copy would be started by a plain Intent, which is why the component is pinned.
+ */
+internal fun launchCloneApp(context: Context, targetKey: String) {
+  val key = AppKey.parse(targetKey)
+  val intent =
+    Intent(Intent.ACTION_MAIN)
+      .addCategory(Intent.CATEGORY_LAUNCHER)
+      .setPackage(key.packageName)
+      .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+  val resolved = context.packageManager.resolveActivity(intent, 0)
+  val component = resolved?.activityInfo?.let { ComponentName(it.packageName, it.name) }
+  if (component == null) {
+    Toast.makeText(context, R.string.clone_launch_failed, Toast.LENGTH_SHORT).show()
+    return
+  }
+  val appContext = context.applicationContext
+  Thread {
+      // The app's own uid is not allowed to start another user's activity; the privileged shell
+      // (Shizuku when granted, root otherwise) that also hides clone apps can do it.
+      val ok = launchCloneViaShell(key.userId, component)
+      if (!ok) {
+        Handler(Looper.getMainLooper()).post {
+          Toast.makeText(appContext, R.string.clone_launch_failed, Toast.LENGTH_SHORT).show()
+        }
+      }
+    }
+    .start()
+}
+
+private fun launchCloneViaShell(userId: Int, component: ComponentName): Boolean =
+  runCatching {
+      val result =
+        ShellChannel.exec("am start --user $userId -n ${component.flattenToShortString()}")
+      result.isSuccess && result.out.none { it.contains("Error") }
+    }
+    .getOrDefault(false)
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -109,16 +164,14 @@ fun AppsScreen(
           items(appStates.size) { AppGridSkeleton() }
           return@LazyVerticalGrid
         }
-        items(apps, key = { it.packageName() }) { app ->
-          val isHidden = appStates[app.packageName()] == Hider.State.HIDDEN
+        items(apps, key = { it.key }) { app ->
+          val isHidden = appStates[app.key] == Hider.State.HIDDEN
 
           AppGridItem(
             app = app,
             isHidden = isHidden,
-            onClick = {
-              if (isHidden) onUnhideApp(app.packageName()) else onLaunchApp(app.packageName())
-            },
-            onLongClick = { if (!isHidden) onHideApp(app.packageName()) },
+            onClick = { if (isHidden) onUnhideApp(app.key) else onLaunchApp(app.key) },
+            onLongClick = { if (!isHidden) onHideApp(app.key) },
           )
         }
       }
@@ -152,6 +205,7 @@ private fun AppGridItem(
     PackageAppIcon(
       packageName = app.packageName(),
       refreshKey = app.iconRefreshKey,
+      userId = app.userId,
       modifier = Modifier.size(48.dp).alpha(if (isHidden) 0.4f else 1f),
     )
     Spacer(Modifier.height(4.dp))

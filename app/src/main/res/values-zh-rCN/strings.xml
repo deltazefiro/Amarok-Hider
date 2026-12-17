@@ -336,6 +336,9 @@
     <string name="dark_theme_light">浅色</string>
     <string name="dark_theme_dark">深色</string>
     <string name="auto_hide_delay_minutes">%1$d 分钟</string>
+    <string name="clone_badge">分身</string>
+    <string name="clone_not_supported">分身应用只能通过 Root 或 Shizuku 隐藏。</string>
+    <string name="clone_launch_failed">无法打开分身应用。</string>
     <string name="xhide_module">XHide 模块</string>
     <string name="xhide_download">下载模块</string>
     <string name="xhide_status_not_installed">请先下载并安装 XHide。</string>

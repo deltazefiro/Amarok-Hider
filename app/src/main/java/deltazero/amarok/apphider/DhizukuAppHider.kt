@@ -8,6 +8,7 @@ import com.rosan.dhizuku.api.Dhizuku
 import com.rosan.dhizuku.api.DhizukuRequestPermissionListener
 import deltazero.amarok.R
 import deltazero.amarok.core.ActivationResult
+import deltazero.amarok.core.AppKey
 import deltazero.amarok.core.Hider
 import kotlin.coroutines.coroutineContext
 import kotlin.coroutines.resume
@@ -68,9 +69,17 @@ class DhizukuAppHider(private val context: Context, private val options: AppHide
   override suspend fun process(pkgNames: Set<String>, action: Hider.Action) {
     setDelegatedScopes()
     val hidden = action == Hider.Action.HIDE
-    for (pkgName in pkgNames) {
+    for (raw in pkgNames) {
       coroutineContext.ensureActive()
-      devicePolicyManager.setApplicationHidden(null, pkgName, hidden)
+      val key = AppKey.parse(raw)
+      // DevicePolicyManager acts on the calling/owner profile only, so clone-profile entries
+      // (dual apps, work clones) cannot be hidden this way. Skip them instead of hiding the
+      // primary-user app by mistake.
+      if (key.userId != AppKey.PRIMARY_USER_ID) {
+        Log.w("DhizukuHider", "Skipping clone-profile app: $key")
+        continue
+      }
+      devicePolicyManager.setApplicationHidden(null, key.packageName, hidden)
     }
   }
 

@@ -12,6 +12,7 @@ import deltazero.amarok.R
 import deltazero.amarok.apphider.AppHider
 import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.core.ActivityRepository
+import deltazero.amarok.core.AppKey
 import deltazero.amarok.core.Hider
 import deltazero.amarok.core.HiderStateRepository
 import deltazero.amarok.core.SettingsRepository
@@ -164,16 +165,17 @@ constructor(
     )
   }
 
-  private fun loadAppPreview(pkgName: String): PreviewItem.App {
+  private fun loadAppPreview(key: String): PreviewItem.App {
+    val parsed = AppKey.parse(key)
+    val pkgName = parsed.packageName
     val fallbackLabel = pkgName.substringAfterLast('.')
     val label =
       try {
         val pm = context.packageManager
+        // Clone-profile apps resolve through the primary-user package of the same name.
         val info =
           pm.getApplicationInfo(
-            pkgName,
-            PackageManager.MATCH_DISABLED_COMPONENTS or PackageManager.MATCH_UNINSTALLED_PACKAGES,
-          )
+            pkgName, PackageManager.MATCH_DISABLED_COMPONENTS or PackageManager.MATCH_UNINSTALLED_PACKAGES)
         pm.getApplicationLabel(info).toString()
       } catch (_: PackageManager.NameNotFoundException) {
         fallbackLabel
@@ -182,7 +184,7 @@ constructor(
       } catch (_: SecurityException) {
         fallbackLabel
       }
-    return PreviewItem.App(packageName = pkgName, label = label)
+    return PreviewItem.App(packageName = pkgName, label = label, userId = parsed.userId)
   }
 
   private fun relativeTime(timestamp: Long): String =
