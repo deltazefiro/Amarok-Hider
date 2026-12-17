@@ -5,7 +5,7 @@ import android.widget.Toast
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Colorize
 import androidx.compose.material.icons.outlined.CrisisAlert
-import androidx.compose.material.icons.outlined.LockClock
+import androidx.compose.material.icons.outlined.LockReset
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.runtime.Composable
@@ -92,9 +92,8 @@ internal fun QuickHideSection(state: QuickHideSettingsState, actions: QuickHideA
   SwitchPreferenceItem(
     title = stringResource(R.string.auto_hide),
     summary = stringResource(R.string.auto_hide_description),
-    icon = prefIcon(Icons.Outlined.LockClock),
+    icon = prefIcon(Icons.Outlined.LockReset),
     checked = state.autoHide,
-    enabled = state.quickHideService,
     onCheckedChange = actions.setAutoHide,
   )
   SliderPreferenceItem(
@@ -104,7 +103,7 @@ internal fun QuickHideSection(state: QuickHideSettingsState, actions: QuickHideA
     value = state.autoHideDelay,
     valueRange = 0f..30f,
     steps = 29,
-    enabled = state.quickHideService && state.autoHide,
+    enabled = state.autoHide,
     valueLabel = { delay -> stringResource(R.string.auto_hide_delay_minutes, delay.toInt()) },
     onValueChange = actions.setAutoHideDelay,
   )

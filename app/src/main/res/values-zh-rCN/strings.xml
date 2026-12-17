@@ -219,10 +219,10 @@
     <string name="chmod_samsung_warning">部分三星设备在使用 Chmod 后无法启动。使用此方式需自行承担风险。详见 GitHub 议题 #105。</string>
     <string name="warning">警告</string>
     <string name="appearance">外观</string>
-    <string name="auto_hide">自动隐藏</string>
-    <string name="auto_hide_description">关闭屏幕后自动隐藏。</string>
+    <string name="auto_hide">锁屏后自动隐藏</string>
+    <string name="auto_hide_description">设备锁屏后自动隐藏内容，解锁后需要手动取消隐藏。</string>
     <string name="auto_hide_delay">自动隐藏延迟</string>
-    <string name="auto_hide_delay_description">息屏多少分钟后自动隐藏。</string>
+    <string name="auto_hide_delay_description">锁屏后等待多久再隐藏。</string>
     <string name="automation">自动化</string>
     <string name="intent_api">Intent API</string>
     <string name="intent_api_docs">API 文档</string>

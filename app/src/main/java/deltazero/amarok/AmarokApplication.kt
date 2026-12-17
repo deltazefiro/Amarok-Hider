@@ -50,6 +50,7 @@ class AmarokApplication : Application() {
 
   override fun onCreate() {
     super.onCreate()
+    instance = this
 
     val repositoryEntryPoint =
       EntryPointAccessors.fromApplication(this, RepositoryEntryPoint::class.java)
@@ -74,10 +75,11 @@ class AmarokApplication : Application() {
     if (settings.dynamicColor) DynamicColors.applyToActivitiesIfAvailable(this)
 
     registerReceiver(
-      ScreenStatusReceiver(settingsRepo),
+      ScreenStatusReceiver(),
       IntentFilter().apply {
-        addAction(Intent.ACTION_SCREEN_ON)
         addAction(Intent.ACTION_SCREEN_OFF)
+        addAction(Intent.ACTION_SCREEN_ON)
+        addAction(Intent.ACTION_USER_PRESENT)
       },
     )
 
@@ -100,6 +102,12 @@ class AmarokApplication : Application() {
     }
     Dhizuku.init(this)
     Once.initialise(this)
+  }
+
+  companion object {
+    @Volatile private var instance: AmarokApplication? = null
+
+    fun get(): AmarokApplication? = instance
   }
 
   @EntryPoint
