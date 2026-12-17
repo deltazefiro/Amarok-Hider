@@ -42,15 +42,16 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -74,6 +75,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import deltazero.amarok.R
+import deltazero.amarok.core.AppProfile
 import deltazero.amarok.core.Hider
 import deltazero.amarok.filehider.FileProgress
 import deltazero.amarok.ui.theme.AmarokPurpleLight
@@ -86,7 +88,7 @@ import java.time.temporal.WeekFields
 
 /** A single item shown in a stat card's preview row. */
 sealed interface PreviewItem {
-  data class App(val packageName: String, val label: String) : PreviewItem
+  data class App(val packageName: String, val label: String, val userId: Int = 0) : PreviewItem
 
   /** A hidden folder, shown by its [name] (basename). */
   data class Folder(val name: String) : PreviewItem
@@ -129,17 +131,26 @@ internal val VisibilityCounts.dashboardStatus: DashboardStatus
 @Composable
 fun DashboardScreen(viewModel: MainViewModel = hiltViewModel()) {
   val uiState by viewModel.uiState.collectAsState()
-  DashboardScreen(uiState = uiState)
+  val profileState by viewModel.profileState.collectAsState()
+  DashboardScreen(
+    uiState = uiState,
+    profileState = profileState,
+    onSelectProfile = viewModel::switchProfile,
+  )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DashboardScreen(uiState: DashboardUiState) {
+fun DashboardScreen(
+  uiState: DashboardUiState,
+  profileState: ProfileUiState = ProfileUiState(),
+  onSelectProfile: (AppProfile) -> Unit = {},
+) {
   val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
   Scaffold(
     modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
     topBar = {
-      MediumTopAppBar(
+      TopAppBar(
         title = { Text(stringResource(R.string.dashboard)) },
         scrollBehavior = scrollBehavior,
       )
@@ -155,6 +166,8 @@ fun DashboardScreen(uiState: DashboardUiState) {
         lastActionLabel = uiState.lastActionLabel,
         processing = uiState.processing,
         fileProgress = uiState.fileProgress,
+        profileState = profileState,
+        onSelectProfile = onSelectProfile,
         modifier = pad.fillMaxWidth(),
       )
 
@@ -203,6 +216,8 @@ private fun HeroStatusCard(
   lastActionLabel: String,
   processing: Boolean,
   fileProgress: FileProgress?,
+  profileState: ProfileUiState = ProfileUiState(),
+  onSelectProfile: (AppProfile) -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val status = if (processing) DashboardStatus.PARTIALLY_HIDDEN else counts.dashboardStatus
@@ -260,20 +275,22 @@ private fun HeroStatusCard(
             .alpha(wolfAlpha),
       )
 
-      Column(
-        modifier = Modifier.padding(start = 20.dp, top = 22.dp, end = 144.dp, bottom = 22.dp)
-      ) {
+      Column(modifier = Modifier.padding(start = 20.dp, top = 22.dp, bottom = 22.dp)) {
         Text(
           text = stringResource(status.labelRes),
           style = MaterialTheme.typography.headlineSmall,
           fontWeight = FontWeight.SemiBold,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.padding(end = 124.dp),
         )
 
         Spacer(Modifier.height(6.dp))
 
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          modifier = Modifier.padding(end = 124.dp),
+        ) {
           Icon(
             Icons.Default.Schedule,
             contentDescription = null,
@@ -323,6 +340,14 @@ private fun HeroStatusCard(
             )
           }
         }
+
+        ProfileWheel(
+          profiles = profileState.profiles,
+          activeProfileId = profileState.activeProfileId,
+          color = contentColor,
+          onItemSelected = { _, profile -> onSelectProfile(profile) },
+          modifier = Modifier.padding(top = 6.dp, end = 24.dp),
+        )
       }
     }
   }
@@ -427,7 +452,11 @@ private val avatarColors = listOf(AmarokYellow, Color(0xFF89C4F4), AmarokPurpleL
 @Composable
 private fun AvatarChip(app: PreviewItem.App, index: Int) {
   val shape = RoundedCornerShape(8.dp)
-  PackageAppIcon(app.packageName, modifier = Modifier.size(28.dp).clip(shape)) {
+  PackageAppIcon(
+    app.packageName,
+    userId = app.userId,
+    modifier = Modifier.size(28.dp).clip(shape),
+  ) {
     Surface(
       shape = shape,
       color = avatarColors[index % avatarColors.size].copy(alpha = 0.7f),

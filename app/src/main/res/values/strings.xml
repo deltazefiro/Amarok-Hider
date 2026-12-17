@@ -364,4 +364,25 @@
     <string name="hide_amarok_icon_dialog_message">After hiding the icon, <b>enter ^1 in the Phone app</b> to open Amarok.\n\nSome launchers don’t refresh their app list right away. If the icon stays visible, tapping it may open Amarok’s App info page in system settings. Restarting your phone usually removes the leftover icon.</string>
     <string name="no_managed_apps">Tap the pencil to choose apps to hide.</string>
     <string name="no_managed_folders">Tap + to choose a folder to hide.</string>
+    <string name="clone_badge">clone</string>
+    <string name="clone_not_supported">Clone apps can only be hidden with Root or Shizuku.</string>
+    <string name="clone_launch_failed">Could not open the clone app.</string>
+    <string name="command_profile_switched">A profile is switched</string>
+    <string name="profiles">Profiles</string>
+    <string name="profile_default_name">Default</string>
+    <string name="profile_add">New profile</string>
+    <string name="profile_save_current">Save as new profile</string>
+    <string name="profile_manage">Manage profiles</string>
+    <string name="profile_rename">Rename</string>
+    <string name="profile_delete">Delete</string>
+    <string name="profile_delete_message">Delete profile “%1$s”? The hidden set of the current profile is kept.</string>
+    <string name="profile_name_hint">Profile name</string>
+    <string name="profile_edit_title">Edit profile</string>
+    <string name="profile_edit_extract">Use the current app list as this profile’s apps</string>
+    <string name="profile_edit_apps">Apps in this profile: %1$d</string>
+    <string name="profile_apps_empty">No apps yet. Tap to choose apps.</string>
+    <string name="profile_not_found">Profile not found: %1$s</string>
+    <string name="profile_menu">Profile options</string>
+    <string name="profile_clone">Clone profile</string>
+    <string name="profile_clone_name">%1$s copy</string>
 </resources>

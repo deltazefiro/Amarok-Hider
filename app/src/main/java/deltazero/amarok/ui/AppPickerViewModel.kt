@@ -62,7 +62,7 @@ constructor(
         apps =
           apps.filter { app ->
             app.matches(query) &&
-              (app.packageName() in managed ||
+              (app.key in managed ||
                 ((showSystem || !app.isSystemApp) && (showRoot || !app.isRootApp)))
           },
         searchQuery = query,
@@ -119,10 +119,10 @@ constructor(
   }
 
   fun toggleManagedApp(app: AppInfo) {
-    val pkgName = app.packageName()
-    when (Hider.appStates.value[pkgName]) {
-      null -> viewModelScope.launch { hiderStateRepo.addManagedApp(pkgName) }
-      Hider.State.VISIBLE -> Hider.removeManagedApp(pkgName)
+    val key = app.key
+    when (Hider.appStates.value[key]) {
+      null -> viewModelScope.launch { hiderStateRepo.addManagedApp(key) }
+      Hider.State.VISIBLE -> Hider.removeManagedApp(key)
       Hider.State.HIDDEN,
       Hider.State.PROCESSING -> Unit
     }

@@ -22,9 +22,11 @@ class ActionReceiver : BroadcastReceiver() {
     const val ACTION_HIDE = "deltazero.amarok.HIDE"
     const val ACTION_UNHIDE = "deltazero.amarok.UNHIDE"
     const val ACTION_TOGGLE = "deltazero.amarok.TOGGLE"
+    const val ACTION_SWITCH_PROFILE = "deltazero.amarok.SWITCH_PROFILE"
 
     const val EXTRA_API_KEY = "api_key"
-    private val actions = setOf(ACTION_HIDE, ACTION_UNHIDE, ACTION_TOGGLE)
+    const val EXTRA_PROFILE = "profile"
+    private val actions = setOf(ACTION_HIDE, ACTION_UNHIDE, ACTION_TOGGLE, ACTION_SWITCH_PROFILE)
 
     internal fun dispatch(
       context: Context,
@@ -46,6 +48,11 @@ class ActionReceiver : BroadcastReceiver() {
         return
       }
 
+      if (action == ACTION_SWITCH_PROFILE) {
+        switchProfile(context, intent.getStringExtra(EXTRA_PROFILE), external)
+        return
+      }
+
       val state = Hider.getState()
       if (state == Hider.State.PROCESSING) {
         Log.w("ActionReceiver", "Already processing. Ignore the new action.")
@@ -60,6 +67,28 @@ class ActionReceiver : BroadcastReceiver() {
       } else {
         Hider.processAll(context, Hider.Action.UNHIDE, external = external)
       }
+    }
+
+    private fun switchProfile(context: Context, target: String?, external: Boolean) {
+      val entryPoint =
+        EntryPointAccessors.fromApplication(
+          context.applicationContext,
+          AmarokApplication.RepositoryEntryPoint::class.java,
+        )
+      val profiles = entryPoint.hiderStateRepository().profiles.value
+      val profile =
+        profiles.find { it.id == target } ?: profiles.find { it.name.equals(target, true) }
+      if (profile == null) {
+        Log.w("ActionReceiver", "Profile not found: $target")
+        Toast.makeText(
+            context,
+            context.getString(R.string.profile_not_found, target ?: ""),
+            Toast.LENGTH_LONG,
+          )
+          .show()
+        return
+      }
+      Hider.switchProfile(context, profile, external = external)
     }
 
     private fun settingsRepo(context: Context) =

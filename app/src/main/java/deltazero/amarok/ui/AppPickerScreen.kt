@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -99,7 +100,7 @@ fun AppPickerScreen(
           },
         )
       } else {
-        MediumTopAppBar(
+        TopAppBar(
           title = { Text(stringResource(R.string.set_hide_apps)) },
           navigationIcon = {
             IconButton(onClick = onBack) {
@@ -160,19 +161,22 @@ fun AppPickerScreen(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
       ) {
-        itemsIndexed(state.apps, key = { _, app -> app.packageName() }) { index, app ->
+        itemsIndexed(state.apps, key = { _, app -> app.key }) { index, app ->
           AppPickerItem(
             modifier = Modifier.clipGroupedItem(index, state.apps.size),
-            label = app.label(),
+            label =
+              if (app.userId != 0) "${app.label()} (${stringResource(R.string.clone_badge)})"
+              else app.label(),
             packageName = app.packageName(),
             icon = {
               PackageAppIcon(
                 packageName = app.packageName(),
                 refreshKey = app.iconRefreshKey,
+                userId = app.userId,
                 modifier = Modifier.size(40.dp),
               )
             },
-            state = state.appStates[app.packageName()],
+            state = state.appStates[app.key],
             onToggle = { onToggleApp(app) },
           )
         }

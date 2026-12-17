@@ -134,6 +134,7 @@
                 <action android:name="deltazero.amarok.HIDE" />
                 <action android:name="deltazero.amarok.UNHIDE" />
                 <action android:name="deltazero.amarok.TOGGLE" />
+                <action android:name="deltazero.amarok.SWITCH_PROFILE" />
             </intent-filter>
         </receiver>
         <receiver
