@@ -96,6 +96,9 @@ object Hider {
 
   fun forceUnhide(context: Context) = controller.forceUnhide(context)
 
+  fun switchProfile(context: Context, profile: AppProfile, external: Boolean = false) =
+    controller.switchProfile(context, profile, external)
+
   @JvmStatic suspend fun switchAppHider(mode: AppHiderMode) = controller.switchAppHider(mode)
 
   @JvmStatic suspend fun switchFileHider(mode: FileHiderMode) = controller.switchFileHider(mode)

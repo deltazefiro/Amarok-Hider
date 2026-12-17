@@ -30,13 +30,14 @@ fun PackageAppIcon(
   packageName: String,
   modifier: Modifier = Modifier,
   refreshKey: Long = 0,
+  userId: Int = 0,
   placeholder: @Composable () -> Unit = {
     Icon(Icons.Default.Android, contentDescription = null, modifier = Modifier.fillMaxSize())
   },
 ) {
   val context = LocalContext.current
   val configuration = LocalConfiguration.current
-  key(packageName, configuration) {
+  key(packageName, userId, configuration) {
     var icon by remember { mutableStateOf<Drawable?>(null) }
 
     // The previous icon stays visible while a refresh reloads it.
@@ -45,6 +46,8 @@ fun PackageAppIcon(
         withContext(Dispatchers.IO) {
           try {
             val pm = context.packageManager
+            // Clone-profile apps share the package name with the primary-user copy, so the same
+            // icon resolves for both; the userId key only forces a reload per entry.
             val info =
               pm.getApplicationInfo(
                 packageName,

@@ -12,6 +12,8 @@ import deltazero.amarok.R
 import deltazero.amarok.apphider.AppHider
 import deltazero.amarok.apphider.AppHiderMode
 import deltazero.amarok.core.ActivityRepository
+import deltazero.amarok.core.AppKey
+import deltazero.amarok.core.AppProfile
 import deltazero.amarok.core.Hider
 import deltazero.amarok.core.HiderStateRepository
 import deltazero.amarok.core.SettingsRepository
@@ -30,6 +32,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 @HiltViewModel
 class MainViewModel
@@ -104,6 +107,31 @@ constructor(
   private val previewsFlow: Flow<Pair<List<PreviewItem>, List<PreviewItem>>> =
     combine(appPreviews, folderPreviews) { apps, folders -> apps to folders }
 
+  private val profileFlow: Flow<ProfileUiState> =
+    combine(hiderStateRepo.profiles, hiderStateRepo.activeProfileId, hiderStateRepo.managedApps) {
+      profiles,
+      activeId,
+      managed ->
+      ProfileUiState(profiles, activeId, managed)
+    }
+
+  val profileState: StateFlow<ProfileUiState> =
+    profileFlow.stateIn(viewModelScope, SharingStarted.Eagerly, ProfileUiState())
+
+  fun switchProfile(profile: AppProfile) {
+    Hider.switchProfile(context, profile)
+  }
+
+  /** Creates an empty profile and immediately switches to it. */
+  fun createProfileFromCurrent(name: String) {
+    val trimmed = name.trim()
+    if (trimmed.isEmpty()) return
+    viewModelScope.launch {
+      val profile = hiderStateRepo.createEmptyProfile(trimmed)
+      Hider.switchProfile(context, profile)
+    }
+  }
+
   val uiState: StateFlow<DashboardUiState> =
     combine(coreFlow, activityFlow, previewsFlow) { core, activity, previews ->
         buildUiState(core, activity, previews)
@@ -164,11 +192,14 @@ constructor(
     )
   }
 
-  private fun loadAppPreview(pkgName: String): PreviewItem.App {
+  private fun loadAppPreview(key: String): PreviewItem.App {
+    val parsed = AppKey.parse(key)
+    val pkgName = parsed.packageName
     val fallbackLabel = pkgName.substringAfterLast('.')
     val label =
       try {
         val pm = context.packageManager
+        // Clone-profile apps resolve through the primary-user package of the same name.
         val info =
           pm.getApplicationInfo(
             pkgName,
@@ -182,7 +213,7 @@ constructor(
       } catch (_: SecurityException) {
         fallbackLabel
       }
-    return PreviewItem.App(packageName = pkgName, label = label)
+    return PreviewItem.App(packageName = pkgName, label = label, userId = parsed.userId)
   }
 
   private fun relativeTime(timestamp: Long): String =

@@ -54,6 +54,10 @@ internal class CommandAutomation(
     )
   }
 
+  fun profileSwitched(profile: AppProfile, external: Boolean) {
+    dispatch(CommandTrigger.PROFILE_SWITCHED, external)
+  }
+
   fun processingFinished() {
     activeRequests--
     if (activeRequests != 0 || !changed) return

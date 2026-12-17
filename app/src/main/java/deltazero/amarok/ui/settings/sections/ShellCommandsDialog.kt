@@ -359,4 +359,5 @@ private fun CommandTrigger.label(): Int =
     CommandTrigger.HIDDEN -> R.string.command_hidden
     CommandTrigger.PARTIAL -> R.string.command_partial
     CommandTrigger.VISIBLE -> R.string.command_visible
+    CommandTrigger.PROFILE_SWITCHED -> R.string.command_profile_switched
   }

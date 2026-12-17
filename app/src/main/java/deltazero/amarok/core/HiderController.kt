@@ -127,6 +127,100 @@ constructor(
     process(context, action, Hider.Scope.FILES, paths)
   }
 
+  /**
+   * Switches the active app profile.
+   *
+   * When apps are currently hidden (every managed app is hidden), apps of the old profile that are
+   * not in [profile] are revealed and removed from the managed list, and apps of [profile] that are
+   * not hidden yet are hidden. A failed step aborts the switch without touching the stored profile.
+   * While visible, only the managed app list is replaced by [profile]'s apps.
+   */
+  fun switchProfile(context: Context, profile: AppProfile, external: Boolean = false) {
+    scope.launch {
+      val previousProfileId = hiderStateRepo.activeProfileId.value
+      val previousHidden = hiderStateRepo.hiddenApps.value
+      val currentState = computeState(folders.states.value, apps.states.value)
+      if (currentState == Hider.State.PROCESSING) {
+        Log.w(TAG, "Profile switch ignored while hiding is in progress.")
+        return@launch
+      }
+
+      val newApps = profile.apps.mapTo(mutableSetOf(), AppKey::canonicalize)
+
+      if (currentState == Hider.State.HIDDEN) {
+        val toReveal = previousHidden - newApps
+        val toHide = newApps - previousHidden
+        automation.processingStarted()
+        try {
+          // Switch the managed list first: updateHidden() only records keys that are managed,
+          // so the new profile's apps must be managed before they can be hidden. activateProfile
+          // intersects the recorded hidden set with the new managed list, which drops the apps
+          // that are about to be revealed; they are revealed below.
+          if (toReveal.isNotEmpty()) {
+            // Revealing must happen while the old profile is still active so the items can be
+            // stopped and removed from the hidden set; then the managed list is switched.
+            if (!persistApps(toReveal, Hider.Action.UNHIDE, external)) {
+              abortProfileSwitch(profile, previousProfileId)
+              return@launch
+            }
+          }
+          hiderStateRepo.activateProfile(profile)
+          if (toHide.isNotEmpty() && !persistApps(toHide, Hider.Action.HIDE, external)) {
+            // Undo: reveal the freshly hidden apps, restore the previous profile so its apps are
+            // managed again, then re-hide the apps that had been revealed (their hidden record
+            // is only kept while they are managed).
+            persistApps(toHide - previousHidden, Hider.Action.UNHIDE, external)
+            abortProfileSwitch(profile, previousProfileId)
+            if (toReveal.isNotEmpty()) persistApps(toReveal, Hider.Action.HIDE, external)
+            return@launch
+          }
+          automation.profileSwitched(profile, external)
+        } finally {
+          automation.processingFinished()
+        }
+        return@launch
+      }
+
+      // Visible: just swap the managed list, no hide/reveal side effects.
+      hiderStateRepo.activateProfile(profile)
+      automation.profileSwitched(profile, external)
+    }
+  }
+
+  private suspend fun abortProfileSwitch(profile: AppProfile, previousProfileId: String?) {
+    // Save the profile so its apps stay available, but keep the previous one active.
+    if (hiderStateRepo.profiles.value.none { it.id == profile.id }) {
+      hiderStateRepo.saveProfile(profile)
+    }
+    if (previousProfileId != null) {
+      hiderStateRepo.profiles.value
+        .find { it.id == previousProfileId }
+        ?.let { hiderStateRepo.activateProfile(it) }
+    }
+  }
+
+  private suspend fun persistApps(
+    keys: Set<String>,
+    action: Hider.Action,
+    external: Boolean,
+  ): Boolean {
+    if (!activate(_appHiderError, appHider::activate, showToast = true)) return false
+    val completed =
+      try {
+        withContext(Dispatchers.IO) { appHider.process(keys, action) }
+        keys
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        Log.e(TAG, "Failed to $action apps for profile: ${e.message}")
+        return false
+      }
+    val count = hiderStateRepo.updateHidden(Target.APP, completed, action)
+    if (count > 0) automation.itemsChanged(Target.APP, action, count, external)
+    recordActivity(action)
+    return true
+  }
+
   private fun process(
     context: Context,
     action: Hider.Action,

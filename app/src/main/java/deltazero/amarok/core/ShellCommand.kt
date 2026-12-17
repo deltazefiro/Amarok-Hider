@@ -14,6 +14,7 @@ enum class CommandTrigger {
   HIDDEN,
   PARTIAL,
   VISIBLE,
+  PROFILE_SWITCHED,
 }
 
 data class ShellCommand(
