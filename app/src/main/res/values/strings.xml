@@ -274,10 +274,10 @@
     <string name="warning">Warning</string>
     <string name="chmod_samsung_warning">Some Samsung devices have failed to start after using Chmod. Use this method at your own risk. See GitHub issue #105 for details.</string>
     <string name="appearance">Appearance</string>
-    <string name="auto_hide">Hide automatically</string>
-    <string name="auto_hide_description">Hide items when the screen turns off.</string>
+    <string name="auto_hide">Hide on lock</string>
+    <string name="auto_hide_description">Hide items automatically when the device is locked. After unlocking, reveal them manually.</string>
     <string name="auto_hide_delay">Delay before hiding</string>
-    <string name="auto_hide_delay_description">How long to wait after the screen turns off.</string>
+    <string name="auto_hide_delay_description">How long to wait after the device is locked.</string>
     <string name="auto_hide_delay_minutes">%1$d min</string>
     <string name="automation">Automation</string>
     <string name="intent_api">Intent API</string>

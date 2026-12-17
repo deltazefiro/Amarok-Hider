@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
-import deltazero.amarok.core.SettingsRepository
 import deltazero.amarok.receivers.ActionReceiver
 import deltazero.amarok.receivers.DialerReceiver
 import deltazero.amarok.receivers.ScreenStatusReceiver
@@ -77,7 +76,7 @@ class EntrypointContractTest {
 
   @Test
   fun screenStatusReceiverIgnoresUnrelatedActionsWithoutSideEffects() {
-    ScreenStatusReceiver(SettingsRepository(context))
+    ScreenStatusReceiver()
       .onReceive(context, Intent("deltazero.amarok.UNRELATED_SCREEN_ACTION"))
   }
 

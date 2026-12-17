@@ -153,10 +153,10 @@
     <string name="welcome_msg">Amarok 是一款免費的開放原始碼應用程式，可隱藏裝置上的應用程式和檔案。\n\n<b>Amarok 不會加密檔案。</b>請勿依賴 Amarok 保護機密檔案或應用程式。\n\nAmarok 不提供任何擔保。使用 Amarok 所造成的任何損失或損害，均由您自行負責。</string>
     <string name="warning">警告</string>
     <string name="chmod_samsung_warning">部分三星裝置曾在使用 Chmod 後無法開機。使用這種方式須自行承擔風險。詳情請參閱 GitHub 上的議題 #105。</string>
-    <string name="auto_hide">自動隱藏</string>
-    <string name="auto_hide_description">螢幕關閉時自動隱藏項目。</string>
+    <string name="auto_hide">鎖定後自動隱藏</string>
+    <string name="auto_hide_description">裝置鎖定後自動隱藏項目，解鎖後需手動取消隱藏。</string>
     <string name="auto_hide_delay">自動隱藏延遲</string>
-    <string name="auto_hide_delay_description">設定螢幕關閉後多久自動隱藏項目。</string>
+    <string name="auto_hide_delay_description">設定鎖定後多久自動隱藏項目。</string>
     <string name="block_screenshots">停用截圖</string>
     <string name="enable_x_hide">啟用 XHide</string>
     <string name="disable_toasts">隱藏狀態訊息</string>

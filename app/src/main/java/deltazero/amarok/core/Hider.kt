@@ -80,7 +80,8 @@ object Hider {
     action: Action,
     target: Scope = Scope.ALL,
     external: Boolean = false,
-  ) = controller.processAll(context, action, target, external)
+    silent: Boolean = false,
+  ) = controller.processAll(context, action, target, external, silent)
 
   @JvmStatic
   fun processApps(context: Context, pkgNames: Set<String>, action: Action) =
