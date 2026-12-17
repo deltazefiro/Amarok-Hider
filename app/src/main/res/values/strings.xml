@@ -351,15 +351,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku couldn’t grant package access (DELEGATION_PACKAGE_ACCESS). Try activating Dhizuku again.</string>
     <string name="hide_from_recents">Hide from Recents</string>
     <string name="hide_from_recents_description">Keep Amarok out of the recent apps list.</string>
-    <string name="dialer_test_title">Test the code first</string>
-    <string name="dialer_test_message">Some phones block this code. Before hiding the icon, make sure you can reopen Amarok.</string>
-    <string name="dialer_test_close">Close Amarok and wait 10 seconds.</string>
-    <string name="dialer_test_enter">Enter this code in the Phone app. No need to call.</string>
-    <string name="dialer_test_expected_result">Amarok should open automatically when you type the last star.</string>
-    <string name="dialer_test_hint">The digits 262765 spell AMAROK on a phone keypad.</string>
     <string name="close_amarok">Close Amarok</string>
-    <string name="dialer_test_success_title">The code worked</string>
-    <string name="dialer_test_success_message">Your icon is still visible. You can now hide it in Settings without testing again.</string>
     <string name="hide_amarok_icon_dialog_title">Hide Amarok’s icon?</string>
     <string name="hide_amarok_icon_dialog_message">After hiding the icon, <b>enter ^1 in the Phone app</b> to open Amarok.\n\nSome launchers don’t refresh their app list right away. If the icon stays visible, tapping it may open Amarok’s App info page in system settings. Restarting your phone usually removes the leftover icon.</string>
     <string name="no_managed_apps">Tap the pencil to choose apps to hide.</string>

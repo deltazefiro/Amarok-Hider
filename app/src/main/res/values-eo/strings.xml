@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku ne sukcesis doni aliron al pakaĵoj (DELEGATION_PACKAGE_ACCESS). Provu denove aktivigi Dhizuku.</string>
     <string name="hide_from_recents">Kaŝi en la listo de lastatempaj aplikaĵoj</string>
     <string name="hide_from_recents_description">Ne montri Amarok en la listo de lastatempaj aplikaĵoj.</string>
-    <string name="dialer_test_title">Unue provu la kodon</string>
-    <string name="dialer_test_message">Iuj telefonoj blokas ĉi tiun kodon. Antaŭ ol kaŝi la piktogramon, certigu, ke vi povas remalfermi Amarok.</string>
-    <string name="dialer_test_close">Fermu Amarok kaj atendu 10 sekundojn.</string>
-    <string name="dialer_test_enter">Enigu ĉi tiun kodon en la aplikaĵo Telefono. Ne necesas telefoni.</string>
-    <string name="dialer_test_expected_result">Amarok devus malfermiĝi aŭtomate kiam vi tajpas la lastan steleton.</string>
-    <string name="dialer_test_hint">Sur telefona klavaro la ciferoj 262765 respondas al la literoj AMAROK.</string>
     <string name="close_amarok">Fermi Amarok</string>
-    <string name="dialer_test_success_title">La kodo funkciis</string>
-    <string name="dialer_test_success_message">Via piktogramo ankoraŭ videblas. Nun vi povas kaŝi ĝin en Agordoj sen denove provi la kodon.</string>
     <string name="hide_amarok_icon_dialog_title">Ĉu kaŝi la piktogramon de Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">Post kaŝo de la piktogramo, <b>enigu ^1 en la aplikaĵo Telefono</b> por malfermi Amarok.\n\nIuj lanĉiloj ne tuj aktualigas sian liston de aplikaĵoj. Se la piktogramo restas videbla, tuŝeto sur ĝi eble malfermos la paĝon «Informoj pri la aplikaĵo» de Amarok en la sistemaj agordoj. Restartigo de la telefono kutime forigas la restintan piktogramon.</string>
     <string name="no_managed_apps">Tuŝetu la krajonon por elekti kaŝotajn aplikaĵojn.</string>

@@ -345,15 +345,7 @@
     <string name="enable_x_hide_summary">Користите XHide при сакривању апликација.</string>
     <string name="hide_from_recents">Сакриј са листе недавних апликација</string>
     <string name="hide_from_recents_description">Не приказуј Amarok на листи недавних апликација.</string>
-    <string name="dialer_test_title">Прво испробајте код</string>
-    <string name="dialer_test_message">Неки телефони блокирају овај код. Пре него што сакријете икону, проверите да ли можете поново да отворите Amarok.</string>
-    <string name="dialer_test_close">Затворите Amarok и сачекајте 10 секунди.</string>
-    <string name="dialer_test_enter">Унесите овај код у апликацији Телефон. Не морате да упућујете позив.</string>
-    <string name="dialer_test_expected_result">Amarok би требало да се отвори аутоматски чим унесете последњу звездицу.</string>
-    <string name="dialer_test_hint">Цифре 262765 одговарају словима AMAROK на тастатури телефона.</string>
     <string name="close_amarok">Затвори Amarok</string>
-    <string name="dialer_test_success_title">Код функционише</string>
-    <string name="dialer_test_success_message">Икона је и даље видљива. Сада можете да је сакријете у подешавањима без поновне провере.</string>
     <string name="hide_amarok_icon_dialog_title">Сакрити икону Amarok-а?</string>
     <string name="hide_amarok_icon_dialog_message">Кад сакријете икону, <b>унесите ^1 у апликацији Телефон</b> да бисте отворили Amarok.\n\nНеки покретачи не освежавају одмах листу апликација. Ако икона остане видљива, додиром на њу можда ћете отворити страницу „Информације о апликацији“ за Amarok у системским подешавањима. Икона обично нестане кад поново покренете телефон.</string>
     <string name="no_managed_apps">Додирните оловку да бисте изабрали апликације за сакривање.</string>

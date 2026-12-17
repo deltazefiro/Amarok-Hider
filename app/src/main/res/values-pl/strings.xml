@@ -351,15 +351,7 @@
     <string name="xhide_pill_error">Błąd</string>
     <string name="xhide_pill_active">Aktywny</string>
     <string name="enable_x_hide_summary">Używaj XHide do ukrywania aplikacji.</string>
-    <string name="dialer_test_title">Najpierw sprawdź kod</string>
-    <string name="dialer_test_message">Niektóre telefony blokują ten kod. Zanim ukryjesz ikonę, upewnij się, że możesz ponownie otworzyć aplikację Amarok.</string>
-    <string name="dialer_test_close">Zamknij aplikację Amarok i odczekaj 10 sekund.</string>
-    <string name="dialer_test_enter">Wpisz ten kod w aplikacji Telefon. Nie musisz nawiązywać połączenia.</string>
-    <string name="dialer_test_expected_result">Po wpisaniu ostatniej gwiazdki aplikacja Amarok powinna otworzyć się automatycznie.</string>
-    <string name="dialer_test_hint">Na klawiaturze telefonu cyfry 262765 odpowiadają literom słowa AMAROK.</string>
     <string name="close_amarok">Zamknij aplikację Amarok</string>
-    <string name="dialer_test_success_title">Kod zadziałał</string>
-    <string name="dialer_test_success_message">Ikona jest nadal widoczna. Możesz ją teraz ukryć w Ustawieniach bez ponownego sprawdzania kodu.</string>
     <string name="no_managed_apps">Dotknij ikony ołówka, aby wybrać aplikacje do ukrycia.</string>
     <string name="no_managed_folders">Dotknij +, aby wybrać folder do ukrycia.</string>
 </resources>

@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku প্যাকেজ অ্যাক্সেসের অনুমতি (DELEGATION_PACKAGE_ACCESS) দিতে পারেনি। আবার Dhizuku সক্রিয় করার চেষ্টা করুন।</string>
     <string name="hide_from_recents">সাম্প্রতিক অ্যাপের তালিকা থেকে লুকান</string>
     <string name="hide_from_recents_description">সাম্প্রতিক অ্যাপের তালিকায় Amarok দেখাবেন না।</string>
-    <string name="dialer_test_title">আগে কোডটি পরীক্ষা করুন</string>
-    <string name="dialer_test_message">কিছু ফোনে এই কোডটি ব্লক করা থাকে। আইকন লুকানোর আগে নিশ্চিত হয়ে নিন যে আপনি আবার Amarok খুলতে পারবেন।</string>
-    <string name="dialer_test_close">Amarok বন্ধ করে ১০ সেকেন্ড অপেক্ষা করুন।</string>
-    <string name="dialer_test_enter">ফোন অ্যাপে এই কোডটি লিখুন। কল করার প্রয়োজন নেই।</string>
-    <string name="dialer_test_expected_result">শেষ তারকা চিহ্নটি (*) চাপলেই Amarok নিজে থেকে খোলার কথা।</string>
-    <string name="dialer_test_hint">ফোনের কীপ্যাডে 262765 সংখ্যাগুলো দিয়ে AMAROK লেখা যায়।</string>
     <string name="close_amarok">Amarok বন্ধ করুন</string>
-    <string name="dialer_test_success_title">কোডটি কাজ করেছে</string>
-    <string name="dialer_test_success_message">আইকনটি এখনও দেখা যাচ্ছে। এখন আর পরীক্ষা না করেই সেটিংস থেকে এটি লুকাতে পারবেন।</string>
     <string name="hide_amarok_icon_dialog_title">Amarok-এর আইকন লুকাবেন?</string>
     <string name="hide_amarok_icon_dialog_message">আইকন লুকানোর পর Amarok খুলতে <b>ফোন অ্যাপে ^1 লিখুন</b>।\n\nকিছু লঞ্চারে অ্যাপের তালিকা সঙ্গে সঙ্গে আপডেট হয় না। আইকনটি তখনও দেখা গেলে সেটিতে ট্যাপ করলে সিস্টেম সেটিংসে Amarok-এর অ্যাপের তথ্য পৃষ্ঠা খুলতে পারে। ফোন রিস্টার্ট করলে সাধারণত আইকনটি আর দেখা যায় না।</string>
     <string name="no_managed_apps">কোন অ্যাপগুলো লুকাবেন তা বেছে নিতে পেনসিল আইকনে ট্যাপ করুন।</string>

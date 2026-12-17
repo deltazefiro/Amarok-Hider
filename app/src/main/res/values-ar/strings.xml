@@ -359,15 +359,7 @@
     <string name="xhide_pill_error">خطأ</string>
     <string name="xhide_pill_active">نشطة</string>
     <string name="enable_x_hide_summary">استخدام XHide عند إخفاء التطبيقات.</string>
-    <string name="dialer_test_title">اختبر الرمز أولًا</string>
-    <string name="dialer_test_message">تحظر بعض الهواتف هذا الرمز. تأكد من إمكانية فتح Amarok مجددًا قبل إخفاء الأيقونة.</string>
-    <string name="dialer_test_close">أغلق Amarok وانتظر 10 ثوانٍ.</string>
-    <string name="dialer_test_enter">أدخل هذا الرمز في تطبيق الهاتف. لا حاجة لإجراء مكالمة.</string>
-    <string name="dialer_test_expected_result">من المفترض أن يفتح Amarok تلقائيًا عند إدخال النجمة الأخيرة.</string>
-    <string name="dialer_test_hint">تقابل الأرقام 262765 حروف كلمة AMAROK على لوحة مفاتيح الهاتف.</string>
     <string name="close_amarok">إغلاق Amarok</string>
-    <string name="dialer_test_success_title">نجح اختبار الرمز</string>
-    <string name="dialer_test_success_message">لا تزال الأيقونة ظاهرة. يمكنك الآن إخفاؤها من الإعدادات دون إعادة الاختبار.</string>
     <string name="no_managed_apps">انقر على القلم لاختيار التطبيقات التي تريد إخفاءها.</string>
     <string name="no_managed_folders">انقر على + لاختيار مجلد تريد إخفاءه.</string>
 </resources>

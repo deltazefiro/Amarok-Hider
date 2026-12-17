@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku ले प्याकेजमा पहुँच (DELEGATION_PACKAGE_ACCESS) दिन सकेन। Dhizuku फेरि सक्रिय गर्ने प्रयास गर्नुहोस्।</string>
     <string name="hide_from_recents">हालैका एपहरूको सूचीबाट लुकाउनु</string>
     <string name="hide_from_recents_description">Amarok लाई हालैका एपहरूको सूचीमा नदेखाउनुहोस्।</string>
-    <string name="dialer_test_title">पहिले कोड जाँच्नुहोस्</string>
-    <string name="dialer_test_message">केही फोनले यो कोड चल्न दिँदैनन्। आइकन लुकाउनुअघि तपाईंले Amarok फेरि खोल्न सक्नुहुन्छ कि सक्नुहुन्न जाँच्नुहोस्।</string>
-    <string name="dialer_test_close">Amarok बन्द गरेर १० सेकेन्ड पर्खनुहोस्।</string>
-    <string name="dialer_test_enter">फोन एपमा यो कोड हाल्नुहोस्। कल गर्नु पर्दैन।</string>
-    <string name="dialer_test_expected_result">अन्तिम तारा (*) टाइप गर्नेबित्तिकै Amarok आफैँ खुल्नुपर्छ।</string>
-    <string name="dialer_test_hint">फोनको किप्याडमा 262765 अङ्कहरूबाट AMAROK लेख्न सकिन्छ।</string>
     <string name="close_amarok">Amarok बन्द गर्नुहोस्</string>
-    <string name="dialer_test_success_title">कोडले काम गर्‍यो</string>
-    <string name="dialer_test_success_message">आइकन अझै देखिन्छ। अब फेरि जाँच नगरी सेटिङबाट आइकन लुकाउन सक्नुहुन्छ।</string>
     <string name="hide_amarok_icon_dialog_title">Amarok को आइकन लुकाउने हो?</string>
     <string name="hide_amarok_icon_dialog_message">आइकन लुकाएपछि Amarok खोल्न <b>फोन एपमा ^1 हाल्नुहोस्</b>।\n\nकेही लन्चरले एपहरूको सूची तुरुन्तै अद्यावधिक गर्दैनन्। आइकन अझै देखिन्छ भने त्यसमा ट्याप गर्दा सिस्टम सेटिङमा Amarok को एप जानकारी पृष्ठ खुल्न सक्छ। फोन फेरि सुरु गरेपछि प्रायः त्यस्तो आइकन हट्छ।</string>
     <string name="no_managed_apps">लुकाउने एपहरू छान्न पेन्सिलमा ट्याप गर्नुहोस्।</string>

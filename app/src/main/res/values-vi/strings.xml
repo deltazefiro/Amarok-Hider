@@ -337,15 +337,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku không thể cấp quyền truy cập gói (DELEGATION_PACKAGE_ACCESS). Hãy thử kích hoạt lại Dhizuku.</string>
     <string name="hide_from_recents">Ẩn khỏi danh sách ứng dụng gần đây</string>
     <string name="hide_from_recents_description">Không hiển thị Amarok trong danh sách ứng dụng gần đây.</string>
-    <string name="dialer_test_title">Thử mã trước</string>
-    <string name="dialer_test_message">Một số điện thoại chặn mã này. Trước khi ẩn biểu tượng, hãy đảm bảo bạn có thể mở lại Amarok.</string>
-    <string name="dialer_test_close">Đóng Amarok rồi đợi 10 giây.</string>
-    <string name="dialer_test_enter">Nhập mã này trong ứng dụng Điện thoại. Không cần nhấn nút gọi.</string>
-    <string name="dialer_test_expected_result">Amarok sẽ tự mở khi bạn nhập dấu sao cuối cùng.</string>
-    <string name="dialer_test_hint">Trên bàn phím điện thoại, dãy số 262765 tương ứng với các chữ cái trong từ AMAROK.</string>
     <string name="close_amarok">Đóng Amarok</string>
-    <string name="dialer_test_success_title">Thử mã thành công</string>
-    <string name="dialer_test_success_message">Biểu tượng vẫn hiển thị. Giờ bạn có thể ẩn biểu tượng trong phần Cài đặt mà không cần thử lại.</string>
     <string name="hide_amarok_icon_dialog_title">Ẩn biểu tượng Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">Sau khi ẩn biểu tượng, hãy <b>nhập ^1 trong ứng dụng Điện thoại</b> để mở Amarok.\n\nMột số trình khởi chạy không cập nhật danh sách ứng dụng ngay. Nếu biểu tượng vẫn hiển thị, việc nhấn vào biểu tượng có thể mở trang Thông tin ứng dụng của Amarok trong phần cài đặt hệ thống. Biểu tượng thường sẽ biến mất sau khi bạn khởi động lại điện thoại.</string>
     <string name="no_managed_apps">Nhấn vào biểu tượng bút chì để chọn ứng dụng cần ẩn.</string>

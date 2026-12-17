@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku не успя да предостави достъп до пакетите (DELEGATION_PACKAGE_ACCESS). Опитайте да активирате Dhizuku отново.</string>
     <string name="hide_from_recents">Скриване от „Скорошни приложения“</string>
     <string name="hide_from_recents_description">Amarok не се показва в списъка със скорошни приложения.</string>
-    <string name="dialer_test_title">Първо изпробвайте кода</string>
-    <string name="dialer_test_message">Някои телефони блокират този код. Преди да скриете иконата, се уверете, че можете да отворите Amarok отново.</string>
-    <string name="dialer_test_close">Затворете Amarok и изчакайте 10 секунди.</string>
-    <string name="dialer_test_enter">Въведете този код в приложението „Телефон“. Няма нужда да се обаждате.</string>
-    <string name="dialer_test_expected_result">Amarok трябва да се отвори автоматично, когато въведете последната звездичка.</string>
-    <string name="dialer_test_hint">Цифрите 262765 съответстват на буквите AMAROK на телефонната клавиатура.</string>
     <string name="close_amarok">Затвори Amarok</string>
-    <string name="dialer_test_success_title">Кодът проработи</string>
-    <string name="dialer_test_success_message">Иконата все още се вижда. Вече можете да я скриете от „Настройки“, без да изпробвате кода отново.</string>
     <string name="hide_amarok_icon_dialog_title">Да се скрие ли иконата на Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">След като скриете иконата, <b>въведете ^1 в приложението „Телефон“</b>, за да отворите Amarok.\n\nНякои приложения за начален екран не опресняват списъка с приложения веднага. Ако иконата остане видима, при докосването ѝ може да се отвори страницата с информация за Amarok в системните настройки. Обикновено иконата изчезва след рестартиране на телефона.</string>
     <string name="no_managed_apps">Докоснете молива, за да изберете приложения за скриване.</string>

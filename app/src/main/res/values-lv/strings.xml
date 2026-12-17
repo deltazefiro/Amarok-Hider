@@ -345,15 +345,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku neizdevās piešķirt piekļuvi pakotnēm (DELEGATION_PACKAGE_ACCESS). Mēģiniet vēlreiz aktivizēt Dhizuku.</string>
     <string name="hide_from_recents">Paslēpt no neseno lietotņu saraksta</string>
     <string name="hide_from_recents_description">Nerādīt Amarok neseno lietotņu sarakstā.</string>
-    <string name="dialer_test_title">Vispirms pārbaudiet kodu</string>
-    <string name="dialer_test_message">Dažos tālruņos šis kods tiek bloķēts. Pirms paslēpjat ikonu, pārliecinieties, ka varat atkal atvērt Amarok.</string>
-    <string name="dialer_test_close">Aizveriet Amarok un uzgaidiet 10 sekundes.</string>
-    <string name="dialer_test_enter">Ievadiet šo kodu lietotnē Tālrunis. Zvanīt nav nepieciešams.</string>
-    <string name="dialer_test_expected_result">Pēc pēdējās zvaigznītes ievadīšanas Amarok vajadzētu atvērties automātiski.</string>
-    <string name="dialer_test_hint">Tālruņa tastatūrā cipari 262765 atbilst vārda AMAROK burtiem.</string>
     <string name="close_amarok">Aizvērt Amarok</string>
-    <string name="dialer_test_success_title">Kods darbojās</string>
-    <string name="dialer_test_success_message">Ikona joprojām ir redzama. Tagad varat to paslēpt iestatījumos, vēlreiz nepārbaudot kodu.</string>
     <string name="hide_amarok_icon_dialog_title">Vai paslēpt Amarok ikonu?</string>
     <string name="hide_amarok_icon_dialog_message">Kad ikona ir paslēpta, <b>ievadiet ^1 lietotnē Tālrunis</b>, lai atvērtu Amarok.\n\nDaži palaidēji neatjaunina lietotņu sarakstu uzreiz. Ja ikona joprojām ir redzama, pieskaroties tai, sistēmas iestatījumos var tikt atvērta informācija par lietotni Amarok. Pēc tālruņa restartēšanas ikona parasti pazūd.</string>
     <string name="no_managed_apps">Lai izvēlētos paslēpjamās lietotnes, pieskarieties zīmuļa ikonai.</string>

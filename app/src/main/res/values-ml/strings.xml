@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">പാക്കേജ് ആക്‌സസ് (DELEGATION_PACKAGE_ACCESS) അനുവദിക്കാൻ Dhizuku-വിന് കഴിഞ്ഞില്ല. Dhizuku വീണ്ടും സജീവമാക്കാൻ ശ്രമിക്കുക.</string>
     <string name="hide_from_recents">സമീപകാല ആപ്പുകളിൽ നിന്ന് മറയ്ക്കുക</string>
     <string name="hide_from_recents_description">സമീപകാല ആപ്പുകളുടെ പട്ടികയിൽ Amarok കാണിക്കരുത്.</string>
-    <string name="dialer_test_title">ആദ്യം കോഡ് പരീക്ഷിക്കുക</string>
-    <string name="dialer_test_message">ചില ഫോണുകൾ ഈ കോഡ് തടയും. ഐക്കൺ മറയ്ക്കുന്നതിന് മുമ്പ് Amarok വീണ്ടും തുറക്കാനാകുമെന്ന് ഉറപ്പാക്കുക.</string>
-    <string name="dialer_test_close">Amarok അടച്ച് 10 സെക്കൻഡ് കാത്തിരിക്കുക.</string>
-    <string name="dialer_test_enter">ഫോൺ ആപ്പിൽ ഈ കോഡ് നൽകുക. വിളിക്കേണ്ടതില്ല.</string>
-    <string name="dialer_test_expected_result">അവസാനത്തെ നക്ഷത്രചിഹ്നം നൽകുമ്പോൾ Amarok സ്വയമേവ തുറക്കണം.</string>
-    <string name="dialer_test_hint">ഫോൺ കീപാഡിൽ AMAROK എന്നെഴുതാൻ അമർത്തേണ്ട അക്കങ്ങളാണ് 262765.</string>
     <string name="close_amarok">Amarok അടയ്ക്കുക</string>
-    <string name="dialer_test_success_title">കോഡ് പ്രവർത്തിച്ചു</string>
-    <string name="dialer_test_success_message">ഐക്കൺ ഇപ്പോഴും ദൃശ്യമാണ്. ഇനി വീണ്ടും പരീക്ഷിക്കാതെ തന്നെ ക്രമീകരണങ്ങളിൽ നിന്ന് അത് മറയ്ക്കാം.</string>
     <string name="hide_amarok_icon_dialog_title">Amarok-ന്റെ ഐക്കൺ മറയ്ക്കണോ?</string>
     <string name="hide_amarok_icon_dialog_message">ഐക്കൺ മറച്ച ശേഷം Amarok തുറക്കാൻ <b>ഫോൺ ആപ്പിൽ ^1 നൽകുക</b>.\n\nചില ലോഞ്ചറുകൾ ആപ്പ് പട്ടിക ഉടൻ പുതുക്കില്ല. ഐക്കൺ തുടർന്നും കാണുന്നുണ്ടെങ്കിൽ അതിൽ ടാപ്പ് ചെയ്യുമ്പോൾ സിസ്റ്റം ക്രമീകരണങ്ങളിലെ Amarok-ന്റെ ആപ്പ് വിവരങ്ങളുടെ പേജ് തുറന്നേക്കാം. ഫോൺ റീസ്റ്റാർട്ട് ചെയ്‌താൽ സാധാരണയായി ഈ ഐക്കൺ അപ്രത്യക്ഷമാകും.</string>
     <string name="no_managed_apps">മറയ്ക്കേണ്ട ആപ്പുകൾ തിരഞ്ഞെടുക്കാൻ പെൻസിൽ ഐക്കണിൽ ടാപ്പ് ചെയ്യുക.</string>

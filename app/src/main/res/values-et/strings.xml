@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku ei saanud lubada juurdepääsu pakettidele (DELEGATION_PACKAGE_ACCESS). Proovi Dhizuku uuesti aktiveerida.</string>
     <string name="hide_from_recents">Peida hiljutiste rakenduste loendist</string>
     <string name="hide_from_recents_description">Ära kuva Amarokki hiljutiste rakenduste loendis.</string>
-    <string name="dialer_test_title">Katseta esmalt koodi</string>
-    <string name="dialer_test_message">Mõned telefonid blokeerivad selle koodi. Enne ikooni peitmist veendu, et saad Amaroki uuesti avada.</string>
-    <string name="dialer_test_close">Sulge Amarok ja oota 10 sekundit.</string>
-    <string name="dialer_test_enter">Sisesta see kood rakenduses Telefon. Helistada pole vaja.</string>
-    <string name="dialer_test_expected_result">Viimase tärni sisestamisel peaks Amarok automaatselt avanema.</string>
-    <string name="dialer_test_hint">Telefoni klahvistikul vastavad numbritele 262765 tähed AMAROK.</string>
     <string name="close_amarok">Sulge Amarok</string>
-    <string name="dialer_test_success_title">Kood töötas</string>
-    <string name="dialer_test_success_message">Ikoon on endiselt nähtav. Nüüd saad selle seadetes peita, ilma et peaksid koodi uuesti katsetama.</string>
     <string name="hide_amarok_icon_dialog_title">Kas peita Amaroki ikoon?</string>
     <string name="hide_amarok_icon_dialog_message">Pärast ikooni peitmist sisesta Amaroki avamiseks <b>rakenduses Telefon kood ^1</b>.\n\nMõni rakenduste käivitaja ei värskenda rakenduste loendit kohe. Kui ikoon jääb nähtavale, võib selle puudutamisel avaneda süsteemiseadetes Amaroki teabeleht. Telefoni taaskäivitamisel kaob ikoon tavaliselt ära.</string>
     <string name="no_managed_apps">Peidetavate rakenduste valimiseks puuduta pliiatsiikooni.</string>

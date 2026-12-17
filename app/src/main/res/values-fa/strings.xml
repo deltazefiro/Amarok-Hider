@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku نتوانست مجوز دسترسی به بسته‌ها (DELEGATION_PACKAGE_ACCESS) را بدهد. دوباره Dhizuku را فعال کنید.</string>
     <string name="hide_from_recents">پنهان کردن از فهرست برنامه‌های اخیر</string>
     <string name="hide_from_recents_description">Amarok در فهرست برنامه‌های اخیر نمایش داده نشود.</string>
-    <string name="dialer_test_title">ابتدا کد را آزمایش کنید</string>
-    <string name="dialer_test_message">بعضی گوشی‌ها این کد را مسدود می‌کنند. پیش از پنهان کردن نماد، مطمئن شوید می‌توانید دوباره Amarok را باز کنید.</string>
-    <string name="dialer_test_close">Amarok را ببندید و ۱۰ ثانیه صبر کنید.</string>
-    <string name="dialer_test_enter">این کد را در برنامهٔ «تلفن» وارد کنید. نیازی به برقراری تماس نیست.</string>
-    <string name="dialer_test_expected_result">با وارد کردن آخرین ستاره، Amarok باید خودکار باز شود.</string>
-    <string name="dialer_test_hint">روی صفحه‌کلید تلفن، ارقام 262765 با حروف AMAROK مطابقت دارند.</string>
     <string name="close_amarok">بستن Amarok</string>
-    <string name="dialer_test_success_title">کد کار کرد</string>
-    <string name="dialer_test_success_message">نماد هنوز دیده می‌شود. اکنون می‌توانید بدون آزمایش دوباره، آن را در تنظیمات پنهان کنید.</string>
     <string name="hide_amarok_icon_dialog_title">نماد Amarok پنهان شود؟</string>
     <string name="hide_amarok_icon_dialog_message">پس از پنهان کردن نماد، برای باز کردن Amarok <b>کد \u200e^1\u200e را در برنامهٔ «تلفن» وارد کنید</b>.\n\nبرخی راه‌اندازها فهرست برنامه‌ها را بلافاصله به‌روز نمی‌کنند. اگر نماد همچنان دیده می‌شود، ممکن است با زدن روی آن صفحهٔ «اطلاعات برنامه» برای Amarok در تنظیمات سیستم باز شود. معمولاً با راه‌اندازی مجدد گوشی، نماد باقی‌مانده ناپدید می‌شود.</string>
     <string name="no_managed_apps">برای انتخاب برنامه‌هایی که می‌خواهید پنهان کنید، روی مداد بزنید.</string>

@@ -345,15 +345,7 @@
     <string name="enable_x_hide_summary">שימוש ב־XHide בעת הסתרת יישומים.</string>
     <string name="hide_from_recents">הסתרה מרשימת היישומים האחרונים</string>
     <string name="hide_from_recents_description">היישום Amarok לא יופיע ברשימת היישומים האחרונים.</string>
-    <string name="dialer_test_title">קודם בודקים את הקוד</string>
-    <string name="dialer_test_message">חלק מהטלפונים חוסמים את הקוד הזה. לפני הסתרת הסמל יש לוודא שאפשר לפתוח שוב את Amarok.</string>
-    <string name="dialer_test_close">סגרו את Amarok והמתינו 10 שניות.</string>
-    <string name="dialer_test_enter">הקישו את הקוד הזה ביישום הטלפון. אין צורך לבצע שיחה.</string>
-    <string name="dialer_test_expected_result">עם הקשת הכוכבית האחרונה, Amarok אמור להיפתח אוטומטית.</string>
-    <string name="dialer_test_hint">הספרות 262765 מתאימות לאותיות AMAROK בלוח המקשים של הטלפון.</string>
     <string name="close_amarok">סגירת Amarok</string>
-    <string name="dialer_test_success_title">הקוד עבד</string>
-    <string name="dialer_test_success_message">הסמל עדיין גלוי. עכשיו אפשר להסתיר אותו בהגדרות בלי לבדוק שוב את הקוד.</string>
     <string name="hide_amarok_icon_dialog_title">להסתיר את הסמל של Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">לאחר הסתרת הסמל, יש <b>להקיש \u200E^1\u200E ביישום הטלפון</b> כדי לפתוח את Amarok.\n\nחלק ממפעילי היישומים לא מרעננים את רשימת היישומים מיד. אם הסמל עדיין גלוי, הקשה עליו עשויה לפתוח את דף פרטי היישום של Amarok בהגדרות המערכת. הפעלה מחדש של הטלפון בדרך כלל מסירה את הסמל שנותר.</string>
     <string name="no_managed_apps">הקישו על סמל העיפרון כדי לבחור יישומים להסתרה.</string>

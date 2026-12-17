@@ -337,15 +337,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku에서 패키지 접근 권한(DELEGATION_PACKAGE_ACCESS)을 부여하지 못했습니다. Dhizuku를 다시 활성화해 보세요.</string>
     <string name="hide_from_recents">최근 앱에서 숨기기</string>
     <string name="hide_from_recents_description">최근 앱 목록에 Amarok이 표시되지 않도록 합니다.</string>
-    <string name="dialer_test_title">먼저 코드를 테스트하세요</string>
-    <string name="dialer_test_message">일부 휴대전화에서는 이 코드가 차단됩니다. 아이콘을 숨기기 전에 Amarok을 다시 열 수 있는지 확인하세요.</string>
-    <string name="dialer_test_close">Amarok을 닫고 10초간 기다리세요.</string>
-    <string name="dialer_test_enter">전화 앱에서 이 코드를 입력하세요. 통화 버튼을 누를 필요는 없습니다.</string>
-    <string name="dialer_test_expected_result">마지막 별표(*)를 입력하면 Amarok이 자동으로 열려야 합니다.</string>
-    <string name="dialer_test_hint">전화 키패드에서 262765는 AMAROK의 각 글자에 해당합니다.</string>
     <string name="close_amarok">Amarok 닫기</string>
-    <string name="dialer_test_success_title">코드가 정상적으로 작동합니다</string>
-    <string name="dialer_test_success_message">아이콘은 아직 표시되어 있습니다. 이제 다시 테스트하지 않고도 설정에서 아이콘을 숨길 수 있습니다.</string>
     <string name="hide_amarok_icon_dialog_title">Amarok 아이콘을 숨기시겠습니까?</string>
     <string name="hide_amarok_icon_dialog_message">아이콘을 숨긴 후 Amarok을 열려면 <b>전화 앱에서 ^1 코드를 입력하세요</b>.\n\n일부 런처는 앱 목록을 바로 새로고침하지 않습니다. 아이콘이 계속 보이는 경우 탭하면 시스템 설정에서 Amarok의 앱 정보 화면이 열릴 수 있습니다. 보통 휴대전화를 다시 시작하면 남아 있던 아이콘이 사라집니다.</string>
     <string name="no_managed_apps">연필 아이콘을 탭해 숨길 앱을 선택하세요.</string>

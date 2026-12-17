@@ -285,15 +285,7 @@
     <string name="hide_from_recents">不出现在最近使用的应用中</string>
     <string name="hide_from_recents_description">不在最近使用的应用列表中显示 Amarok。</string>
     <string name="confirm_with_countdown">确认（%1$d 秒）</string>
-    <string name="dialer_test_title">先测试拨号码</string>
-    <string name="dialer_test_message">部分手机会阻止 Amarok 从后台启动。隐藏图标前，请先确认能用拨号码重新打开 Amarok。</string>
-    <string name="dialer_test_close">关闭 Amarok，等待 10 秒。</string>
-    <string name="dialer_test_enter">在拨号盘输入以下代码，无需拨出。</string>
-    <string name="dialer_test_expected_result">输入最后一个星号后，应自动跳转到 Amarok。</string>
-    <string name="dialer_test_hint">数字 262765 在拨号盘上对应 AMAROK。</string>
     <string name="close_amarok">关闭 Amarok</string>
-    <string name="dialer_test_success_title">拨号码测试成功</string>
-    <string name="dialer_test_success_message">图标仍然可见。现在可以在设置中隐藏图标，以后无需再次测试。</string>
     <string name="hide_amarok_icon_dialog_title">隐藏 Amarok 图标？</string>
     <string name="hide_amarok_icon_dialog_message">隐藏图标后，<b>在拨号盘输入 ^1</b> 即可打开 Amarok。\n\n部分手机的启动器不会立即刷新应用列表。如果图标仍然可见，点击它可能会打开系统设置中 Amarok 的「应用信息」页面。重启手机后，残留的图标通常就会消失。</string>
     <string name="hide_all">全部隐藏</string>

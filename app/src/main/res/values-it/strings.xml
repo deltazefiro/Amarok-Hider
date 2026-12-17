@@ -345,15 +345,7 @@
     <string name="disable_only_with_xhide_description">Affida solo a XHide il compito di nascondere le app. Questo può ridurre i rallentamenti su alcuni dispositivi.</string>
     <string name="hide_from_recents">Nascondi dalle app recenti</string>
     <string name="hide_from_recents_description">Non mostrare Amarok nell\'elenco delle app recenti.</string>
-    <string name="dialer_test_title">Prima prova il codice</string>
-    <string name="dialer_test_message">Alcuni telefoni bloccano questo codice. Prima di nascondere l\'icona, assicurati di poter riaprire Amarok.</string>
-    <string name="dialer_test_close">Chiudi Amarok e attendi 10 secondi.</string>
-    <string name="dialer_test_enter">Digita questo codice nell\'app Telefono. Non serve chiamare.</string>
-    <string name="dialer_test_expected_result">Amarok dovrebbe aprirsi automaticamente quando digiti l\'ultimo asterisco.</string>
-    <string name="dialer_test_hint">Sul tastierino telefonico, le cifre 262765 corrispondono alle lettere di AMAROK.</string>
     <string name="close_amarok">Chiudi Amarok</string>
-    <string name="dialer_test_success_title">Il codice ha funzionato</string>
-    <string name="dialer_test_success_message">L\'icona è ancora visibile. Ora puoi nasconderla nelle Impostazioni senza ripetere la prova.</string>
     <string name="hide_amarok_icon_dialog_title">Nascondere l\'icona di Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">Dopo aver nascosto l\'icona, <b>digita ^1 nell\'app Telefono</b> per aprire Amarok.\n\nAlcuni launcher non aggiornano subito l\'elenco delle app. Se l\'icona resta visibile, toccandola potresti aprire la schermata «Informazioni app» di Amarok nelle impostazioni di sistema. Di solito basta riavviare il telefono per far sparire l\'icona.</string>
     <string name="no_managed_apps">Tocca la matita per scegliere le app da nascondere.</string>

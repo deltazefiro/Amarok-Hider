@@ -337,15 +337,7 @@
     <string name="enable_x_hide_summary">Gunakan XHide saat menyembunyikan aplikasi.</string>
     <string name="hide_from_recents">Sembunyikan dari aplikasi terbaru</string>
     <string name="hide_from_recents_description">Jangan tampilkan Amarok di daftar aplikasi terbaru.</string>
-    <string name="dialer_test_title">Uji kode terlebih dahulu</string>
-    <string name="dialer_test_message">Beberapa ponsel memblokir kode ini. Sebelum menyembunyikan ikon, pastikan Anda dapat membuka kembali Amarok.</string>
-    <string name="dialer_test_close">Tutup Amarok dan tunggu 10 detik.</string>
-    <string name="dialer_test_enter">Masukkan kode ini di aplikasi Telepon. Tidak perlu menelepon.</string>
-    <string name="dialer_test_expected_result">Amarok seharusnya terbuka otomatis saat Anda mengetik tanda bintang terakhir.</string>
-    <string name="dialer_test_hint">Angka 262765 membentuk kata AMAROK pada papan tombol telepon.</string>
     <string name="close_amarok">Tutup Amarok</string>
-    <string name="dialer_test_success_title">Kode berfungsi</string>
-    <string name="dialer_test_success_message">Ikon Amarok masih terlihat. Sekarang Anda dapat menyembunyikannya di Pengaturan tanpa menguji kode lagi.</string>
     <string name="hide_amarok_icon_dialog_title">Sembunyikan ikon Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">Setelah ikon disembunyikan, <b>masukkan ^1 di aplikasi Telepon</b> untuk membuka Amarok.\n\nBeberapa peluncur tidak langsung memperbarui daftar aplikasi. Jika ikon masih terlihat, mengetuknya mungkin akan membuka halaman Info aplikasi Amarok di pengaturan sistem. Biasanya, ikon yang tersisa akan hilang setelah ponsel dimulai ulang.</string>
     <string name="no_managed_apps">Ketuk ikon pensil untuk memilih aplikasi yang akan disembunyikan.</string>

@@ -345,15 +345,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">O Dhizuku não conseguiu conceder acesso aos pacotes (DELEGATION_PACKAGE_ACCESS). Tente ativar novamente o Dhizuku.</string>
     <string name="hide_from_recents">Ocultar das apps recentes</string>
     <string name="hide_from_recents_description">Não mostrar o Amarok na lista de apps recentes.</string>
-    <string name="dialer_test_title">Teste primeiro o código</string>
-    <string name="dialer_test_message">Alguns telemóveis bloqueiam este código. Antes de ocultar o ícone, confirme que consegue voltar a abrir o Amarok.</string>
-    <string name="dialer_test_close">Feche o Amarok e aguarde 10 segundos.</string>
-    <string name="dialer_test_enter">Introduza este código na app Telefone. Não é preciso fazer uma chamada.</string>
-    <string name="dialer_test_expected_result">O Amarok deve abrir automaticamente quando introduzir o último asterisco.</string>
-    <string name="dialer_test_hint">No teclado do telefone, os algarismos 262765 correspondem às letras de AMAROK.</string>
     <string name="close_amarok">Fechar o Amarok</string>
-    <string name="dialer_test_success_title">O código funcionou</string>
-    <string name="dialer_test_success_message">O ícone continua visível. Já pode ocultá-lo nas Definições sem repetir o teste.</string>
     <string name="hide_amarok_icon_dialog_title">Ocultar o ícone do Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">Depois de ocultar o ícone, <b>introduza ^1 na app Telefone</b> para abrir o Amarok.\n\nAlguns iniciadores não atualizam a lista de apps de imediato. Se o ícone continuar visível, tocar nele pode abrir a página de informações do Amarok nas definições do sistema. Normalmente, basta reiniciar o telemóvel para o ícone desaparecer.</string>
     <string name="no_managed_apps">Toque no lápis para escolher as apps a ocultar.</string>
