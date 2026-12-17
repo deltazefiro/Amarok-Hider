@@ -341,15 +341,7 @@
     <string name="enable_x_hide_summary">Uygulamaları gizlerken XHide\'ı kullan.</string>
     <string name="hide_from_recents">Son uygulamalarda gizle</string>
     <string name="hide_from_recents_description">Amarok\'u son uygulamalar listesinde gösterme.</string>
-    <string name="dialer_test_title">Önce kodu deneyin</string>
-    <string name="dialer_test_message">Bazı telefonlar bu kodu engeller. Simgeyi gizlemeden önce Amarok\'u yeniden açabildiğinizden emin olun.</string>
-    <string name="dialer_test_close">Amarok\'u kapatıp 10 saniye bekleyin.</string>
-    <string name="dialer_test_enter">Bu kodu Telefon uygulamasına girin. Arama yapmanıza gerek yok.</string>
-    <string name="dialer_test_expected_result">Son yıldız tuşuna bastığınızda Amarok otomatik olarak açılmalıdır.</string>
-    <string name="dialer_test_hint">Telefon tuş takımında 262765 rakamları AMAROK harflerine karşılık gelir.</string>
     <string name="close_amarok">Amarok\'u kapat</string>
-    <string name="dialer_test_success_title">Kod çalıştı</string>
-    <string name="dialer_test_success_message">Amarok\'un simgesi hâlâ görünüyor. Artık kodu tekrar denemeden simgeyi Ayarlar\'dan gizleyebilirsiniz.</string>
     <string name="hide_amarok_icon_dialog_title">Amarok\'un simgesi gizlensin mi?</string>
     <string name="hide_amarok_icon_dialog_message">Simgeyi gizledikten sonra Amarok\'u açmak için <b>Telefon uygulamasına ^1 kodunu girin</b>.\n\nBazı başlatıcılar uygulama listesini hemen yenilemez. Simge hâlâ görünüyorsa simgeye dokunduğunuzda sistem ayarlarında Amarok\'un Uygulama bilgileri sayfası açılabilir. Telefonunuzu yeniden başlattığınızda simge genellikle kaybolur.</string>
     <string name="no_managed_apps">Gizlenecek uygulamaları seçmek için kalem simgesine dokunun.</string>

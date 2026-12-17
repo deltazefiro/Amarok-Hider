@@ -142,11 +142,9 @@ constructor(
     )
   }
 
-  suspend fun isDialerVerified() = LauncherIconController.isDialerVerified(application)
-
   fun confirmHideIcon() {
     viewModelScope.launch {
-      if (!isDialerVerified()) return@launch
+      settingsRepo.setDisguise(false)
       settingsRepo.setHideAmarokIcon(true)
       LauncherIconController.setIconState(application, LauncherIconController.IconState.HIDDEN)
     }

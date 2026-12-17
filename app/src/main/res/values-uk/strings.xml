@@ -351,15 +351,7 @@
     <string name="xhide_pill_error">Помилка</string>
     <string name="xhide_pill_active">Активний</string>
     <string name="enable_x_hide_summary">Використовувати XHide для приховування застосунків.</string>
-    <string name="dialer_test_title">Спочатку перевірте код</string>
-    <string name="dialer_test_message">Деякі телефони блокують цей код. Перш ніж приховати значок, переконайтеся, що зможете знову відкрити Amarok.</string>
-    <string name="dialer_test_close">Закрийте Amarok і зачекайте 10 секунд.</string>
-    <string name="dialer_test_enter">Введіть цей код у застосунку «Телефон». Телефонувати не потрібно.</string>
-    <string name="dialer_test_expected_result">Коли ви введете останню зірочку, Amarok має відкритися автоматично.</string>
-    <string name="dialer_test_hint">Цифрам 262765 на клавіатурі телефона відповідають літери AMAROK.</string>
     <string name="close_amarok">Закрити Amarok</string>
-    <string name="dialer_test_success_title">Код спрацював</string>
-    <string name="dialer_test_success_message">Значок іще видно. Тепер його можна приховати в налаштуваннях без повторної перевірки.</string>
     <string name="no_managed_apps">Натисніть значок олівця, щоб вибрати застосунки для приховування.</string>
     <string name="no_managed_folders">Натисніть +, щоб вибрати папку для приховування.</string>
 </resources>

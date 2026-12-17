@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku ei voinut myöntää pakettien käyttöoikeutta (DELEGATION_PACKAGE_ACCESS). Yritä aktivoida Dhizuku uudelleen.</string>
     <string name="hide_from_recents">Piilota viimeksi käytetyistä sovelluksista</string>
     <string name="hide_from_recents_description">Älä näytä Amarokia viimeksi käytettyjen sovellusten luettelossa.</string>
-    <string name="dialer_test_title">Testaa koodi ensin</string>
-    <string name="dialer_test_message">Jotkin puhelimet estävät tämän koodin käytön. Varmista ennen kuvakkeen piilottamista, että saat Amarokin avattua uudelleen.</string>
-    <string name="dialer_test_close">Sulje Amarok ja odota 10 sekuntia.</string>
-    <string name="dialer_test_enter">Näppäile tämä koodi Puhelin-sovelluksessa. Sinun ei tarvitse soittaa.</string>
-    <string name="dialer_test_expected_result">Amarokin pitäisi avautua automaattisesti, kun näppäilet viimeisen tähden.</string>
-    <string name="dialer_test_hint">Numerot 262765 vastaavat puhelimen näppäimistöllä kirjaimia AMAROK.</string>
     <string name="close_amarok">Sulje Amarok</string>
-    <string name="dialer_test_success_title">Koodi toimi</string>
-    <string name="dialer_test_success_message">Kuvake on edelleen näkyvissä. Voit nyt piilottaa sen asetuksista testaamatta koodia uudelleen.</string>
     <string name="hide_amarok_icon_dialog_title">Piilotetaanko Amarokin kuvake?</string>
     <string name="hide_amarok_icon_dialog_message">Kun olet piilottanut kuvakkeen, avaa Amarok <b>näppäilemällä ^1 Puhelin-sovelluksessa</b>.\n\nJotkin aloitusnäyttösovellukset eivät päivitä sovellusluetteloa heti. Jos kuvake jää näkyviin, sen napauttaminen saattaa avata Amarokin sovellustiedot järjestelmäasetuksissa. Kuvake poistuu yleensä, kun käynnistät puhelimen uudelleen.</string>
     <string name="no_managed_apps">Valitse piilotettavat sovellukset napauttamalla kynäkuvaketta.</string>

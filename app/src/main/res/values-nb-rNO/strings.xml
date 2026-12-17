@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku kunne ikke gi pakketilgang (DELEGATION_PACKAGE_ACCESS). Prøv å aktivere Dhizuku på nytt.</string>
     <string name="hide_from_recents">Skjul fra Nylige apper</string>
     <string name="hide_from_recents_description">Hold Amarok utenfor listen over nylig brukte apper.</string>
-    <string name="dialer_test_title">Test koden først</string>
-    <string name="dialer_test_message">Noen telefoner blokkerer denne koden. Sjekk at du kan åpne Amarok igjen før du skjuler ikonet.</string>
-    <string name="dialer_test_close">Lukk Amarok og vent i 10 sekunder.</string>
-    <string name="dialer_test_enter">Tast inn denne koden i Telefon-appen. Du trenger ikke å ringe.</string>
-    <string name="dialer_test_expected_result">Amarok skal åpnes automatisk når du taster den siste stjernen.</string>
-    <string name="dialer_test_hint">På et telefontastatur tilsvarer sifrene 262765 bokstavene i AMAROK.</string>
     <string name="close_amarok">Lukk Amarok</string>
-    <string name="dialer_test_success_title">Koden virket</string>
-    <string name="dialer_test_success_message">Ikonet er fortsatt synlig. Du kan nå skjule det i Innstillinger uten å teste på nytt.</string>
     <string name="hide_amarok_icon_dialog_title">Vil du skjule Amarok-ikonet?</string>
     <string name="hide_amarok_icon_dialog_message">Når du har skjult ikonet, <b>taster du ^1 i Telefon-appen</b> for å åpne Amarok.\n\nNoen startskjermapper oppdaterer ikke applisten med en gang. Hvis ikonet fortsatt vises og du trykker på det, kan du komme til siden med appinformasjon for Amarok i systeminnstillingene. Ikonet forsvinner vanligvis når du starter telefonen på nytt.</string>
     <string name="no_managed_apps">Trykk på blyanten for å velge apper som skal skjules.</string>

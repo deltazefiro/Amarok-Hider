@@ -343,15 +343,7 @@
     <string name="xhide_pill_error">Σφάλμα</string>
     <string name="xhide_pill_active">Ενεργή</string>
     <string name="enable_x_hide_summary">Χρήση του XHide κατά την απόκρυψη εφαρμογών.</string>
-    <string name="dialer_test_title">Δοκιμάστε πρώτα τον κωδικό</string>
-    <string name="dialer_test_message">Ορισμένα τηλέφωνα μπλοκάρουν αυτόν τον κωδικό. Πριν κρύψετε το εικονίδιο, βεβαιωθείτε ότι μπορείτε να ανοίξετε ξανά το Amarok.</string>
-    <string name="dialer_test_close">Κλείστε το Amarok και περιμένετε 10 δευτερόλεπτα.</string>
-    <string name="dialer_test_enter">Πληκτρολογήστε αυτόν τον κωδικό στην εφαρμογή Τηλέφωνο. Δεν χρειάζεται να κάνετε κλήση.</string>
-    <string name="dialer_test_expected_result">Το Amarok θα πρέπει να ανοίξει αυτόματα μόλις πληκτρολογήσετε τον τελευταίο αστερίσκο.</string>
-    <string name="dialer_test_hint">Στο πληκτρολόγιο του τηλεφώνου, τα ψηφία 262765 αντιστοιχούν στα γράμματα AMAROK.</string>
     <string name="close_amarok">Κλείσιμο του Amarok</string>
-    <string name="dialer_test_success_title">Ο κωδικός λειτούργησε</string>
-    <string name="dialer_test_success_message">Το εικονίδιο παραμένει ορατό. Μπορείτε πλέον να το κρύψετε από τις Ρυθμίσεις χωρίς νέα δοκιμή.</string>
     <string name="no_managed_apps">Πατήστε το μολύβι για να επιλέξετε εφαρμογές για απόκρυψη.</string>
     <string name="no_managed_folders">Πατήστε + για να επιλέξετε έναν φάκελο για απόκρυψη.</string>
 </resources>

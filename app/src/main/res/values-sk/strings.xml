@@ -351,15 +351,7 @@
     <string name="xhide_pill_error">Chyba</string>
     <string name="xhide_pill_active">Aktívny</string>
     <string name="enable_x_hide_summary">Pri skrývaní aplikácií používať XHide.</string>
-    <string name="dialer_test_title">Najprv vyskúšajte kód</string>
-    <string name="dialer_test_message">Niektoré telefóny tento kód blokujú. Pred skrytím ikony si overte, či môžete Amarok znova otvoriť.</string>
-    <string name="dialer_test_close">Zavrite Amarok a počkajte 10 sekúnd.</string>
-    <string name="dialer_test_enter">V aplikácii Telefón zadajte tento kód. Nemusíte volať.</string>
-    <string name="dialer_test_expected_result">Po zadaní poslednej hviezdičky by sa mal Amarok automaticky otvoriť.</string>
-    <string name="dialer_test_hint">Čísliciam 262765 na klávesnici telefónu zodpovedajú písmená AMAROK.</string>
     <string name="close_amarok">Zavrieť Amarok</string>
-    <string name="dialer_test_success_title">Kód funguje</string>
-    <string name="dialer_test_success_message">Ikona je stále viditeľná. Teraz ju môžete skryť v nastaveniach bez opätovného skúšania kódu.</string>
     <string name="no_managed_apps">Klepnutím na ceruzku vyberte aplikácie, ktoré chcete skryť.</string>
     <string name="no_managed_folders">Klepnutím na + vyberte priečinok, ktorý chcete skryť.</string>
 </resources>

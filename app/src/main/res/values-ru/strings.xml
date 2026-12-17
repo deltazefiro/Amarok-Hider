@@ -349,15 +349,7 @@
     <string name="enable_x_hide_summary">Использовать XHide при скрытии приложений.</string>
     <string name="hide_from_recents">Скрыть из списка недавних</string>
     <string name="hide_from_recents_description">Не показывать Amarok в списке недавних приложений.</string>
-    <string name="dialer_test_title">Сначала проверьте код</string>
-    <string name="dialer_test_message">Некоторые телефоны блокируют этот код. Прежде чем скрыть значок, убедитесь, что сможете снова открыть Amarok.</string>
-    <string name="dialer_test_close">Закройте Amarok и подождите 10 секунд.</string>
-    <string name="dialer_test_enter">Введите этот код в приложении «Телефон». Звонить не нужно.</string>
-    <string name="dialer_test_expected_result">Когда вы введёте последнюю звёздочку, Amarok должен открыться автоматически.</string>
-    <string name="dialer_test_hint">На телефонной клавиатуре цифрам 262765 соответствуют буквы AMAROK.</string>
     <string name="close_amarok">Закрыть Amarok</string>
-    <string name="dialer_test_success_title">Код сработал</string>
-    <string name="dialer_test_success_message">Значок по-прежнему виден. Теперь его можно скрыть в настройках без повторной проверки.</string>
     <string name="hide_amarok_icon_dialog_title">Скрыть значок Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">Чтобы открыть Amarok после скрытия значка, <b>введите ^1 в приложении «Телефон»</b>.\n\nНекоторые лаунчеры обновляют список приложений не сразу. Если значок остался, при нажатии на него может открыться страница «О приложении» для Amarok в системных настройках. Обычно после перезагрузки телефона значок исчезает.</string>
     <string name="no_managed_apps">Нажмите на карандаш, чтобы выбрать приложения для скрытия.</string>

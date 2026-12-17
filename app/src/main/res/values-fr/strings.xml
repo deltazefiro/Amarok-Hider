@@ -347,15 +347,7 @@
     <string name="xhide_pill_error">Erreur</string>
     <string name="xhide_pill_active">Actif</string>
     <string name="enable_x_hide_summary">Utiliser XHide pour masquer les applis.</string>
-    <string name="dialer_test_title">Testez d’abord le code</string>
-    <string name="dialer_test_message">Certains téléphones bloquent ce code. Avant de masquer l’icône, vérifiez que vous pouvez rouvrir Amarok.</string>
-    <string name="dialer_test_close">Fermez Amarok et attendez 10 secondes.</string>
-    <string name="dialer_test_enter">Saisissez ce code dans l’application Téléphone. Inutile de lancer un appel.</string>
-    <string name="dialer_test_expected_result">Amarok devrait s’ouvrir automatiquement dès que vous saisissez le dernier astérisque.</string>
-    <string name="dialer_test_hint">Sur le clavier d’un téléphone, les chiffres 262765 correspondent aux lettres AMAROK.</string>
     <string name="close_amarok">Fermer Amarok</string>
-    <string name="dialer_test_success_title">Le code a fonctionné</string>
-    <string name="dialer_test_success_message">L’icône est toujours visible. Vous pouvez maintenant la masquer dans les paramètres sans refaire le test.</string>
     <string name="no_managed_apps">Appuyez sur le crayon pour choisir les applis à masquer.</string>
     <string name="no_managed_folders">Appuyez sur + pour choisir un dossier à masquer.</string>
 </resources>

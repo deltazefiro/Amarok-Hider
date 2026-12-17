@@ -337,15 +337,7 @@
     <string name="enable_x_hide_summary">アプリを非表示にするときに XHide を使用します。</string>
     <string name="hide_from_recents">最近使ったアプリに表示しない</string>
     <string name="hide_from_recents_description">最近使ったアプリの一覧に Amarok を表示しません。</string>
-    <string name="dialer_test_title">まずコードをテストしてください</string>
-    <string name="dialer_test_message">機種によってはこのコードがブロックされます。アイコンを非表示にする前に、Amarok をもう一度開けることを確認してください。</string>
-    <string name="dialer_test_close">Amarok を閉じて10秒待ちます。</string>
-    <string name="dialer_test_enter">電話アプリでこのコードを入力します。発信する必要はありません。</string>
-    <string name="dialer_test_expected_result">最後の「*」を入力すると、Amarok が自動的に開きます。</string>
-    <string name="dialer_test_hint">電話のキーパッドで「AMAROK」に対応する数字は「262765」です。</string>
     <string name="close_amarok">Amarok を閉じる</string>
-    <string name="dialer_test_success_title">コードで起動できました</string>
-    <string name="dialer_test_success_message">アイコンはまだ表示されています。これで、再テストせずに「設定」からアイコンを非表示にできます。</string>
     <string name="hide_amarok_icon_dialog_title">Amarok のアイコンを非表示にしますか？</string>
     <string name="hide_amarok_icon_dialog_message">アイコンを非表示にした後は、<b>電話アプリで ^1 と入力</b>すると Amarok が開きます。\n\nランチャーによっては、アプリ一覧がすぐに更新されません。残ったアイコンをタップすると、システム設定で Amarok の「アプリ情報」画面が開く場合があります。通常はスマートフォンを再起動するとアイコンが消えます。</string>
     <string name="no_managed_apps">鉛筆アイコンをタップして、非表示にするアプリを選択してください。</string>

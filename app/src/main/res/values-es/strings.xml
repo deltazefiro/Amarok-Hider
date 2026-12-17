@@ -347,15 +347,7 @@
     <string name="xhide_pill_error">Error</string>
     <string name="xhide_pill_active">Activo</string>
     <string name="enable_x_hide_summary">Usa XHide al ocultar apps.</string>
-    <string name="dialer_test_title">Prueba primero el código</string>
-    <string name="dialer_test_message">Algunos teléfonos bloquean este código. Antes de ocultar el icono, comprueba que puedes volver a abrir Amarok.</string>
-    <string name="dialer_test_close">Cierra Amarok y espera 10 segundos.</string>
-    <string name="dialer_test_enter">Introduce este código en la app Teléfono. No hace falta llamar.</string>
-    <string name="dialer_test_expected_result">Amarok debería abrirse automáticamente al marcar el último asterisco.</string>
-    <string name="dialer_test_hint">Los dígitos 262765 corresponden a las letras de AMAROK en el teclado del teléfono.</string>
     <string name="close_amarok">Cerrar Amarok</string>
-    <string name="dialer_test_success_title">El código ha funcionado</string>
-    <string name="dialer_test_success_message">El icono sigue visible. Ya puedes ocultarlo en Ajustes sin repetir la prueba.</string>
     <string name="no_managed_apps">Toca el lápiz para elegir las apps que quieres ocultar.</string>
     <string name="no_managed_folders">Toca + para elegir una carpeta que quieras ocultar.</string>
 </resources>

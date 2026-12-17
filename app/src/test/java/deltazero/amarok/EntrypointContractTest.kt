@@ -61,18 +61,6 @@ class EntrypointContractTest {
 
     assertEquals(MainActivity::class.java.name, startedIntent.component?.className)
     assertTrue(startedIntent.flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
-    assertTrue(DialerReceiver.consumeLaunch(startedIntent))
-  }
-
-  @Test
-  fun blockedDialerLaunchDoesNotVerifyAnOrdinaryReopen() {
-    val code =
-      Intent("android.provider.Telephony.SECRET_CODE", Uri.parse("android_secret_code://262765"))
-    DialerReceiver().onReceive(context, code)
-    val blockedIntent = shadowOf(context as Application).nextStartedActivity
-
-    assertFalse(DialerReceiver.consumeLaunch(Intent(context, MainActivity::class.java)))
-    assertFalse(DialerReceiver.consumeLaunch(blockedIntent))
   }
 
   @Test

@@ -341,15 +341,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">A Dhizuku nem tudott hozzáférést adni a csomagokhoz (DELEGATION_PACKAGE_ACCESS). Próbáld meg újra aktiválni a Dhizukut.</string>
     <string name="hide_from_recents">Elrejtés a Legutóbbiak nézetben</string>
     <string name="hide_from_recents_description">Az Amarok ne jelenjen meg a legutóbbi alkalmazások listáján.</string>
-    <string name="dialer_test_title">Előbb próbáld ki a kódot</string>
-    <string name="dialer_test_message">Egyes telefonok letiltják ezt a kódot. Az ikon elrejtése előtt győződj meg róla, hogy újra meg tudod nyitni az Amarokot.</string>
-    <string name="dialer_test_close">Zárd be az Amarokot, és várj 10 másodpercet.</string>
-    <string name="dialer_test_enter">Írd be ezt a kódot a Telefon alkalmazásban. Nem kell hívást indítanod.</string>
-    <string name="dialer_test_expected_result">Az utolsó csillag beírásakor az Amaroknak automatikusan meg kell nyílnia.</string>
-    <string name="dialer_test_hint">A telefon billentyűzetén a 262765 számsor az AMAROK betűinek felel meg.</string>
     <string name="close_amarok">Az Amarok bezárása</string>
-    <string name="dialer_test_success_title">A kód működött</string>
-    <string name="dialer_test_success_message">Az ikon még látható. Most már újabb próba nélkül elrejtheted a Beállításokban.</string>
     <string name="hide_amarok_icon_dialog_title">Elrejted az Amarok ikonját?</string>
     <string name="hide_amarok_icon_dialog_message">Az ikon elrejtése után az Amarok megnyitásához <b>írd be ezt a kódot a Telefon alkalmazásban: ^1</b>\n\nEgyes alkalmazásindítók nem frissítik azonnal az alkalmazáslistát. Ha az ikon látható marad, előfordulhat, hogy rákoppintva az Amarok „Alkalmazásinformációk” oldala nyílik meg a rendszerbeállításokban. A telefon újraindításakor az ikon általában eltűnik.</string>
     <string name="no_managed_apps">Az elrejtendő alkalmazások kiválasztásához koppints a ceruzára.</string>

@@ -349,15 +349,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Službě Dhizuku se nepodařilo udělit přístup k balíčkům (DELEGATION_PACKAGE_ACCESS). Zkuste Dhizuku znovu aktivovat.</string>
     <string name="hide_from_recents">Skrýt v nedávných aplikacích</string>
     <string name="hide_from_recents_description">Nezobrazovat Amarok v seznamu nedávných aplikací.</string>
-    <string name="dialer_test_title">Nejprve vyzkoušejte kód</string>
-    <string name="dialer_test_message">Některé telefony tento kód blokují. Než skryjete ikonu, ověřte, že se vám podaří Amarok znovu otevřít.</string>
-    <string name="dialer_test_close">Zavřete Amarok a počkejte 10 sekund.</string>
-    <string name="dialer_test_enter">Zadejte tento kód v aplikaci Telefon. Není třeba volat.</string>
-    <string name="dialer_test_expected_result">Po zadání poslední hvězdičky by se měl Amarok automaticky otevřít.</string>
-    <string name="dialer_test_hint">Číslice 262765 odpovídají na klávesnici telefonu písmenům AMAROK.</string>
     <string name="close_amarok">Zavřít Amarok</string>
-    <string name="dialer_test_success_title">Kód funguje</string>
-    <string name="dialer_test_success_message">Ikona je stále viditelná. Teď ji můžete v nastavení skrýt bez dalšího testování.</string>
     <string name="hide_amarok_icon_dialog_title">Skrýt ikonu aplikace Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">Po skrytí ikony otevřete Amarok <b>zadáním kódu ^1 v aplikaci Telefon</b>.\n\nNěkteré spouštěče neaktualizují seznam aplikací hned. Pokud ikona zůstane viditelná, klepnutím na ni se mohou otevřít informace o aplikaci Amarok v nastavení systému. Po restartování telefonu ikona obvykle zmizí.</string>
     <string name="no_managed_apps">Klepnutím na ikonu tužky vyberte aplikace ke skrytí.</string>

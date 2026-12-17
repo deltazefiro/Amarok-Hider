@@ -337,15 +337,7 @@
     <string name="dhizuku_failed_to_set_delegated_scopes">Dhizuku 無法授予套件存取權限（DELEGATION_PACKAGE_ACCESS）。請嘗試重新啟用 Dhizuku。</string>
     <string name="hide_from_recents">從「最近使用的應用程式」中隱藏</string>
     <string name="hide_from_recents_description">不在最近使用的應用程式清單中顯示 Amarok。</string>
-    <string name="dialer_test_title">請先測試撥號代碼</string>
-    <string name="dialer_test_message">部分手機會封鎖這組代碼。隱藏圖示前，請確認您能重新開啟 Amarok。</string>
-    <string name="dialer_test_close">關閉 Amarok 並等待 10 秒。</string>
-    <string name="dialer_test_enter">在「電話」應用程式中輸入這組代碼，無須撥出。</string>
-    <string name="dialer_test_expected_result">輸入最後一個星號時，Amarok 應會自動開啟。</string>
-    <string name="dialer_test_hint">在電話鍵盤上，數字 262765 對應的字母是 AMAROK。</string>
     <string name="close_amarok">關閉 Amarok</string>
-    <string name="dialer_test_success_title">撥號代碼測試成功</string>
-    <string name="dialer_test_success_message">Amarok 圖示仍然可見。現在可以在「設定」中隱藏圖示，無須再次測試。</string>
     <string name="hide_amarok_icon_dialog_title">要隱藏 Amarok 圖示嗎？</string>
     <string name="hide_amarok_icon_dialog_message">隱藏圖示後，<b>在「電話」應用程式中輸入 ^1</b> 即可開啟 Amarok。\n\n部分啟動器不會立即重新整理應用程式清單。如果圖示仍然可見，輕觸圖示可能會開啟系統設定中的 Amarok「應用程式資訊」頁面。重新啟動手機通常就能讓圖示消失。</string>
     <string name="no_managed_apps">輕觸鉛筆圖示，選擇要隱藏的應用程式。</string>
