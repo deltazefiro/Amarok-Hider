@@ -67,8 +67,8 @@
     <string name="search">搜尋</string>
     <string name="notification_channel_name">快速隱藏</string>
     <string name="quick_hide">快速隱藏</string>
-    <string name="notification">快速隱藏服務</string>
-    <string name="quick_hide_notification_description">這項服務必須顯示通知才能持續執行。輕觸通知即可隱藏所有項目。</string>
+    <string name="notification">快速隱藏</string>
+    <string name="quick_hide_notification_description">顯示一個懸浮按鈕，點按即可隱藏所有項目，需要懸浮窗權限。</string>
     <string name="notification_permission_request_title">允許傳送通知嗎？</string>
     <string name="notification_permission_request_message">Amarok 需要通知權限才能顯示快速隱藏通知。</string>
     <string name="notification_permission_denied">快速隱藏功能需要通知權限。</string>

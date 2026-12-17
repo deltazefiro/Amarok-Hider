@@ -12,7 +12,6 @@ import deltazero.amarok.utils.UpdateUtil
 fun SettingsScreen(
   onSetPassword: (callback: (String?) -> Unit) -> Unit,
   onRequestHideIcon: () -> Unit,
-  onRequestNotificationPermission: (onGranted: () -> Unit, onDenied: () -> Unit) -> Unit,
   onRequestSystemAlertPermission: (onGranted: () -> Unit, onDenied: () -> Unit) -> Unit,
   viewModel: SettingsViewModel = hiltViewModel(),
 ) {
@@ -50,7 +49,6 @@ fun SettingsScreen(
       ),
     quickHideActions =
       QuickHideActions(
-        requestNotificationPermission = onRequestNotificationPermission,
         setQuickHideService = viewModel::setQuickHideService,
         requestSystemAlertPermission = onRequestSystemAlertPermission,
         setPanicButton = viewModel::setPanicButton,

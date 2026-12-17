@@ -1,17 +1,10 @@
 package deltazero.amarok
 
-import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Intent
-import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
 import android.graphics.PorterDuff
-import android.os.Build
 import android.util.Log
 import android.view.Gravity
 import android.widget.ImageView
-import androidx.core.app.NotificationCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.hjq.permissions.Permission
@@ -23,19 +16,21 @@ import deltazero.amarok.core.Hider
 import deltazero.amarok.core.QuickHideController
 import deltazero.amarok.core.QuickHideController.PanicButtonState
 import deltazero.amarok.core.SettingsRepository
-import deltazero.amarok.receivers.ActionReceiver
-import deltazero.amarok.receivers.LocalActionReceiver
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 /**
- * Foreground host for the floating panic button.
+ * Host for the floating panic button.
  *
  * This service is intentionally dumb: [QuickHideController] decides when it should exist, and the
  * service merely renders the controller's [QuickHideController.panicButtonState] onto a single,
  * reused overlay. The overlay is created exactly once in [onCreate] and torn down in [onDestroy],
  * so rapid start/stop cycles can never orphan a window.
+ *
+ * It runs as a regular (non-foreground) service, so it does not need the notification permission
+ * and does not show a persistent notification. The only permission it needs is the overlay
+ * (SYSTEM_ALERT_WINDOW) permission for the floating button.
  */
 @AndroidEntryPoint
 class QuickHideService : LifecycleService() {
@@ -45,21 +40,9 @@ class QuickHideService : LifecycleService() {
 
   private lateinit var panicButton: EasyWindow<*>
   private lateinit var ivPanicButton: ImageView
-  private lateinit var hidePendingIntent: PendingIntent
 
   override fun onCreate() {
     super.onCreate()
-
-    val channel =
-      NotificationChannel(
-        CHANNEL_ID,
-        getString(R.string.notification_channel_name),
-        NotificationManager.IMPORTANCE_DEFAULT,
-      )
-    getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
-
-    hidePendingIntent = LocalActionReceiver.pendingIntent(this, ActionReceiver.ACTION_HIDE)
-
     createPanicButton()
     quickHideController.onServiceCreated()
     observePanicButtonState()
@@ -67,22 +50,6 @@ class QuickHideService : LifecycleService() {
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     super.onStartCommand(intent, flags, startId)
-
-    val notification: Notification =
-      NotificationCompat.Builder(this, CHANNEL_ID)
-        .setContentTitle(getText(R.string.quick_hide_notification_title))
-        .setContentText(getText(R.string.quick_hide_notification_content))
-        .setSmallIcon(R.drawable.ic_paw)
-        .setContentIntent(hidePendingIntent)
-        .setOngoing(true)
-        .build()
-
-    if (Build.VERSION.SDK_INT >= 34) {
-      startForeground(NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-    } else {
-      startForeground(NOTIFICATION_ID, notification)
-    }
-
     Log.i(TAG, "Service start.")
     return START_STICKY
   }
@@ -166,7 +133,5 @@ class QuickHideService : LifecycleService() {
 
   private companion object {
     private const val TAG = "QuickHideService"
-    private const val CHANNEL_ID = "QUICK_HIDE_CHANNEL"
-    private const val NOTIFICATION_ID = 1
   }
 }

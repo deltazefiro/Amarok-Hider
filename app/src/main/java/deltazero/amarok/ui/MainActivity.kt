@@ -121,20 +121,6 @@ class MainActivity : AmarokActivity() {
                     .show(supportFragmentManager, null)
                 },
                 onRequestHideIcon = ::requestHideIcon,
-                onRequestNotificationPermission = { onGranted, onDenied ->
-                  PermissionUtil.requestNotificationPermission(
-                    this@MainActivity,
-                    object : OnPermissionCallback {
-                      override fun onGranted(permissions: MutableList<String>, all: Boolean) {
-                        onGranted()
-                      }
-
-                      override fun onDenied(permissions: MutableList<String>, never: Boolean) {
-                        onDenied()
-                      }
-                    },
-                  )
-                },
                 onRequestSystemAlertPermission = { onGranted, onDenied ->
                   PermissionUtil.requestSystemAlertPermission(
                     this@MainActivity,

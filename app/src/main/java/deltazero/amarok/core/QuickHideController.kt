@@ -6,8 +6,6 @@ import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
-import com.hjq.permissions.Permission
-import com.hjq.permissions.XXPermissions
 import dagger.hilt.android.qualifiers.ApplicationContext
 import deltazero.amarok.QuickHideService
 import javax.inject.Inject
@@ -147,15 +145,11 @@ constructor(
   }
 
   private fun doStart() {
-    if (!XXPermissions.isGranted(appContext, Permission.NOTIFICATION_SERVICE)) {
-      Log.w(TAG, "Notification permission denied. Not starting QuickHideService.")
-      return
-    }
     startPending = true
     try {
-      appContext.startForegroundService(Intent(appContext, QuickHideService::class.java))
+      appContext.startService(Intent(appContext, QuickHideService::class.java))
     } catch (e: Exception) {
-      // e.g. ForegroundServiceStartNotAllowedException when triggered from the background.
+      // e.g. IllegalStateException when triggered from the background on Android 8+.
       startPending = false
       Log.w(TAG, "Failed to start QuickHideService.", e)
     }

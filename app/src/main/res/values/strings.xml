@@ -160,8 +160,8 @@
     <string name="search">Search</string>
     <string name="notification_channel_name">Quick hide</string>
     <string name="quick_hide">Quick hide</string>
-    <string name="notification">Quick hide service</string>
-    <string name="quick_hide_notification_description">The service needs to show a notification to keep running. Tap it to hide all items.</string>
+    <string name="notification">Quick hide</string>
+    <string name="quick_hide_notification_description">Show a floating button that hides all items with one tap. Requires overlay permission.</string>
     <string name="notification_permission_request_title">Allow notifications?</string>
     <string name="notification_permission_request_message">Amarok needs permission to show the quick hide notification.</string>
     <string name="notification_permission_denied">Quick hide needs notification permission.</string>
