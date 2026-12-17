@@ -86,7 +86,7 @@ import java.time.temporal.WeekFields
 
 /** A single item shown in a stat card's preview row. */
 sealed interface PreviewItem {
-  data class App(val packageName: String, val label: String) : PreviewItem
+  data class App(val packageName: String, val label: String, val userId: Int = 0) : PreviewItem
 
   /** A hidden folder, shown by its [name] (basename). */
   data class Folder(val name: String) : PreviewItem
@@ -427,7 +427,11 @@ private val avatarColors = listOf(AmarokYellow, Color(0xFF89C4F4), AmarokPurpleL
 @Composable
 private fun AvatarChip(app: PreviewItem.App, index: Int) {
   val shape = RoundedCornerShape(8.dp)
-  PackageAppIcon(app.packageName, modifier = Modifier.size(28.dp).clip(shape)) {
+  PackageAppIcon(
+      app.packageName,
+      userId = app.userId,
+      modifier = Modifier.size(28.dp).clip(shape),
+    ) {
     Surface(
       shape = shape,
       color = avatarColors[index % avatarColors.size].copy(alpha = 0.7f),

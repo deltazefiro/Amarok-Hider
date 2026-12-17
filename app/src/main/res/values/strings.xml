@@ -364,4 +364,7 @@
     <string name="hide_amarok_icon_dialog_message">After hiding the icon, <b>enter ^1 in the Phone app</b> to open Amarok.\n\nSome launchers don’t refresh their app list right away. If the icon stays visible, tapping it may open Amarok’s App info page in system settings. Restarting your phone usually removes the leftover icon.</string>
     <string name="no_managed_apps">Tap the pencil to choose apps to hide.</string>
     <string name="no_managed_folders">Tap + to choose a folder to hide.</string>
+    <string name="clone_badge">clone</string>
+    <string name="clone_not_supported">Clone apps can only be hidden with Root or Shizuku.</string>
+    <string name="clone_launch_failed">Could not open the clone app.</string>
 </resources>

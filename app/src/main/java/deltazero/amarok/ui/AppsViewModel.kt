@@ -35,7 +35,7 @@ constructor(
   val managedApps: StateFlow<List<AppInfo>?> =
     combine(packages, hiderStateRepo.managedApps) { snapshot, managed ->
         if (snapshot == null) return@combine null
-        val matches = snapshot.apps.filter { it.packageName() in managed }
+        val matches = snapshot.apps.filter { it.key in managed }
         // Show placeholders rather than an empty grid while resolving a new selection.
         if (matches.isEmpty() && !snapshot.managed.containsAll(managed)) null else matches
       }
@@ -50,11 +50,11 @@ constructor(
     }
   }
 
-  fun hideApp(pkgName: String) {
-    Hider.processApps(context, setOf(pkgName), Hider.Action.HIDE)
+  fun hideApp(key: String) {
+    Hider.processApps(context, setOf(key), Hider.Action.HIDE)
   }
 
-  fun unhideApp(pkgName: String) {
-    Hider.processApps(context, setOf(pkgName), Hider.Action.UNHIDE)
+  fun unhideApp(key: String) {
+    Hider.processApps(context, setOf(key), Hider.Action.UNHIDE)
   }
 }

@@ -4,11 +4,11 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.IBinder
-import android.system.Os
 import android.util.Log
 import deltazero.amarok.BuildConfig
 import deltazero.amarok.R
 import deltazero.amarok.core.ActivationResult
+import deltazero.amarok.core.AppKey
 import deltazero.amarok.core.Hider
 import java.lang.reflect.Method
 import kotlin.coroutines.coroutineContext
@@ -85,18 +85,26 @@ class ShizukuAppHider(private val context: Context, private val options: AppHide
       return
     }
 
+    // Clone-profile items (dual apps / work profile) only support enable/disable: `hide` needs a
+    // management-user scope that Shizuku's shell identity does not have on every ROM.
+    val primary =
+      pkgNames.filterTo(mutableSetOf()) { AppKey.parse(it).userId == AppKey.PRIMARY_USER_ID }
+    val clones =
+      pkgNames.filterTo(mutableSetOf()) { AppKey.parse(it).userId != AppKey.PRIMARY_USER_ID }
+
     when (action) {
       Hider.Action.HIDE -> {
         setAppDisabled(true, pkgNames)
         if (!options.disableOnly) {
-          setAppHidden(true, pkgNames)
+          setAppHidden(true, primary)
         }
       }
       Hider.Action.UNHIDE -> {
         setAppDisabled(false, pkgNames)
-        setAppHidden(false, pkgNames)
+        setAppHidden(false, primary)
       }
     }
+    Log.d("ShizukuHider", "Processed ${primary.size} primary and ${clones.size} clone apps.")
   }
 
   @SuppressLint("PrivateApi")
@@ -127,19 +135,20 @@ class ShizukuAppHider(private val context: Context, private val options: AppHide
       return
     }
 
-    for (p in pkgNames) {
+    for (raw in pkgNames) {
       coroutineContext.ensureActive()
+      val key = AppKey.parse(raw)
       try {
         mSetApplicationEnabledSetting.invoke(
           iPmInstance,
-          p,
+          key.packageName,
           if (disabled) PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER
           else PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
           0,
-          Os.getuid() / 100000,
+          key.userId,
           BuildConfig.APPLICATION_ID,
         )
-        Log.i("ShizukuHider", "Set app disabled=$disabled: $p")
+        Log.i("ShizukuHider", "Set app disabled=$disabled: $key")
       } catch (e: Exception) {
         Log.w("ShizukuHider", e.toString())
       }
@@ -172,11 +181,12 @@ class ShizukuAppHider(private val context: Context, private val options: AppHide
       return
     }
 
-    for (p in pkgNames) {
+    for (raw in pkgNames) {
       coroutineContext.ensureActive()
+      val key = AppKey.parse(raw)
       try {
-        mSetApplicationHiddenSettingAsUser.invoke(iPmInstance, p, hidden, Os.getuid() / 100000)
-        Log.i("ShizukuHider", "Set app hidden=$hidden: $p")
+        mSetApplicationHiddenSettingAsUser.invoke(iPmInstance, key.packageName, hidden, key.userId)
+        Log.i("ShizukuHider", "Set app hidden=$hidden: $key")
       } catch (e: Exception) {
         Log.w("ShizukuHider", e.toString())
       }

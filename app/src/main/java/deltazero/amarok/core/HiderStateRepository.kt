@@ -45,11 +45,16 @@ class HiderStateRepository @Inject constructor(@ApplicationContext context: Cont
   // Hider reads all four values synchronously when deciding how to handle a cold-start toggle.
   suspend fun load() {
     val prefs = dataStore.data.stateIn(scope)
-    managedApps = prefs.map { it[Keys.MANAGED_APPS].orEmpty() }.stateIn(scope)
+    // App keys are stored as "<userId>:<pkg>"; legacy bare package names are user 0 entries.
+    fun canonical(apps: Set<String>) = apps.mapTo(mutableSetOf(), ::canonicalAppKey)
+    managedApps = prefs.map { canonical(it[Keys.MANAGED_APPS].orEmpty()) }.stateIn(scope)
     managedFolders = prefs.map { it[Keys.MANAGED_FOLDERS].orEmpty() }.stateIn(scope)
     hiddenApps =
       prefs
-        .map { it[Keys.HIDDEN_APPS].orEmpty().intersect(it[Keys.MANAGED_APPS].orEmpty()) }
+        .map {
+          canonical(it[Keys.HIDDEN_APPS].orEmpty())
+            .intersect(canonical(it[Keys.MANAGED_APPS].orEmpty()))
+        }
         .stateIn(scope)
     hiddenFolders =
       prefs
@@ -59,15 +64,20 @@ class HiderStateRepository @Inject constructor(@ApplicationContext context: Cont
 
   // Setters
 
+  /** Managed app keys are `AppKey` strings (`"<userId>:<pkg>"`). */
   suspend fun setManagedApps(apps: Set<String>) =
     dataStore.edit {
-      it[Keys.MANAGED_APPS] = apps
-      it[Keys.HIDDEN_APPS] = (it[Keys.HIDDEN_APPS] ?: emptySet()).intersect(apps)
+      val keys = apps.mapTo(mutableSetOf(), ::canonicalAppKey)
+      it[Keys.MANAGED_APPS] = keys
+      it[Keys.HIDDEN_APPS] =
+        (it[Keys.HIDDEN_APPS] ?: emptySet())
+          .mapTo(mutableSetOf(), ::canonicalAppKey)
+          .intersect(keys)
     }
 
-  suspend fun addManagedApp(pkgName: String) =
+  suspend fun addManagedApp(key: String) =
     dataStore.edit { prefs ->
-      prefs[Keys.MANAGED_APPS] = (prefs[Keys.MANAGED_APPS] ?: emptySet()) + pkgName
+      prefs[Keys.MANAGED_APPS] = (prefs[Keys.MANAGED_APPS] ?: emptySet()) + AppKey.canonicalize(key)
     }
 
   internal suspend fun removeManagedApp(pkgName: String) =
@@ -106,7 +116,12 @@ class HiderStateRepository @Inject constructor(@ApplicationContext context: Cont
   // Hidden-state writes must only be performed by Hider after the corresponding hide/unhide
   // side effect succeeds. UI and other callers should change managed items, not hidden state.
   suspend fun setHiddenApps(apps: Set<String>) =
-    dataStore.edit { it[Keys.HIDDEN_APPS] = apps.intersect(it[Keys.MANAGED_APPS] ?: emptySet()) }
+    dataStore.edit {
+      val keys = apps.mapTo(mutableSetOf(), ::canonicalAppKey)
+      val managed =
+        (it[Keys.MANAGED_APPS] ?: emptySet()).mapTo(mutableSetOf(), ::canonicalAppKey)
+      it[Keys.HIDDEN_APPS] = keys.intersect(managed)
+    }
 
   suspend fun setHiddenFolders(folders: Set<String>) =
     dataStore.edit {
@@ -115,15 +130,23 @@ class HiderStateRepository @Inject constructor(@ApplicationContext context: Cont
 
   suspend fun addManagedApps(apps: Set<String>) {
     if (apps.isEmpty()) return
-    dataStore.edit { it[Keys.MANAGED_APPS] = (it[Keys.MANAGED_APPS] ?: emptySet()) + apps }
+    val keys = apps.map(::canonicalAppKey).toSet()
+    dataStore.edit {
+      it[Keys.MANAGED_APPS] =
+        (it[Keys.MANAGED_APPS] ?: emptySet()).mapTo(mutableSetOf(), ::canonicalAppKey) + keys
+    }
   }
 
   suspend fun removeManagedApps(apps: Set<String>) {
     if (apps.isEmpty()) return
+    val keys = apps.map(::canonicalAppKey).toSet()
     dataStore.edit {
-      val managed = (it[Keys.MANAGED_APPS] ?: emptySet()) - apps
+      val managed = (it[Keys.MANAGED_APPS] ?: emptySet()).mapTo(mutableSetOf(), ::canonicalAppKey) - keys
       it[Keys.MANAGED_APPS] = managed
-      it[Keys.HIDDEN_APPS] = (it[Keys.HIDDEN_APPS] ?: emptySet()).intersect(managed)
+      it[Keys.HIDDEN_APPS] =
+        (it[Keys.HIDDEN_APPS] ?: emptySet())
+          .mapTo(mutableSetOf(), ::canonicalAppKey)
+          .intersect(managed)
     }
   }
 
@@ -172,18 +195,24 @@ class HiderStateRepository @Inject constructor(@ApplicationContext context: Cont
     val hiddenKey = if (target == Target.APP) Keys.HIDDEN_APPS else Keys.HIDDEN_FOLDERS
     var changed = 0
     dataStore.edit { prefs ->
-      val managed = prefs[managedKey].orEmpty()
-      val before = prefs[hiddenKey].orEmpty().intersect(managed)
+      val managed =
+        if (target == Target.APP) prefs[managedKey].orEmpty().mapTo(mutableSetOf(), ::canonicalAppKey)
+        else prefs[managedKey].orEmpty()
+      val before =
+        (prefs[hiddenKey].orEmpty().mapTo(mutableSetOf(), ::canonicalAppKey)).intersect(managed)
       val after =
         when (action) {
-          Hider.Action.HIDE -> before + keys.intersect(managed)
-          Hider.Action.UNHIDE -> before - keys
+          Hider.Action.HIDE ->
+            before + keys.map(::canonicalAppKey).filterTo(mutableSetOf()) { it in managed }
+          Hider.Action.UNHIDE -> before - keys.map(::canonicalAppKey).toSet()
         }
       prefs[hiddenKey] = after
       changed = kotlin.math.abs(after.size - before.size)
     }
     return changed
   }
+
+  private fun canonicalAppKey(value: String) = AppKey.canonicalize(value)
 
   // Preference keys
 
