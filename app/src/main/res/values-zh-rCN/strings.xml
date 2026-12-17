@@ -52,7 +52,7 @@
     <string name="update_channel">更新通道</string>
     <string name="update_channel_release">稳定版</string>
     <string name="update_channel_beta">Beta 测试版</string>
-    <string name="update_available_title">发现更新</string>
+    <string name="update_available_title">有更新</string>
     <string name="update_available_message">Amarok %s 现已发布。</string>
     <string name="view_on_github">在 GitHub 上查看</string>
     <string name="checking_update">正在检查更新…</string>
@@ -80,7 +80,7 @@
     <string name="obfuscate_file_header">混淆文件名与文件头</string>
     <string name="obfuscate_file_header_description">同时更改每个文件的前几个字节，使大多数应用无法识别文件。文本仍可能可读。</string>
     <string name="filename_only">仅混淆文件名</string>
-    <string name="filename_and_header">混淆文件名与文件头</string>
+    <string name="filename_and_header">名称与文件头</string>
     <string name="obfuscate_text_file">包含文本文件</string>
     <string name="obfuscate_text_file_enhanced">按文件类型识别文本</string>
     <string name="obfuscate_text_file_description">同时根据扩展名识别不超过 30 MB 的文本文件，并混淆其内容。</string>
@@ -221,7 +221,7 @@
     <string name="appearance">外观</string>
     <string name="auto_hide">自动隐藏</string>
     <string name="auto_hide_description">关闭屏幕后自动隐藏。</string>
-    <string name="auto_hide_delay">自动隐藏延迟</string>
+    <string name="auto_hide_delay">等待多久后隐藏</string>
     <string name="auto_hide_delay_description">息屏多少分钟后自动隐藏。</string>
     <string name="automation">自动化</string>
     <string name="intent_api">Intent API</string>
@@ -326,7 +326,7 @@
     <string name="nothing_to_hide_toast">尚未选择应用或文件夹</string>
     <string name="dashboard_error">错误</string>
     <string name="obfuscation_options">混淆程度</string>
-    <string name="lock_when">锁定 Amarok</string>
+    <string name="lock_when">何时锁定 Amarok</string>
     <string name="lock_when_app_background">离开 Amarok 时</string>
     <string name="lock_when_screen_off">屏幕关闭时</string>
     <string name="lock_when_reopen">启动 Amarok 时</string>

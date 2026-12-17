@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="dhizuku_not_init">Amarok sa nemôže pripojiť k službe Dhizuku. Skontrolujte, či je nainštalovaná a aktívna.</string>
     <string name="unhidden_toast">Odkryté</string>
     <string name="performing_force_unhide">Prebieha pokus o odkrytie všetkých položiek…</string>
-    <string name="debug_info_description">Zobrazí informácie, ktoré pomáhajú pri odstraňovaní problémov.</string>
+    <string name="debug_info_description">Zobraziť podrobnosti na riešenie problémov.</string>
     <string name="app_name_calendar">Kalendár</string>
     <string name="about_description">Ďalšie informácie o aplikácii Amarok.</string>
     <string name="hidden_toast">Skryté</string>
@@ -12,20 +12,20 @@
     <string name="quick_hide_notification_title">Rýchle skrývanie</string>
     <string name="apphider_shizuku">Shizuku</string>
     <string name="notification_permission_request_title">Povoliť oznámenia?</string>
-    <string name="update_ava">K dispozícii je nová verzia</string>
+    <string name="update_ava">Je dostupná aktualizácia</string>
     <string name="no_apphider">V nastaveniach vyberte spôsob skrývania aplikácií.</string>
     <string name="not_local_storage">Vyberte priečinok v tomto zariadení.</string>
     <string name="filter">Filter</string>
     <string name="notification_permission_denied">Rýchle skrývanie vyžaduje povolenie na zobrazovanie oznámení.</string>
     <string name="add_hide_files">Pridať priečinok</string>
     <string name="manually_set_path">Zadať cestu k priečinku</string>
-    <string name="folder_selector_hints">Vyberte priečinok v tomto zariadení a klepnite na „Použiť tento priečinok“.</string>
+    <string name="folder_selector_hints">Vyberte priečinok v tomto zariadení a potom ťuknite na „Použiť tento priečinok“.</string>
     <string name="biometric_auth_description">Namiesto hesla do aplikácie Amarok používať biometrické overenie v zariadení.</string>
     <string name="visible_status">Viditeľné</string>
     <string name="path_duplicated_description">%1$s už obsahuje %2$s.</string>
     <string name="shizuku_hidden_api_error">Amaroku sa nepodarilo získať prístup k správcovi balíkov systému Android (IPackageManager).</string>
     <string name="dynamic_color_description">Použiť farby z tapety.</string>
-    <string name="warning">VAROVANIE</string>
+    <string name="warning">Varovanie</string>
     <string name="password">Heslo</string>
     <string name="show_password">Zobraziť heslo</string>
     <string name="hide_password">Skryť heslo</string>
@@ -49,7 +49,7 @@
     <string name="shizuku_service_not_running">Spustite Shizuku a skúste to znova.</string>
     <string name="panic_button_description">Zobrazí tlačidlo nad inými aplikáciami. Klepnutím naň skryjete všetky položky.</string>
     <string name="disguise">Maskovanie za kalendár</string>
-    <string name="quick_hide">Rýchle skrývanie</string>
+    <string name="quick_hide">Rýchle skrytie</string>
     <string name="apphider_none">Vypnuté</string>
     <string name="learn_more">Návod na nastavenie</string>
     <string name="failed_to_open_doc_tree">Nepodarilo sa otvoriť výber priečinka.</string>
@@ -89,7 +89,7 @@
     <string name="apphider_none_description">Ak chcete skrývať aplikácie, vyberte spôsob skrývania.</string>
     <string name="filehider_none">Vypnuté</string>
     <string name="about">O aplikácii</string>
-    <string name="spotlight_do_not_show_again">NEZOBRAZOVAŤ ZNOVA</string>
+    <string name="spotlight_do_not_show_again">Už nezobrazovať</string>
     <string name="welcome_msg">Amarok je bezplatná aplikácia s otvoreným zdrojovým kódom, ktorá skrýva aplikácie a súbory vo vašom zariadení.\n\n<b>Amarok vaše súbory nešifruje.</b> Nespoliehajte sa naň pri ochrane dôverných súborov ani aplikácií.\n\nAmarok sa poskytuje bez akejkoľvek záruky. Za akúkoľvek stratu alebo škodu spôsobenú jeho používaním zodpovedáte vy.</string>
     <string name="storage_permission_request_title">Povoliť prístup ku všetkým súborom?</string>
     <string name="shizuku_permission_denied">Povoľte aplikácii Amarok používať Shizuku.</string>
@@ -99,7 +99,7 @@
     <string name="notification_channel_name">Rýchle skrývanie</string>
     <string name="welcome_title">Vitajte v aplikácii Amarok</string>
     <string name="shizuku_not_working">Amarok sa nemôže pripojiť k službe Shizuku ani Sui. Skontrolujte, či je aspoň jedna z nich nainštalovaná a spustená.</string>
-    <string name="unhide">Odkryť</string>
+    <string name="unhide">Zobraziť</string>
     <string name="hide">Skryť</string>
     <string name="workmode">Spôsoby skrývania</string>
     <string name="chmod_samsung_warning">Niektoré zariadenia Samsung sa po použití metódy Chmod nespustili. Túto metódu používajte na vlastné riziko. Podrobnosti nájdete v hlásení č. 105 na GitHube.</string>
@@ -110,7 +110,7 @@
     <string name="filehider_obfuscate">Maskovanie</string>
     <string name="force_unhide_description">Ak tlačidlo Odkryť nefunguje, skúsiť odkryť všetky položky.</string>
     <string name="path_duplicated">Tento priečinok už je vybraný alebo sa prekrýva s iným priečinkom v zozname.</string>
-    <string name="no_update_ava">Používate najnovšiu verziu.</string>
+    <string name="no_update_ava">Amarok je aktuálny.</string>
     <string name="notification_permission_request_message">Amarok potrebuje povolenie na zobrazenie oznámenia rýchleho skrývania.</string>
     <string name="confirm">Potvrdiť</string>
     <string name="follow_system">Podľa systému</string>
@@ -125,12 +125,12 @@
     <string name="force_unhide">Vynútiť odkrytie</string>
     <string name="apphider_dhizuku_description">Skrývanie aplikácií bez prístupu root. Najprv nainštalujte a aktivujte Dhizuku.</string>
     <string name="alert_permission_request_title">Povoliť zobrazenie nad inými aplikáciami?</string>
-    <string name="password_length_error">Heslo musí mať 3 až 15 znakov.</string>
+    <string name="password_length_error">Použite 3 až 15 znakov.</string>
     <string name="filehider_not_ava_title">Skrývanie súborov nie je k dispozícii</string>
     <string name="usage_description">Zistite, ako skrývať a odkrývať aplikácie a súbory.</string>
     <string name="never">Nikdy</string>
     <string name="in_app_update_failed">Aktualizáciu sa nepodarilo stiahnuť. Stiahnite ju ručne.</string>
-    <string name="participate_translation_description">Pomôžte nám preložiť Amarok do vášho jazyka.</string>
+    <string name="participate_translation_description">Pomôžte s prekladom do svojho jazyka.</string>
     <string name="password_mismatch_error">Heslá sa nezhodujú.</string>
     <string name="set_hide_apps">Vyberte aplikácie, ktoré chcete skryť</string>
     <string name="check_update_description">Aktuálna verzia: %s</string>
@@ -192,7 +192,7 @@
     <string name="enable_dynamic_color">Dynamická farba</string>
     <string name="view_github_repo">Repozitár na GitHube</string>
     <string name="appearance">Vzhľad</string>
-    <string name="auto_hide">Automaticky skrývať</string>
+    <string name="auto_hide">Automaticky skryť</string>
     <string name="auto_hide_description">Pri vypnutí obrazovky skryť položky.</string>
     <string name="auto_hide_delay">Oneskorenie pred skrytím</string>
     <string name="auto_hide_delay_description">Ako dlho čakať po vypnutí obrazovky.</string>
@@ -220,14 +220,14 @@
     <string name="update_channel">Kanál aktualizácií</string>
     <string name="update_channel_release">Stabilné verzie</string>
     <string name="update_channel_beta">Betaverzie</string>
-    <string name="update_available_title">Aktualizácia je k dispozícii</string>
+    <string name="update_available_title">Je dostupná aktualizácia</string>
     <string name="update_available_message">K dispozícii je Amarok %s.</string>
     <string name="view_on_github">Zobraziť na GitHube</string>
     <string name="checking_update">Kontrolujú sa aktualizácie…</string>
     <string name="update_check_failed">Nepodarilo sa skontrolovať aktualizácie. Skúste to neskôr.</string>
     <string name="hide_amarok_icon_description">Odstráni Amarok zo spúšťača aplikácií. Otvoríte ho zadaním kódu %1$s v aplikácii Telefón.</string>
     <string name="hide_from_recents">Skryť z nedávnych</string>
-    <string name="hide_from_recents_description">Skryť Amarok z obrazovky nedávno použitých aplikácií.</string>
+    <string name="hide_from_recents_description">Nezobrazovať Amarok v zozname nedávnych aplikácií.</string>
     <string name="hide_amarok_icon_dialog_title">Skryť ikonu aplikácie Amarok?</string>
     <string name="hide_amarok_icon_dialog_message">Po skrytí ikony otvoríte Amarok <b>zadaním kódu ^1 v aplikácii Telefón</b>.\n\nNiektoré spúšťače neobnovia zoznam aplikácií hneď. Ak ikona zostane viditeľná, klepnutím na ňu sa môžu otvoriť informácie o aplikácii Amarok v systémových nastaveniach. Po reštartovaní telefónu ikona zvyčajne zmizne.</string>
     <string name="hide_all">Skryť všetko</string>
@@ -261,10 +261,10 @@
     </plurals>
     <string name="dashboard_history">História</string>
     <plurals name="dashboard_reveals_per_week">
-        <item quantity="one">Dní s odkrytím za týždeň: ~%s</item>
-        <item quantity="few">Dní s odkrytím za týždeň: ~%s</item>
+        <item quantity="one">Zobrazené ~%s deň/týždeň</item>
+        <item quantity="few">Zobrazené ~%s dni/týždne</item>
         <item quantity="many">Dní s odkrytím za týždeň: ~%s</item>
-        <item quantity="other">Dní s odkrytím za týždeň: ~%s</item>
+        <item quantity="other">Zobrazené ~%s dní/týždňov</item>
     </plurals>
     <string name="dashboard">Prehľad</string>
     <string name="apps">Aplikácie</string>
@@ -290,7 +290,7 @@
     <string name="panic_color_mint">Mätová</string>
     <string name="panic_color_blue">Modrá</string>
     <string name="panic_color_violet">Fialová</string>
-    <string name="lock_when">Zamknúť Amarok</string>
+    <string name="lock_when">Zamknúť Amarok, keď</string>
     <string name="lock_when_app_background">Pri opustení aplikácie Amarok</string>
     <string name="lock_when_screen_off">Pri vypnutí obrazovky</string>
     <string name="lock_when_reopen">Pri spustení aplikácie Amarok</string>
@@ -362,4 +362,5 @@
     <string name="dialer_test_success_message">Ikona je stále viditeľná. Teraz ju môžete skryť v nastaveniach bez opätovného skúšania kódu.</string>
     <string name="no_managed_apps">Klepnutím na ceruzku vyberte aplikácie, ktoré chcete skryť.</string>
     <string name="no_managed_folders">Klepnutím na + vyberte priečinok, ktorý chcete skryť.</string>
+    <string name="intent_api_no_browser" tools:ignore="MissingTranslation">Na otvorenie dokumentácie API nie je dostupný žiadny prehliadač.</string>
 </resources>
